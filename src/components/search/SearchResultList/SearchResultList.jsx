@@ -179,7 +179,6 @@ export const SearchResultList = styled(
                   selected={`${currentLogEntryId}` === `${log.id}`}
                   onClick={navigateToEntry}
                   handleKeyDown={handleKeyDown}
-                  isReply={!!log.groupId}
                 />
               );
             })}

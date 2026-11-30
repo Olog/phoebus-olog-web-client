@@ -1,5 +1,4 @@
-import { Stack, Typography } from "@mui/material";
-import ReplyIcon from "@mui/icons-material/Reply";
+import { Box, Stack, Typography } from "@mui/material";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import EditIcon from "@mui/icons-material/Edit";
 import { FormattedDate } from "components/shared/FormattedDate";
@@ -12,22 +11,22 @@ export const SearchResultSingleItem = ({
   log,
   selected,
   onClick,
-  isReply,
-  expandIcon,
+  margin,
+  insetDivider,
   handleKeyDown,
   isNestedReply,
-  isParentNestedLog
+  groupCount
 }) => {
   const { isSearchActive } = useEnhancedSearchParams();
   const { condensedEntries } = useAdvancedSearch();
   return (
     <Stack
       id={`search-result-log-${log.id}`}
-      px={4}
-      py={!condensedEntries ? 0.6 : 0.8}
+      direction="row"
+      pl={1}
       sx={{
         position: "relative",
-        borderBottom: "1px solid #dedede",
+        borderBottom: insetDivider ? "none" : "1px solid #dedede",
         borderRadius: "1px",
         "&:focus": {
           outline: "none"
@@ -45,9 +44,6 @@ export const SearchResultSingleItem = ({
           borderRadius: "1px",
           backgroundColor: "#0099dc24"
         }),
-        ...(isNestedReply && {
-          paddingLeft: "55px"
-        }),
         "&:last-child": {
           borderBottom: "none"
         }
@@ -57,104 +53,123 @@ export const SearchResultSingleItem = ({
       onKeyDown={handleKeyDown}
       data-id={log.id}
     >
-      <Stack
-        flexDirection="row"
-        alignItems="center"
-        justifyContent="space-between"
+      <Box
+        width={40}
+        flexShrink={0}
+        position="relative"
       >
-        <Typography
-          noWrap
-          fontSize=".7rem"
-          variant="body2"
-          lineHeight={1.2}
-        >
-          {log.owner}
-        </Typography>
-
-        <FormattedDate
-          date={log.createdDate}
-          whiteSpace="nowrap"
-          variant="body2"
-          fontSize={isNestedReply ? "0.7rem" : "0.75rem"}
-        />
-      </Stack>
+        {margin}
+      </Box>
       <Stack
-        maxHeight="20px"
-        flexDirection="row"
-        justifyContent="space-between"
-        alignItems="center"
+        flex={1}
+        minWidth={0}
+        pr={5}
+        py={!condensedEntries ? 0.6 : 0.8}
+        sx={{ borderBottom: insetDivider ? "1px solid #ECEEF0" : "none" }}
       >
-        <Typography
-          fontSize={isNestedReply ? ".7rem" : ".8rem"}
-          fontWeight="bold"
-          noWrap
-          textOverflow="ellipsis"
-        >
-          {log.title}
-        </Typography>
         <Stack
           flexDirection="row"
           alignItems="center"
-          gap={0.5}
-          sx={{ "& > svg": { color: "#616161", opacity: 0.8 } }}
-          mt={0.8}
+          justifyContent="space-between"
         >
-          {log?.attachments?.length > 0 && (
-            <AttachFileIcon
-              fontSize="small"
-              sx={{
-                cursor: "default",
-                fontSize: "1rem"
-              }}
-            />
-          )}
-          {log?.modifyDate && (
-            <EditIcon
-              sx={{
-                cursor: "default",
-                fontSize: ".9rem"
-              }}
-            />
-          )}
-          {!isParentNestedLog && (isReply || isNestedReply) && (
-            <ReplyIcon
-              sx={{
-                cursor: "default",
-                fontSize: "1rem"
-              }}
-            />
-          )}
+          <Typography
+            noWrap
+            fontSize=".7rem"
+            variant="body2"
+            lineHeight={1.2}
+          >
+            {log.owner}
+          </Typography>
+
+          <FormattedDate
+            date={log.createdDate}
+            whiteSpace="nowrap"
+            variant="body2"
+            fontSize="0.75rem"
+          />
         </Stack>
-      </Stack>
-
-      {!condensedEntries && (
-        <CommonMark
-          commonmarkSrc={log.source}
-          isSummary
-          sx={{
-            fontSize: isNestedReply ? ".75rem" : ".8rem",
-            margin: 0
-          }}
-        />
-      )}
-
-      {!isNestedReply && (
         <Stack
+          maxHeight="20px"
           flexDirection="row"
+          justifyContent="space-between"
           alignItems="center"
+          gap={1}
         >
-          {!condensedEntries && (
-            <EntryPillList
-              logbooks={log?.logbooks}
-              tags={log?.tags}
-              level={log?.level}
-              showLevel={isSearchActive}
-              sx={{ flex: 1, minWidth: 0 }}
-            />
-          )}
-          {expandIcon}
+          <Stack
+            flexDirection="row"
+            alignItems="baseline"
+            minWidth={0}
+          >
+            <Typography
+              fontSize=".8rem"
+              fontWeight="bold"
+              noWrap
+              textOverflow="ellipsis"
+            >
+              {log.title}
+            </Typography>
+            {groupCount > 0 && (
+              <Typography
+                component="span"
+                fontSize=".75rem"
+                color="#4A5560"
+                whiteSpace="nowrap"
+                flexShrink={0}
+                ml={1}
+              >
+                {groupCount} entries
+              </Typography>
+            )}
+          </Stack>
+          <Stack
+            flexDirection="row"
+            alignItems="center"
+            flexShrink={0}
+            gap={0.5}
+            sx={{ "& > svg": { color: "#616161", opacity: 0.8 } }}
+            mt={0.8}
+          >
+            {log?.attachments?.length > 0 && (
+              <AttachFileIcon
+                fontSize="small"
+                sx={{
+                  cursor: "default",
+                  fontSize: "1rem"
+                }}
+              />
+            )}
+            {log?.modifyDate && (
+              <EditIcon
+                sx={{
+                  cursor: "default",
+                  fontSize: ".9rem"
+                }}
+              />
+            )}
+          </Stack>
         </Stack>
-      )}
+
+        {!condensedEntries && (
+          <CommonMark
+            commonmarkSrc={log.source}
+            isSummary
+            sx={{
+              fontSize: ".8rem",
+              margin: 0
+            }}
+          />
+        )}
+
+        {!isNestedReply && !condensedEntries && (
+          <EntryPillList
+            logbooks={log?.logbooks}
+            tags={log?.tags}
+            level={log?.level}
+            showLevel={isSearchActive}
+            sx={{ minWidth: 0 }}
+          />
+        )}
+      </Stack>
     </Stack>
   );
 };
