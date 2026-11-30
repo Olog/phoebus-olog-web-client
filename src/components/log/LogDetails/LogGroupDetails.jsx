@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import {
   Accordion,
   AccordionDetails,
@@ -12,15 +12,14 @@ import {
   Paper,
   Stack,
   Typography,
-  alpha,
   styled
 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import LogDetails from "./LogDetails";
 import LogHeader from "./LogHeader";
+import NewGroupEntryButton from "./NewGroupEntryButton";
 import { ologApi } from "api/ologApi";
 import { getLogEntryGroupId } from "components/Properties";
 import { sortByCreatedDate } from "components/log/sort";
@@ -175,28 +174,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
           ))}
         </Box>
       </Button>
-      {user && (
-        <Button
-          component={Link}
-          to={`/logs/${log.id}/reply`}
-          startIcon={<AddIcon sx={{ width: "16px" }} />}
-          sx={{
-            height: 28,
-            pl: 1.25,
-            pr: 1.5,
-            borderRadius: "14px",
-            color: "primary.dark",
-            fontWeight: 500,
-            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
-            "&:hover": {
-              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.25)
-            },
-            "& .MuiButton-startIcon": { mr: 0.5 }
-          }}
-        >
-          New group entry
-        </Button>
-      )}
+      {user && <NewGroupEntryButton log={log} />}
     </Paper>
   );
 };
