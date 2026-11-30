@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   Accordion,
   AccordionDetails,
@@ -8,9 +8,15 @@ import {
   Box,
   Button,
   CircularProgress,
+  Divider,
+  Paper,
   Stack,
+  Typography,
+  alpha,
   styled
 } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import LogDetails from "./LogDetails";
@@ -19,6 +25,7 @@ import { ologApi } from "api/ologApi";
 import { getLogEntryGroupId } from "components/Properties";
 import { sortByCreatedDate } from "components/log/sort";
 import { useSearchPageParams } from "features/searchPageParamsReducer";
+import { useUser } from "features/authSlice";
 
 const LogDetailsAccordion = styled(
   ({ log, className, refProp, handleExpand, expandedLogs }) => {
@@ -68,6 +75,7 @@ const LogDetailsAccordion = styled(
           <LogHeader
             log={log}
             expanded={isExpanded}
+            hideReply
           />
         </AccordionSummary>
         <AccordionDetails
@@ -95,6 +103,103 @@ const LogDetailsAccordion = styled(
     display: "none"
   }
 });
+
+const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
+  const user = useUser();
+
+  return (
+    <Paper
+      elevation={6}
+      role="toolbar"
+      aria-label="Group actions"
+      sx={{
+        position: "sticky",
+        bottom: 0,
+        zIndex: 1,
+        my: 2,
+        alignSelf: "center",
+        flexShrink: 0,
+        display: "flex",
+        alignItems: "center",
+        gap: 0.75,
+        height: 44,
+        pl: 2.25,
+        pr: 1,
+        borderRadius: "22px",
+        border: 1,
+        borderColor: "divider",
+        whiteSpace: "nowrap"
+      }}
+    >
+      <LayersOutlinedIcon sx={{ fontSize: 16, color: "text.secondary" }} />
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        fontSize="0.8rem"
+        fontWeight={500}
+      >
+        {entryCount} entries
+      </Typography>
+      <Divider
+        orientation="vertical"
+        flexItem
+        sx={{ mx: 0.75, my: "13px" }}
+      />
+      <Button
+        startIcon={
+          isExpandedAll ? (
+            <UnfoldLessIcon sx={{ width: "16px" }} />
+          ) : (
+            <UnfoldMoreIcon sx={{ width: "16px" }} />
+          )
+        }
+        sx={{ color: "primary.dark", fontWeight: 500 }}
+        onClick={onExpandAll}
+      >
+        <Box
+          component="span"
+          sx={{ display: "inline-grid", textAlign: "left" }}
+        >
+          {["Collapse all", "Expand all"].map((label, index) => (
+            <Box
+              key={label}
+              component="span"
+              sx={{
+                gridArea: "1 / 1",
+                visibility:
+                  isExpandedAll === (index === 0) ? "visible" : "hidden"
+              }}
+            >
+              {label}
+            </Box>
+          ))}
+        </Box>
+      </Button>
+      {user && (
+        <Button
+          component={Link}
+          to={`/logs/${log.id}/reply`}
+          startIcon={<AddIcon sx={{ width: "16px" }} />}
+          sx={{
+            height: 28,
+            pl: 1.25,
+            pr: 1.5,
+            borderRadius: "14px",
+            color: "primary.dark",
+            fontWeight: 500,
+            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
+            "&:hover": {
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.25)
+            },
+            "& .MuiButton-startIcon": { mr: 0.5 }
+          }}
+        >
+          New group entry
+        </Button>
+      )}
+    </Paper>
+  );
+};
 
 const LogDetailsWithReplies = ({ log }) => {
   const [parentRef, setParentRef] = useState(null);
@@ -194,34 +299,10 @@ const LogDetailsWithReplies = ({ log }) => {
         ref={handleParentRef}
         sx={{
           overflow: "auto",
-          padding: "0px 15px 10px 15px",
+          padding: "10px 15px 18px 15px",
           position: "relative"
         }}
       >
-        <Box
-          sx={{
-            backgroundColor: "#fff",
-            width: "100%",
-            position: "sticky",
-            top: "0px",
-            zIndex: 1,
-            py: 0.8
-          }}
-        >
-          <Button
-            startIcon={
-              isExpandedAll ? (
-                <UnfoldLessIcon sx={{ width: "16px", marginBottom: "2px" }} />
-              ) : (
-                <UnfoldMoreIcon sx={{ width: "16px", marginBottom: "2px" }} />
-              )
-            }
-            sx={{ fontSize: ".85rem", py: 0.2 }}
-            onClick={handleExpandAll}
-          >
-            {isExpandedAll ? "Collapse all" : "Expand all"}
-          </Button>
-        </Box>
         {logsWithReplies.map((sortedLog) => (
           <LogDetailsAccordion
             refProp={(node) => handleLogRef(node, sortedLog?.id)}
@@ -231,6 +312,12 @@ const LogDetailsWithReplies = ({ log }) => {
             handleExpand={handleExpand}
           />
         ))}
+        <GroupDock
+          log={log}
+          entryCount={logsWithReplies.length}
+          isExpandedAll={isExpandedAll}
+          onExpandAll={handleExpandAll}
+        />
       </Stack>
     );
   }

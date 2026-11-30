@@ -4,7 +4,7 @@ import ReplyIcon from "@mui/icons-material/Reply";
 import { ContextMenu } from "./ContextMenu";
 import { useUser } from "features/authSlice";
 
-const LogDetailActionButton = ({ log }) => {
+const LogDetailActionButton = ({ log, hideReply }) => {
   const user = useUser();
 
   return (
@@ -14,7 +14,7 @@ const LogDetailActionButton = ({ log }) => {
       gap={1}
       onClick={(e) => e.stopPropagation()}
     >
-      {user && (
+      {user && !hideReply && (
         <IconButton
           component={Link}
           to={`/logs/${log.id}/reply`}

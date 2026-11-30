@@ -8,7 +8,7 @@ import { FormattedDate } from "src/components/shared/FormattedDate";
 import { InternalLink } from "src/components/shared/Link";
 import { useUser } from "src/features/authSlice";
 
-const LogHeader = ({ log, expanded, className }) => {
+const LogHeader = ({ log, expanded, className, hideReply }) => {
   const [copyUrlLabel, setCopyUrlLabel] = useState("Copy URL");
   const timeoutRef = useRef(null);
   const user = useUser();
@@ -154,7 +154,12 @@ const LogHeader = ({ log, expanded, className }) => {
             />
           </Stack>
 
-          {expanded && <LogDetailActionButton log={log} />}
+          {expanded && (
+            <LogDetailActionButton
+              log={log}
+              hideReply={hideReply}
+            />
+          )}
           {!expanded && (
             <Stack
               direction="row"
