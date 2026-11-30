@@ -1,15 +1,15 @@
 import { useParams } from "react-router-dom";
-import { ReplyLog } from "components/log/ReplyLog";
+import { NewGroupEntry } from "components/log/NewGroupEntry";
 import LogContainer from "components/log/LogContainer";
 
-const ReplyLogView = () => {
+const NewGroupEntryView = () => {
   const { id } = useParams();
 
   return (
     <LogContainer
       id={id}
-      renderLog={({ log }) => <ReplyLog {...{ log }} />}
+      renderLog={({ log }) => <NewGroupEntry {...{ log }} />}
     />
   );
 };
-export default ReplyLogView;
+export default NewGroupEntryView;

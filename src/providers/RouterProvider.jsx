@@ -10,7 +10,7 @@ import EditLogView from "views/EditLogView";
 import { HelpView } from "views/HelpView";
 import LogHistoryView from "views/LogHistoryView";
 import NotFoundView from "views/NotFoundView";
-import ReplyLogView from "views/ReplyLogView";
+import NewGroupEntryView from "views/NewGroupEntryView";
 
 export const routes = [
   {
@@ -36,7 +36,7 @@ export const routes = [
       },
       {
         path: "logs/:id/reply",
-        element: <ReplyLogView />
+        element: <NewGroupEntryView />
       },
       {
         path: "logs/:id/edit",

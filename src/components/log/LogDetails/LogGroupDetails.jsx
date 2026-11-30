@@ -75,7 +75,7 @@ const LogDetailsAccordion = styled(
           <LogHeader
             log={log}
             expanded={isExpanded}
-            hideReply
+            hideNewGroupEntry
           />
         </AccordionSummary>
         <AccordionDetails
@@ -201,30 +201,30 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
   );
 };
 
-const LogDetailsWithReplies = ({ log }) => {
+const LogGroupDetails = ({ log }) => {
   const [parentRef, setParentRef] = useState(null);
   const [logRef, setLogRef] = useState(null);
   const { id: paramLogId } = useParams();
   // fetch any groups/conversations
   const groupId = getLogEntryGroupId(log.properties);
   const {
-    data: replies = [],
-    isLoading: repliesLoading,
-    error: repliesError
+    data: groupEntries = [],
+    isLoading: groupEntriesLoading,
+    error: groupEntriesError
   } = ologApi.endpoints.getLogGroup.useQuery({ groupId });
 
   const dateDescending = useSearchPageParams().sort === "down";
   const [expandedLogs, setExpandedLogs] = useState([]);
 
-  const logsWithReplies = useMemo(() => {
-    return [log, ...replies.filter((it) => it.id !== log.id)].toSorted(
+  const sortedGroupEntries = useMemo(() => {
+    return [log, ...groupEntries.filter((it) => it.id !== log.id)].toSorted(
       sortByCreatedDate(dateDescending)
     );
-  }, [dateDescending, log, replies]);
+  }, [dateDescending, log, groupEntries]);
 
   const isExpandedAll = useMemo(
-    () => expandedLogs.length === logsWithReplies.length,
-    [expandedLogs, logsWithReplies]
+    () => expandedLogs.length === sortedGroupEntries.length,
+    [expandedLogs, sortedGroupEntries]
   );
 
   useEffect(() => {
@@ -246,16 +246,16 @@ const LogDetailsWithReplies = ({ log }) => {
   useEffect(() => {
     setExpandedLogs((prev) => {
       const numericParamLogId = Number(paramLogId);
-      const currentIsExpandedAll = prev.length === logsWithReplies.length;
+      const currentIsExpandedAll = prev.length === sortedGroupEntries.length;
       return currentIsExpandedAll
         ? [...prev, numericParamLogId]
         : [numericParamLogId];
     });
-  }, [paramLogId, logsWithReplies.length]);
+  }, [paramLogId, sortedGroupEntries.length]);
 
   const handleExpandAll = () => {
     setExpandedLogs(() =>
-      !isExpandedAll ? logsWithReplies.map((logItem) => logItem.id) : []
+      !isExpandedAll ? sortedGroupEntries.map((logItem) => logItem.id) : []
     );
   };
 
@@ -279,21 +279,25 @@ const LogDetailsWithReplies = ({ log }) => {
     }
   };
 
-  if (repliesLoading) {
+  if (groupEntriesLoading) {
     return <CircularProgress />;
   }
 
-  if (repliesError) {
-    console.error(`Unable to fetch replies for log ${log.id}`, repliesError);
+  if (groupEntriesError) {
+    console.error(
+      `Unable to fetch group entries for log ${log.id}`,
+      groupEntriesError
+    );
     return (
       <Alert color="error">
-        Unable to fetch replies, {repliesError.code}: {repliesError.message}
+        Unable to fetch group entries, {groupEntriesError.code}:{" "}
+        {groupEntriesError.message}
       </Alert>
     );
   }
 
-  // replies view
-  if (replies?.length > 0) {
+  // group view
+  if (groupEntries?.length > 0) {
     return (
       <Stack
         ref={handleParentRef}
@@ -303,7 +307,7 @@ const LogDetailsWithReplies = ({ log }) => {
           position: "relative"
         }}
       >
-        {logsWithReplies.map((sortedLog) => (
+        {sortedGroupEntries.map((sortedLog) => (
           <LogDetailsAccordion
             refProp={(node) => handleLogRef(node, sortedLog?.id)}
             log={sortedLog}
@@ -314,7 +318,7 @@ const LogDetailsWithReplies = ({ log }) => {
         ))}
         <GroupDock
           log={log}
-          entryCount={logsWithReplies.length}
+          entryCount={sortedGroupEntries.length}
           isExpandedAll={isExpandedAll}
           onExpandAll={handleExpandAll}
         />
@@ -322,7 +326,7 @@ const LogDetailsWithReplies = ({ log }) => {
     );
   }
 
-  // no replies view
+  // single entry view
   return (
     <Stack
       sx={{
@@ -347,4 +351,4 @@ const LogDetailsWithReplies = ({ log }) => {
   );
 };
 
-export default LogDetailsWithReplies;
+export default LogGroupDetails;

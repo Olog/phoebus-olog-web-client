@@ -35,7 +35,7 @@ Available:
 - Search criteria: list of logbooks, list of tags, time span, title, description, level and author.
 - Custom dialog for embedding images (from file system) into log entry body.
 - Support for URLs to show single log entry, e.g. http://my.olog.server.com/logs/1234.
-- Support for grouping log entries through a "reply" button.
+- Support for grouping log entries through a "New group entry" button.
 - List view for search results.
 - Properties editor.
 - HTML preview of log entry, including embedded images.

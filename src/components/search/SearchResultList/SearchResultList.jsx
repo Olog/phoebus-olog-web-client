@@ -31,7 +31,7 @@ export const SearchResultList = styled(
 
     const [idToToggleExpand, setIdToToggleExpand] = useState(null);
 
-    const removeSubsequentReplies = (logs) => {
+    const removeSubsequentGroupEntries = (logs) => {
       const visitedGroups = [];
       return logs.reduce((res, log) => {
         if (log.groupId && visitedGroups.includes(log.groupId)) {
@@ -54,7 +54,7 @@ export const SearchResultList = styled(
 
     const logsWithTrimmedGroupIds = useMemo(
       () =>
-        removeSubsequentReplies(
+        removeSubsequentGroupEntries(
           hasQuery
             ? logsWithGroupIds
             : logsWithGroupIds.toSorted(sortByCreatedDate(dateDescending))

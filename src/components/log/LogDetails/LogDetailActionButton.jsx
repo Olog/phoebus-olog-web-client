@@ -4,7 +4,7 @@ import ReplyIcon from "@mui/icons-material/Reply";
 import { ContextMenu } from "./ContextMenu";
 import { useUser } from "features/authSlice";
 
-const LogDetailActionButton = ({ log, hideReply }) => {
+const LogDetailActionButton = ({ log, hideNewGroupEntry }) => {
   const user = useUser();
 
   return (
@@ -14,14 +14,14 @@ const LogDetailActionButton = ({ log, hideReply }) => {
       gap={1}
       onClick={(e) => e.stopPropagation()}
     >
-      {user && !hideReply && (
+      {user && !hideNewGroupEntry && (
         <IconButton
           component={Link}
           to={`/logs/${log.id}/reply`}
           size="small"
           color="primary"
         >
-          <Tooltip title="Reply">
+          <Tooltip title="New group entry">
             <ReplyIcon sx={{ p: "2.5px" }} />
           </Tooltip>
         </IconButton>

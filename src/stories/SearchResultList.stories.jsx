@@ -19,7 +19,7 @@ export default {
 };
 
 let createdDate = dayjs();
-const replyGroup = group({});
+const entryGroup = group({});
 const log0 = {
   id: 0,
   title: "Setup for experiment",
@@ -59,7 +59,7 @@ const log1 = log({
       name: "contact",
       attributes: [attribute({ name: "email", value: "bhoneydew@muppet.fuzz" })]
     }),
-    replyGroup
+    entryGroup
   ]
 });
 createdDate = createdDate.add(5, "minutes");
@@ -159,13 +159,13 @@ Default.parameters = {
       http.get("**/logs?properties=Log*", async () => {
         // Add delay if needed
         await delay();
-        return HttpResponse.json([...replies]);
+        return HttpResponse.json([...groupEntries]);
       })
     ]
   }
 };
 
-const ReplyItemTemplate = ({ ...props }) => {
+const GroupItemTemplate = ({ ...props }) => {
   const onClick = (log) => {
     console.debug({ clicked: log });
   };
@@ -177,23 +177,23 @@ const ReplyItemTemplate = ({ ...props }) => {
     />
   );
 };
-const replies = [log1, log2, log3, log4]; // BE replies are a flat group that includes the "parent"
+const groupEntries = [log1, log2, log3, log4]; // BE group entries are a flat group that includes the "parent"
 
-export const ReplyItem = (args) => <ReplyItemTemplate {...args} />;
-ReplyItem.args = {
+export const GroupItem = (args) => <GroupItemTemplate {...args} />;
+GroupItem.args = {
   log: log2,
   selectedId: 1
 };
-ReplyItem.argTypes = {
+GroupItem.argTypes = {
   log: {
     ...sbDisabledArg
   }
 };
-ReplyItem.parameters = { ...Default.parameters };
+GroupItem.parameters = { ...Default.parameters };
 
-export const ReplyItemError = (args) => <ReplyItemTemplate {...args} />;
-ReplyItemError.args = { ...ReplyItem.args };
-ReplyItemError.parameters = {
+export const GroupItemError = (args) => <GroupItemTemplate {...args} />;
+GroupItemError.args = { ...GroupItem.args };
+GroupItemError.parameters = {
   msw: {
     handlers: [
       http.get("**/logs?properties=Log*", async () => {

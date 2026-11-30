@@ -27,7 +27,7 @@ export const SearchResultGroupItem = styled(
     const { id: paramLogId } = useParams();
     const currentLogEntryId = Number(paramLogId);
 
-    const { data: groupOfLogs, isLoading: repliesLoading } =
+    const { data: groupOfLogs, isLoading: groupEntriesLoading } =
       ologApi.endpoints.getLogGroup.useQuery({
         groupId: getLogEntryGroupId(log?.properties ?? [])
       });
@@ -105,7 +105,7 @@ export const SearchResultGroupItem = styled(
             groupCount={hasNestedLogs ? dateFilteredGroup.length : undefined}
           />
         )}
-        {repliesLoading && (
+        {groupEntriesLoading && (
           <Box
             px={8}
             py={2}
@@ -114,20 +114,20 @@ export const SearchResultGroupItem = styled(
           </Box>
         )}
         {expanded &&
-          nestedLogs?.map((reply) => (
+          nestedLogs?.map((groupEntry) => (
             <SearchResultSingleItem
-              key={reply.id}
-              log={reply}
-              selected={currentLogEntryId === reply.id}
+              key={groupEntry.id}
+              log={groupEntry}
+              selected={currentLogEntryId === groupEntry.id}
               onClick={onClick}
-              isNestedReply
+              isGroupEntry
               margin={
                 <TimelineMarker
-                  isOriginal={reply.id === originalLogId}
-                  isLast={reply === lastNestedLog}
+                  isOriginal={groupEntry.id === originalLogId}
+                  isLast={groupEntry === lastNestedLog}
                 />
               }
-              insetDivider={reply !== lastNestedLog}
+              insetDivider={groupEntry !== lastNestedLog}
               handleKeyDown={handleKeyDown}
             />
           ))}
