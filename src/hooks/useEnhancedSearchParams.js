@@ -18,7 +18,7 @@ const options = {
 
 export function withoutParams(searchParams) {
   const copy = { ...searchParams };
-  delete copy.groupedReplies;
+  delete copy.groupedEntries;
   delete copy.condensedEntries;
   return copy;
 }

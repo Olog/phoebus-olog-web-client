@@ -19,8 +19,8 @@ export const SearchResultList = styled(
     const dispatch = useDispatch();
     const { searchParams, hasQuery } = useEnhancedSearchParams();
 
-    const groupedRepliesActive = useSelector(
-      (state) => state.advancedSearch.groupedReplies
+    const groupedEntriesActive = useSelector(
+      (state) => state.advancedSearch.groupedEntries
     );
     const dateDescending = useSearchPageParams().sort === "down";
     const searchResultListRef = useRef(null);
@@ -145,7 +145,7 @@ export const SearchResultList = styled(
         id="searchResultList"
         className={`SearchResultList ${className}`}
       >
-        {groupedRepliesActive
+        {groupedEntriesActive
           ? logsWithTrimmedGroupIds?.map((log) => {
               if (log.groupId) {
                 return (
