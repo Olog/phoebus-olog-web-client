@@ -118,7 +118,7 @@ describe("Happy Paths", () => {
     cy.findByText(property.attributes.name.value).should("exist");
   });
 
-  it("Can reply to an existing log entry", () => {
+  it("Can add a group entry to an existing log entry", () => {
     // navigate to the main page
     // NOTE: set CYPRESS_baseUrl to the frontend location!
     cy.visit("/");
@@ -131,7 +131,7 @@ describe("Happy Paths", () => {
 
     // find an existing log entry
     cy.findByRole("heading", { name: title, level: 3 }).click();
-    cy.findByRole("link", { name: /reply/i }).click();
+    cy.findByRole("link", { name: /new group entry/i }).click();
 
     // It should be pre-populated with the title, logbooks, tags, and default for entry type
     cy.findByRole("textbox", { name: /title/i }).should("have.value", title);
@@ -142,10 +142,12 @@ describe("Happy Paths", () => {
       "Normal"
     );
 
-    // Update our reply, including adding an attachment
-    cy.findByRole("textbox", { name: /title/i }).type(" my reply");
-    title += " my reply";
-    cy.findByRole("textbox", { name: /description/i }).type("my custom reply");
+    // Update our group entry, including adding an attachment
+    cy.findByRole("textbox", { name: /title/i }).type(" my group entry");
+    title += " my group entry";
+    cy.findByRole("textbox", { name: /description/i }).type(
+      "my custom group entry"
+    );
     cy.findByLabelText(/logbooks/i).type("controls{downArrow}{enter}");
     cy.findByLabelText(/tags/i).type("alarm{downArrow}{enter}");
     cy.findByLabelText(/entry type/i).type("shift start{downArrow}{enter}");
@@ -170,7 +172,7 @@ describe("Happy Paths", () => {
 
     cy.findByRole("button", { name: /submit/i }).click();
 
-    // expect to find the reply we created
+    // expect to find the group entry we created
     cy.findByRole("heading", { name: title, level: 3, timeout: 10000 }).click(); // increased timeout due to server performance changes
     cy.findByTestId("meta-logbooks")
       .invoke("text")

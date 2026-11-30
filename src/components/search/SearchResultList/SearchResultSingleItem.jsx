@@ -14,7 +14,7 @@ export const SearchResultSingleItem = ({
   margin,
   insetDivider,
   handleKeyDown,
-  isNestedReply,
+  isGroupEntry,
   groupCount
 }) => {
   const { isSearchActive } = useEnhancedSearchParams();
@@ -160,7 +160,7 @@ export const SearchResultSingleItem = ({
           />
         )}
 
-        {!isNestedReply && !condensedEntries && (
+        {!isGroupEntry && !condensedEntries && (
           <EntryPillList
             logbooks={log?.logbooks}
             tags={log?.tags}

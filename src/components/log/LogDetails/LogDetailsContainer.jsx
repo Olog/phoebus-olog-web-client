@@ -1,5 +1,5 @@
 import { Stack, Typography } from "@mui/material";
-import LogDetailsWithReplies from "./LogDetailsWithReplies";
+import LogGroupDetails from "./LogGroupDetails";
 import LogContainer from "components/log/LogContainer";
 
 const LogDetailsContainer = ({ id }) => {
@@ -7,7 +7,7 @@ const LogDetailsContainer = ({ id }) => {
     return (
       <LogContainer
         id={id}
-        renderLog={({ log }) => <LogDetailsWithReplies log={log} />}
+        renderLog={({ log }) => <LogGroupDetails log={log} />}
       />
     );
   }
