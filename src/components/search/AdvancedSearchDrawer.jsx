@@ -30,7 +30,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
   const dispatch = useDispatch();
 
   const { searchParams, setSearchParams, hasQuery } = useEnhancedSearchParams();
-  const { groupedReplies, condensedEntries } = useAdvancedSearch();
+  const { groupedEntries, condensedEntries } = useAdvancedSearch();
 
   const form = useForm({
     defaultValues: {
@@ -44,7 +44,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
       start: null,
       end: null,
       attachments: "",
-      groupedReplies: true,
+      groupedEntries: true,
       condensedEntries: false
     }
   });
@@ -57,8 +57,8 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
   const disabledReason = hasQuery ? "Can't use while search is active" : "";
 
   useEffect(() => {
-    form.reset({ ...searchParams, groupedReplies, condensedEntries });
-  }, [condensedEntries, form, groupedReplies, searchParams]);
+    form.reset({ ...searchParams, groupedEntries, condensedEntries });
+  }, [condensedEntries, form, groupedEntries, searchParams]);
 
   const clearFilters = () => {
     setSearchParams({});
@@ -220,8 +220,8 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
           alignItems="flex-start"
         >
           <Checkbox
-            name="groupedReplies"
-            label="Grouped replies"
+            name="groupedEntries"
+            label="Grouped entries"
             control={control}
             onChange={handleCheckboxChange}
           />
