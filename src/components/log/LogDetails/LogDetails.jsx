@@ -1,20 +1,29 @@
+import { useId, useState } from "react";
 import { Box, Stack } from "@mui/material";
+import { DetailsToggle } from "./DetailsToggle";
 import { LogAttachmentsHeader } from "./LogAttachmentsHeader";
-import LogProperty from "./LogProperty";
+import LogProperties from "./LogProperties";
 import MetadataTable from "./MetadataTable";
 import { CommonMark } from "components/shared/CommonMark";
 
 const LogDetails = ({ log, className }) => {
-  const filteredProperties = log?.properties?.filter(
-    (it) =>
-      it.name.toLowerCase() !== "log entry group" &&
-      it.state.toLowerCase() === "active"
-  );
+  const panelId = useId();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  const filteredProperties =
+    log?.properties?.filter(
+      (it) =>
+        it.name.toLowerCase() !== "log entry group" &&
+        it.state.toLowerCase() === "active"
+    ) ?? [];
+  const hasDetails = filteredProperties.length > 0;
+  const hasContentAbove = Boolean(log.source) || log?.attachments?.length > 0;
+
   return (
     <Stack
       className={`LogDetails ${className}`}
       gap={0}
-      pt={1}
+      pt={1.5}
       pb={1.5}
       px={3}
     >
@@ -25,27 +34,21 @@ const LogDetails = ({ log, className }) => {
           commonmarkSrc={log.source}
         />
       )}
-      <MetadataTable
-        log={log}
-        hasContentAbove={Boolean(log.source) || log?.attachments?.length > 0}
-      />
-      {log?.properties && filteredProperties.length > 0 && (
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
-            columnGap: 1,
-            rowGap: 1
-          }}
-          mt={2}
-        >
-          {filteredProperties.map((it, i) => (
-            <LogProperty
-              property={it}
-              key={`${it.name}-${i}`}
-            />
-          ))}
-        </Box>
+      <Box mt={hasContentAbove ? 1.5 : 0}>
+        <MetadataTable log={log} />
+      </Box>
+      {hasDetails && (
+        <DetailsToggle
+          open={detailsOpen}
+          panelId={panelId}
+          onToggle={() => setDetailsOpen((prev) => !prev)}
+        />
+      )}
+      {hasDetails && detailsOpen && (
+        <LogProperties
+          id={panelId}
+          properties={filteredProperties}
+        />
       )}
     </Stack>
   );
