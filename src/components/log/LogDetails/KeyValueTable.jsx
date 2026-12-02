@@ -1,32 +1,27 @@
 import { Fragment } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 
 export const KeyValueTable = ({ data }) => (
   <Box
     sx={{
-      width: "fit-content",
       display: "grid",
-      gridTemplateColumns: "auto auto",
-      columnGap: 0.5,
-      rowGap: 0
+      gridTemplateColumns: "max-content 1fr",
+      columnGap: 1.5,
+      rowGap: 0.5,
+      fontSize: 13,
+      lineHeight: "19px",
+      overflowWrap: "anywhere"
     }}
   >
     {data.map(({ name, value }, i) => (
       <Fragment key={`${name}-${i}`}>
-        <Typography
-          sx={{ gridColumn: "1" }}
-          fontSize="0.875rem"
+        <Box
+          component="span"
+          color="#5F6368"
         >
           {name}
-        </Typography>
-        <Typography
-          sx={{ gridColumn: "2" }}
-          fontSize="0.875rem"
-          fontWeight="bold"
-          ml={1}
-        >
-          {value}
-        </Typography>
+        </Box>
+        <span>{value}</span>
       </Fragment>
     ))}
   </Box>
