@@ -1,26 +1,24 @@
 import { Link } from "react-router-dom";
-import { Button, alpha } from "@mui/material";
+import { Button } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
-const NewGroupEntryButton = ({ log }) => (
+const NewGroupEntryButton = ({ log, sx, ...props }) => (
   <Button
     component={Link}
     to={`/logs/${log.id}/new-group-entry`}
     startIcon={<AddIcon sx={{ width: "16px" }} />}
-    sx={{
-      height: 28,
-      pl: 1.25,
-      pr: 1.5,
-      borderRadius: "14px",
-      color: "primary.dark",
-      fontWeight: 500,
-      whiteSpace: "nowrap",
-      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
-      "&:hover": {
-        bgcolor: (theme) => alpha(theme.palette.primary.main, 0.25)
+    sx={[
+      {
+        height: 28,
+        pl: 1.25,
+        pr: 1.5,
+        fontWeight: 500,
+        whiteSpace: "nowrap",
+        "& .MuiButton-startIcon": { mr: 0.5 }
       },
-      "& .MuiButton-startIcon": { mr: 0.5 }
-    }}
+      ...(Array.isArray(sx) ? sx : [sx])
+    ]}
+    {...props}
   >
     New group entry
   </Button>

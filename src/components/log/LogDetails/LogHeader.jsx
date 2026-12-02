@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import HistoryIcon from "@mui/icons-material/History";
 import LogDetailActionButton from "./LogDetailActionButton";
 import { FormattedDate } from "src/components/shared/FormattedDate";
 import { InternalLink } from "src/components/shared/Link";
@@ -37,123 +38,142 @@ const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
       alignItems="center"
       className={className}
       width="100%"
-      py={1}
+      pt={1.5}
+      pb={2}
       px={3}
     >
       <Stack
         flexDirection="row"
-        justifyContent={"space-between"}
-        width={"100%"}
-        height={"100%"}
+        alignItems="center"
+        justifyContent="space-between"
+        width="100%"
       >
-        <Stack>
-          <Stack
-            direction="row"
-            alignItems="center"
-            height="22px"
+        <Stack
+          direction="row"
+          alignItems="center"
+          height="22px"
+        >
+          <Typography
+            fontSize=".8rem"
+            noWrap
+            onClick={expanded ? stopPropagation : undefined}
+            sx={{ cursor: cursorStyle, lineHeight: 1.5 }}
           >
+            {log.owner}
+          </Typography>
+          <Tooltip title={expanded ? "Log ID" : null}>
             <Typography
-              fontSize=".85rem"
-              noWrap
+              sx={{
+                ml: 1,
+                backgroundColor: "#dfdfdf",
+                padding: "4px 6px",
+                borderRadius: "4px",
+                fontSize: ".7rem",
+                lineHeight: "100%",
+                cursor: cursorStyle
+              }}
               onClick={expanded ? stopPropagation : undefined}
-              sx={{ cursor: cursorStyle, lineHeight: "100%" }}
             >
-              {log.owner}
+              {log.id}
             </Typography>
-            <Tooltip title={expanded ? "Log ID" : null}>
-              <Typography
-                sx={{
-                  ml: 1,
-                  backgroundColor: "#dfdfdf",
-                  padding: "4px 6px",
-                  borderRadius: "4px",
-                  fontSize: ".7rem",
-                  lineHeight: "100%",
-                  cursor: cursorStyle
+          </Tooltip>
+          {expanded && (
+            <Tooltip title={copyUrlLabel}>
+              <IconButton
+                size="small"
+                color="primary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCopyUrl();
                 }}
-                onClick={expanded ? stopPropagation : undefined}
+                sx={{
+                  ml: 0.8,
+                  p: "4px"
+                }}
               >
-                {log.id}
-              </Typography>
-            </Tooltip>
-            {expanded && (
-              <Tooltip title={copyUrlLabel}>
-                <IconButton
-                  size="small"
-                  color="primary"
-                  onClick={
-                    expanded
-                      ? (e) => {
-                          e.stopPropagation();
-                          handleCopyUrl();
-                        }
-                      : undefined
-                  }
+                <ContentCopyOutlined
                   sx={{
-                    ml: 0.8,
-                    p: "4px"
+                    width: "1rem",
+                    height: "1rem"
+                  }}
+                />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Stack>
+        <Box
+          flexShrink={0}
+          mr={1.5}
+        >
+          <FormattedDate
+            date={log.createdDate}
+            expanded={expanded}
+            sx={{
+              fontSize: ".8rem",
+              cursor: cursorStyle
+            }}
+          />
+        </Box>
+      </Stack>
+      <Stack
+        flexDirection="row"
+        alignItems="flex-end"
+        justifyContent="space-between"
+        width="100%"
+        minHeight={30}
+        mt="5px"
+      >
+        <Stack
+          direction="row"
+          alignItems="center"
+          minWidth={0}
+        >
+          <Typography
+            sx={{
+              fontSize: "1.1rem",
+              lineHeight: 1.2,
+              fontWeight: 500,
+              cursor: cursorStyle
+            }}
+            onClick={expanded ? stopPropagation : undefined}
+          >
+            {log.title}
+          </Typography>
+          {user && expanded && log?.modifyDate && (
+            <Tooltip title="View history">
+              <Box
+                component="span"
+                flexShrink={0}
+                ml={1.5}
+                mt="3px"
+              >
+                <InternalLink
+                  to={`/logs/${log.id}/history`}
+                  label="Edited"
+                  onClick={stopPropagation}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.25,
+                    fontSize: ".8rem",
+                    lineHeight: 1.2,
+                    ":hover": { textDecoration: "none" }
                   }}
                 >
-                  <ContentCopyOutlined
-                    sx={{
-                      width: ".9rem",
-                      height: ".9rem"
-                    }}
+                  <HistoryIcon
+                    sx={{ fontSize: 15, transform: "translateY(-0.5px)" }}
                   />
-                </IconButton>
-              </Tooltip>
-            )}
-          </Stack>
-          <Stack
-            flexDirection="row"
-            alignItems="center"
-            mt={0.8}
-          >
-            <Typography
-              sx={{
-                fontSize: ".975rem",
-                fontWeight: 500,
-                cursor: cursorStyle
-              }}
-              onClick={expanded ? stopPropagation : undefined}
-            >
-              {log.title}
-            </Typography>
-            {user && expanded && log?.modifyDate && (
-              <InternalLink
-                to={`/logs/${log.id}/history`}
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  fontSize: ".75rem",
-                  ml: 1.5
-                }}
-              >
-                Edited
-              </InternalLink>
-            )}
-          </Stack>
+                  Edited
+                </InternalLink>
+              </Box>
+            </Tooltip>
+          )}
         </Stack>
-
-        <Stack
-          minWidth="130px"
-          alignItems="flex-end"
+        <Box
+          flexShrink={0}
+          mt={expanded ? "-1px" : 0}
+          mb={expanded ? "-3px" : "3px"}
         >
-          <Stack
-            flexDirection="row"
-            alignItems="center"
-            mr={1.5}
-          >
-            <FormattedDate
-              date={log.createdDate}
-              expanded={expanded}
-              sx={{
-                fontSize: ".8rem",
-                cursor: cursorStyle
-              }}
-            />
-          </Stack>
-
           {expanded && (
             <LogDetailActionButton
               log={log}
@@ -163,9 +183,7 @@ const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
           {!expanded && (
             <Stack
               direction="row"
-              height="100%"
               alignItems="center"
-              justifyContent={"flex-end"}
               mr={1}
               sx={{
                 "& > svg": {
@@ -195,7 +213,7 @@ const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
               )}
             </Stack>
           )}
-        </Stack>
+        </Box>
       </Stack>
     </Stack>
   );
