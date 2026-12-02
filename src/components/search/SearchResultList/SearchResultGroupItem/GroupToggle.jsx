@@ -3,7 +3,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { TimelineLine, useTitleCentre } from "./Timeline";
 
 const BUTTON_HEIGHT = 44;
-const CHEVRON_SIZE = 18;
+const CHEVRON_SIZE = 22;
 
 export const GroupToggle = ({ expanded, count, onToggle }) => {
   const titleCentre = useTitleCentre();

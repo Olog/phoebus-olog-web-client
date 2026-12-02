@@ -23,7 +23,7 @@ export const SearchResultSingleItem = ({
     <Stack
       id={`search-result-log-${log.id}`}
       direction="row"
-      pl={1}
+      pl={0.5}
       sx={{
         position: "relative",
         borderBottom: insetDivider ? "none" : "1px solid #dedede",
@@ -54,7 +54,7 @@ export const SearchResultSingleItem = ({
       data-id={log.id}
     >
       <Box
-        width={40}
+        width={34}
         flexShrink={0}
         position="relative"
       >
