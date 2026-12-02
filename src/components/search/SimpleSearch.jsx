@@ -66,7 +66,7 @@ const SimpleSearch = () => {
       onSubmit={handleSubmit(onSubmit)}
       sx={{
         flex: 3,
-        padding: "0 14px 0 30px",
+        padding: "0 14px 0 38px",
         "& .MuiFormLabel-root[data-shrink='false']": {
           transform: "translate(14px, 14px)"
         }
