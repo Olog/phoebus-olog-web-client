@@ -35,7 +35,7 @@ export const routes = [
         element: <CreateLogView />
       },
       {
-        path: "logs/:id/reply",
+        path: "logs/:id/new-group-entry",
         element: <NewGroupEntryView />
       },
       {
