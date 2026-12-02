@@ -7,6 +7,7 @@ const LogbooksMultiSelect = styled(({ className, ...props }) => {
       className={className}
       name="logbooks"
       label="Logbooks"
+      pillKind="logbook"
       isMulti
       {...props}
     />

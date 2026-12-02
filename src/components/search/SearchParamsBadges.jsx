@@ -1,20 +1,19 @@
 import { Stack } from "@mui/material";
-import { EntryTypeChip } from "../log/EntryTypeChip";
-import { LogbookChip } from "../log/LogbookChip";
-import { TagChip } from "../log/TagChip";
+import { EntryPill } from "../log/EntryPill";
 import { TextChip } from "../log/TextChip";
 import { useEnhancedSearchParams } from "src/hooks/useEnhancedSearchParams";
 
-const ChipList = ({ items, onDelete, Component }) => {
+const ChipList = ({ items, onDelete, kind }) => {
   return (
     <>
       {items.map((item) => (
-        <Component
+        <EntryPill
           key={item}
-          name={item}
-          value={item}
+          kind={kind}
           onDelete={() => onDelete(items.filter((it) => it !== item))}
-        />
+        >
+          {item}
+        </EntryPill>
       ))}
     </>
   );
@@ -115,21 +114,21 @@ export const SearchParamsBadges = () => {
         <ChipList
           items={level}
           onDelete={(items) => handleDeleteList("level", items)}
-          Component={EntryTypeChip}
+          kind="type"
         />
       ) : null}
       {tags ? (
         <ChipList
           items={tags}
           onDelete={(items) => handleDeleteList("tags", items)}
-          Component={TagChip}
+          kind="tag"
         />
       ) : null}
       {logbooks ? (
         <ChipList
           items={logbooks}
           onDelete={(items) => handleDeleteList("logbooks", items)}
-          Component={LogbookChip}
+          kind="logbook"
         />
       ) : null}
     </Stack>

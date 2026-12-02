@@ -25,7 +25,10 @@ const LogDetails = ({ log, className }) => {
           commonmarkSrc={log.source}
         />
       )}
-      <MetadataTable log={log} />
+      <MetadataTable
+        log={log}
+        hasContentAbove={Boolean(log.source) || log?.attachments?.length > 0}
+      />
       {log?.properties && filteredProperties.length > 0 && (
         <Box
           sx={{

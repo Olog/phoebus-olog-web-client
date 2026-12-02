@@ -1,65 +1,79 @@
-import { Stack, Typography } from "@mui/material";
-import { EntryTypeChip } from "../EntryTypeChip";
-import { LogbookChip } from "../LogbookChip";
-import { TagChip } from "../TagChip";
+import { Box, Stack, Typography } from "@mui/material";
+import { EntryPill } from "../EntryPill";
 
-const Key = ({ name, children }) => (
+const NARROW = "@container (max-width: 520px)";
+const MUTED = "#5F6368";
+
+export const metadataLabelSx = {
+  fontSize: 10,
+  fontWeight: 500,
+  letterSpacing: "0.06em",
+  textTransform: "uppercase",
+  color: MUTED
+};
+
+const Column = ({ name, kind, values = [], flex }) => (
   <Stack
-    flexDirection="row"
-    gap={0.5}
-    alignItems="center"
-    flexWrap="wrap"
+    gap={0.75}
+    minWidth={0}
+    sx={{ flex, [NARROW]: { flex: "none", width: "100%" } }}
   >
-    <Typography
-      fontSize="0.75rem"
-      fontWeight="bold"
-      mr={0.5}
+    <Typography sx={metadataLabelSx}>{name}</Typography>
+    <Stack
+      direction="row"
+      flexWrap="wrap"
+      gap={0.75}
     >
-      {name}
-    </Typography>
-    {children}
+      {values.length > 0 ? (
+        values.map((value) => (
+          <EntryPill
+            key={value}
+            kind={kind}
+          >
+            {value}
+          </EntryPill>
+        ))
+      ) : (
+        <Typography
+          color="gray"
+          pl={0.25}
+        >
+          ---
+        </Typography>
+      )}
+    </Stack>
   </Stack>
 );
 
+const names = (items = []) => items.map(({ name }) => name);
+
 const MetadataTable = ({ log }) => (
-  <Stack
-    direction="row"
-    flexWrap="wrap"
-    gap={2}
-    mt={1.5}
-  >
-    <Key name="Logbooks">
-      {log?.logbooks?.map((it) => (
-        <LogbookChip
-          sx={{ fontSize: ".7rem" }}
-          key={it.name}
-          value={it.name}
-        />
-      ))}
-    </Key>
-
-    {log?.tags.length > 0 && (
-      <Key name="Tags">
-        {log?.tags?.map((it) => (
-          <TagChip
-            key={it.name}
-            sx={{ fontSize: ".7rem" }}
-            value={it.name}
-          />
-        ))}
-      </Key>
-    )}
-
-    {log?.level && (
-      <Key name="Entry type">
-        <EntryTypeChip
-          sx={{ fontSize: ".7rem" }}
-          key={log?.level}
-          value={log?.level}
-        />
-      </Key>
-    )}
-  </Stack>
+  <Box sx={{ containerType: "inline-size" }}>
+    <Stack
+      direction="row"
+      gap={3}
+      sx={{ [NARROW]: { flexDirection: "column", gap: 1.5 } }}
+    >
+      <Column
+        name="Logbooks"
+        kind="logbook"
+        values={names(log?.logbooks)}
+        flex="0 0 46%"
+      />
+      <Column
+        name="Tags"
+        kind="tag"
+        values={names(log?.tags)}
+        flex="0 0 28%"
+      />
+      <Column
+        name="Entry type"
+        kind="type"
+        values={log?.level ? [log.level] : []}
+        flex={1}
+      />
+    </Stack>
+  </Box>
 );
 
 export default MetadataTable;
