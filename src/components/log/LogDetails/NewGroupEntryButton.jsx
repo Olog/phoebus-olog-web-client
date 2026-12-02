@@ -5,7 +5,7 @@ import AddIcon from "@mui/icons-material/Add";
 const NewGroupEntryButton = ({ log }) => (
   <Button
     component={Link}
-    to={`/logs/${log.id}/reply`}
+    to={`/logs/${log.id}/new-group-entry`}
     startIcon={<AddIcon sx={{ width: "16px" }} />}
     sx={{
       height: 28,
