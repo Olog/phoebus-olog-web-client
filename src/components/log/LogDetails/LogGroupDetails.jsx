@@ -12,6 +12,7 @@ import {
   Paper,
   Stack,
   Typography,
+  darken,
   styled
 } from "@mui/material";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
@@ -103,6 +104,25 @@ const LogDetailsAccordion = styled(
   }
 });
 
+const dockButtonSx = {
+  alignSelf: "stretch",
+  height: "auto",
+  px: 1.75,
+  "&:hover": {
+    bgcolor: "transparent",
+    color: ({ palette }) => darken(palette.primary.main, 0.15)
+  },
+  "&.Mui-focusVisible": { outline: 2, outlineColor: "primary.main" }
+};
+
+const DockDivider = ({ sx }) => (
+  <Divider
+    orientation="vertical"
+    flexItem
+    sx={{ my: "13px", ...sx }}
+  />
+);
+
 const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
   const user = useUser();
 
@@ -115,7 +135,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
         position: "sticky",
         bottom: 0,
         zIndex: 1,
-        my: 2,
+        mt: 2,
         alignSelf: "center",
         flexShrink: 0,
         display: "flex",
@@ -123,7 +143,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
         gap: 0.75,
         height: 44,
         pl: 2.25,
-        pr: 1,
+        pr: 0.75,
         borderRadius: "22px",
         border: 1,
         borderColor: "divider",
@@ -139,11 +159,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
       >
         {entryCount} entries
       </Typography>
-      <Divider
-        orientation="vertical"
-        flexItem
-        sx={{ mx: 0.75, my: "13px" }}
-      />
+      <DockDivider sx={{ ml: 0.75 }} />
       <Button
         startIcon={
           isExpandedAll ? (
@@ -152,7 +168,8 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
             <UnfoldMoreIcon sx={{ width: "16px" }} />
           )
         }
-        sx={{ color: "primary.dark", fontWeight: 500 }}
+        disableRipple
+        sx={[{ color: "primary.main", fontWeight: 500 }, dockButtonSx]}
         onClick={onExpandAll}
       >
         <Box
@@ -174,7 +191,16 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
           ))}
         </Box>
       </Button>
-      {user && <NewGroupEntryButton log={log} />}
+      {user && (
+        <>
+          <DockDivider />
+          <NewGroupEntryButton
+            log={log}
+            disableRipple
+            sx={[{ borderRadius: "14px" }, dockButtonSx]}
+          />
+        </>
+      )}
     </Paper>
   );
 };
@@ -281,7 +307,7 @@ const LogGroupDetails = ({ log }) => {
         ref={handleParentRef}
         sx={{
           overflow: "auto",
-          padding: "10px 15px 18px 15px",
+          padding: "10px 15px 20px 15px",
           position: "relative"
         }}
       >
@@ -313,16 +339,16 @@ const LogGroupDetails = ({ log }) => {
         padding: "10px 15px 0 15px"
       }}
     >
-      <Box sx={{ border: "2px solid transparent", borderRadius: "4px" }}>
-        <Box
-          borderRadius="4px"
-          bgcolor="#f2f5f7"
-        >
-          <LogHeader
-            log={log}
-            expanded
-          />
-        </Box>
+      <Box
+        borderRadius="4px"
+        bgcolor="#f2f5f7"
+      >
+        <LogHeader
+          log={log}
+          expanded
+        />
+      </Box>
+      <Box px="2px">
         <LogDetails log={log} />
       </Box>
     </Stack>
