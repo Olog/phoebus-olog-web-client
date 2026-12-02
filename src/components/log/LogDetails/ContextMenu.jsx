@@ -46,18 +46,18 @@ export const ContextMenu = ({ log }) => {
         <MenuItem
           component={Link}
           to={`/logs/${log.id}/edit`}
-          sx={{ padding: "4px 12px 4px 8px", fontSize: ".8rem" }}
+          sx={{ padding: "8px 20px 8px 12px", fontSize: ".8rem" }}
           onClick={handleClose}
         >
           <Stack
             flexDirection={"row"}
             alignItems="center"
-            gap={0.5}
+            gap={1}
             color="primary.main"
           >
             <EditIcon
               fontSize="small"
-              sx={{ p: "5px" }}
+              sx={{ p: "3px" }}
             />
             Edit log
           </Stack>
