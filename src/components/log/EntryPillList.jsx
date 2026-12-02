@@ -1,10 +1,6 @@
 import { useRef, useState, useLayoutEffect } from "react";
 import { Chip, Stack, Tooltip } from "@mui/material";
-import { LogbookChip } from "src/components/log/LogbookChip";
-import { TagChip } from "src/components/log/TagChip";
-import { EntryTypeChip } from "src/components/log/EntryTypeChip";
-
-const chipSx = { fontSize: ".65rem", height: "20px" };
+import { EntryPill } from "src/components/log/EntryPill";
 
 export const EntryPillList = ({
   logbooks = [],
@@ -19,27 +15,32 @@ export const EntryPillList = ({
 
   const pills = [
     ...logbooks.map((lb) => (
-      <LogbookChip
+      <EntryPill
         key={`lb-${lb.name}`}
-        value={lb.name}
-        sx={chipSx}
-      />
+        kind="logbook"
+        variant="bordered"
+      >
+        {lb.name}
+      </EntryPill>
     )),
     ...tags.map((t) => (
-      <TagChip
+      <EntryPill
         key={`tag-${t.name}`}
-        value={t.name}
-        sx={chipSx}
-        iconProps={{ width: "12px" }}
-      />
+        kind="tag"
+        variant="bordered"
+      >
+        {t.name}
+      </EntryPill>
     )),
     ...(showLevel && level
       ? [
-          <EntryTypeChip
+          <EntryPill
             key="level"
-            value={level}
-            sx={chipSx}
-          />
+            kind="type"
+            variant="bordered"
+          >
+            {level}
+          </EntryPill>
         ]
       : [])
   ];
@@ -131,8 +132,8 @@ export const EntryPillList = ({
               variant="outlined"
               sx={{
                 flexShrink: 0,
-                fontSize: ".65rem",
-                height: "20px",
+                fontSize: 11,
+                height: 18,
                 cursor: "default"
               }}
             />

@@ -70,7 +70,12 @@ theme = createTheme(theme, {
         main: "#003366"
       },
       name: "ologNavy"
-    })
+    }),
+    entryPill: {
+      logbook: { fill: "#F3E8F7", text: "#6A1B8A", border: "#C9A0DC" },
+      tag: { fill: "#FDEFE0", text: "#8A4208", border: "#E9AE78" },
+      type: { fill: "#ECEEF0", text: "#2B333B", border: "#B4BCC4" }
+    }
   }
 });
 

@@ -22,6 +22,7 @@ import {
   TextField,
   styled
 } from "@mui/material";
+import { EntryPill } from "components/log/EntryPill";
 
 const MultiSelect = styled(
   ({
@@ -35,6 +36,7 @@ const MultiSelect = styled(
     getOptionLabel,
     isOptionEqualToValue,
     isMulti,
+    pillKind = "type",
     ...props
   }) => {
     const { field, fieldState } = useController({
@@ -82,6 +84,22 @@ const MultiSelect = styled(
             }}
           />
         )}
+        renderTags={(value, getTagProps) =>
+          value.map((option, index) => {
+            const { key, ...tagProps } = getTagProps({ index });
+            const optionLabel = getOptionLabel?.(option) ?? option;
+            return (
+              <EntryPill
+                key={key}
+                kind={pillKind}
+                aria-label={optionLabel}
+                {...tagProps}
+              >
+                {optionLabel}
+              </EntryPill>
+            );
+          })
+        }
         multiple={isMulti}
         filterSelectedOptions={isMulti}
         selectOnFocus
@@ -89,7 +107,6 @@ const MultiSelect = styled(
         handleHomeEndKeys
         disablePortal
         sx={{
-          "& .MuiAutocomplete-tag": { fontSize: ".8rem", height: "30px" },
           "& .MuiFormLabel-root": {
             fontSize: ".9rem",
             top: "-4px"
