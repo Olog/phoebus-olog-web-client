@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       open: true,
       proxy: {
         "/Olog": {
-          target: "http://localhost:8080",
+          target: env.OLOG_PROXY_TARGET || "http://localhost:8080",
           changeOrigin: true,
           secure: false
         }
