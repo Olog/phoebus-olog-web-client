@@ -58,7 +58,7 @@ const LogDetailsAccordion = styled(
           aria-controls={`${log.id}-content`}
           id={`${log.id}-header`}
           sx={{
-            borderRadius: isExpanded ? "4px 4px 0 0" : "4px",
+            borderRadius: "4px",
             bgcolor: isSelectedColor,
             display: isExpanded ? "flex" : "block",
             userSelect: "text",
@@ -78,15 +78,7 @@ const LogDetailsAccordion = styled(
             hideNewGroupEntry
           />
         </AccordionSummary>
-        <AccordionDetails
-          sx={{
-            padding: 0,
-            borderWidth: "0 2px 2px 2px",
-            borderStyle: "solid",
-            borderColor: isSelectedColor,
-            borderRadius: "0 0 4px 4px"
-          }}
-        >
+        <AccordionDetails sx={{ padding: "0 2px 2px 2px" }}>
           <LogDetails log={log} />
         </AccordionDetails>
       </Accordion>
@@ -307,7 +299,7 @@ const LogGroupDetails = ({ log }) => {
         ref={handleParentRef}
         sx={{
           overflow: "auto",
-          padding: "10px 15px 20px 15px",
+          padding: "12px 20px 20px 20px",
           position: "relative"
         }}
       >
@@ -336,7 +328,7 @@ const LogGroupDetails = ({ log }) => {
       sx={{
         height: "100%",
         overflow: "auto",
-        padding: "10px 15px 0 15px"
+        padding: "12px 20px 24px 20px"
       }}
     >
       <Box
