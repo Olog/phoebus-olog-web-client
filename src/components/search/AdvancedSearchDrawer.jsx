@@ -125,13 +125,17 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
             fullWidth
           />
         </DisabledTooltip>
-        <TextInput
-          name="properties"
-          label="Properties"
-          control={control}
-          defaultValue=""
-          onBlur={applyFilters}
-        />
+        <DisabledTooltip reason={disabledReason}>
+          <TextInput
+            name="properties"
+            label="Properties"
+            control={control}
+            defaultValue=""
+            disabled={hasQuery}
+            onBlur={applyFilters}
+            fullWidth
+          />
+        </DisabledTooltip>
         <EntryTypeSelect
           onChange={handleSelectChange}
           control={control}
@@ -148,13 +152,17 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
           control={control}
           options={tags?.map((tag) => tag.name)}
         />
-        <TextInput
-          name="owner"
-          label="Author"
-          control={control}
-          defaultValue=""
-          onBlur={applyFilters}
-        />
+        <DisabledTooltip reason={disabledReason}>
+          <TextInput
+            name="owner"
+            label="Author"
+            control={control}
+            defaultValue=""
+            disabled={hasQuery}
+            onBlur={applyFilters}
+            fullWidth
+          />
+        </DisabledTooltip>
         <WizardDateInput
           name="start"
           label="Start Time"
@@ -207,13 +215,17 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
             }
           }}
         />
-        <TextInput
-          name="attachments"
-          label="Attachments"
-          control={control}
-          defaultValue=""
-          onBlur={applyFilters}
-        />
+        <DisabledTooltip reason={disabledReason}>
+          <TextInput
+            name="attachments"
+            label="Attachments"
+            control={control}
+            defaultValue=""
+            disabled={hasQuery}
+            onBlur={applyFilters}
+            fullWidth
+          />
+        </DisabledTooltip>
 
         <Stack
           flexDirection="column"

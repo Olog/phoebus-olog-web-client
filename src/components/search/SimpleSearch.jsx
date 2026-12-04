@@ -29,6 +29,9 @@ const SimpleSearch = () => {
         ...searchParams,
         title: "",
         desc: "",
+        properties: "",
+        owner: "",
+        attachments: "",
         query: getValues("query").trim()
       },
       { replace: true }
