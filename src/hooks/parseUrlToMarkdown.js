@@ -1,4 +1,4 @@
-const urlFormatRegex = /^(https|http):\/\/([^/]+)\/logs\/(\d+)$/;
+export const urlFormatRegex = /^(https|http):\/\/([^/]+)\/logs\/(\d+)$/;
 
 const replaceAt = (text, replacement, start, end) =>
   text.substring(0, start) + replacement + text.substring(end);

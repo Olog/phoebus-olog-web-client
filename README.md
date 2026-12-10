@@ -24,6 +24,12 @@ The following extensions are supported:
 - Image size, e.g. `![alt-text](http://foo.bar.com/image.jpg){width=640 height=480}`. The braces must directly follow the image's closing `)` and hold only `width` and/or `height`, separated by spaces, with no spaces just inside the braces. This is the syntax the Phoebus desktop client accepts; any other text in braces is shown as written.
 - Tables, see https://docs.github.com/en/free-pro-team@latest/github/writing-on-github/organizing-information-with-tables.
 
+### Editing descriptions
+
+Descriptions are edited as Markdown by default. A toggle above the field switches to a rich-text editor, which saves Markdown too, so the desktop client can still read and edit the entry; the browser remembers the choice. An entry is only rewritten when its description is edited, but the first rich-text edit also reformats the rest of the Markdown, e.g. `* * *` becomes `---` and `&` becomes `&amp;`, without changing how it looks.
+
+Some Markdown would look different after a trip through the rich-text editor, e.g. raw HTML, strikethrough, task lists and loose lists. Descriptions that use it stay in Markdown mode, with rich text turned off until the Markdown changes.
+
 ## Current state of affairs:
 
 Available:
