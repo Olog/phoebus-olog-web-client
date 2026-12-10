@@ -10,11 +10,11 @@ const htmlToPlainText = (html) => {
 };
 
 export const CommonMark = styled(
-  ({ commonmarkSrc, className, isSummary, attachments, ...props }) => {
+  ({ commonmarkSrc, className, isSummary, ...props }) => {
     const [html, setHtml] = useState("");
     useEffect(() => {
-      setHtml(renderMarkdown(commonmarkSrc, { attachments }));
-    }, [commonmarkSrc, attachments]);
+      setHtml(renderMarkdown(commonmarkSrc));
+    }, [commonmarkSrc]);
 
     const plainText = htmlToPlainText(html);
 

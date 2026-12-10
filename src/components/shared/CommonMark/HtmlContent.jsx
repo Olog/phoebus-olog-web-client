@@ -1,6 +1,7 @@
 import { Box, styled } from "@mui/material";
 
-const Container = styled(Box)(({ theme }) => {
+// Also used by the rich-text editor
+export const htmlContentStyles = ({ theme }) => {
   return `
 
         word-wrap: break-word;
@@ -160,7 +161,9 @@ const Container = styled(Box)(({ theme }) => {
     font-size: .9rem;
 
     `;
-});
+};
+
+const Container = styled(Box)(htmlContentStyles);
 
 const HtmlContent = ({ html, className, ...props }) => {
   return (

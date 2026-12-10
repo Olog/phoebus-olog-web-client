@@ -1,20 +1,27 @@
-import { Alert, Box, Button, Stack, Typography, styled } from "@mui/material";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useFieldArray } from "react-hook-form";
+import { Alert, Skeleton, Stack, Typography, styled } from "@mui/material";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { useController, useFieldArray } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import { FaMarkdown } from "react-icons/fa";
 import EmbedImageDialog from "./EmbedImageDialog";
-import HtmlPreviewModal from "./HtmlPreviewModal";
-import removeImageMarkup from "./removeImageMarkup";
 import OlogAttachment from "./OlogAttachment";
+import { useEmbeddedAttachments } from "./useEmbeddedAttachments";
 import { ologApi } from "api/ologApi";
 import { ExternalLink } from "components/shared/Link";
-import { TextInput } from "components/shared/input/TextInput";
 import Attachment from "components/Attachment/Attachment";
 import customization from "config/customization";
 import { DroppableFileUploadInput } from "components/shared/input/FileInput";
-import { parseUrlToMarkdown } from "src/hooks/parseUrlToMarkdown";
 import { useFileUtils } from "src/hooks/useFileUtils";
+
+const DescriptionEditor = lazy(() => import("./DescriptionEditor"));
+
+// As tall as the empty editor
+const editorSkeleton = (
+  <Skeleton
+    variant="rounded"
+    sx={{ height: (theme) => theme.spacing(29) }}
+  />
+);
 
 const RenderedAttachmentsContainer = styled("div")(
   ({ hasAttachments, theme }) => ({
@@ -37,8 +44,15 @@ const RenderedAttachmentsContainer = styled("div")(
 );
 
 const Description = ({ form, isEditing }) => {
-  const { control, formState, getValues, setValue } = form;
-  const descriptionRef = useRef();
+  const { control, formState, getValues } = form;
+  const editorRef = useRef();
+  // Registered here, not in the lazy editor: a field that mounts after a
+  // draft is restored keeps showing the draft when the form resets
+  const { field: description } = useController({
+    name: "description",
+    control,
+    defaultValue: ""
+  });
 
   const { convertHeicToJpeg, splitFileName, isConvertingFile } = useFileUtils();
 
@@ -50,7 +64,6 @@ const Description = ({ form, isEditing }) => {
   );
   const [initialImage, setInitialImage] = useState(null);
   const [showEmbedImageDialog, setShowEmbedImageDialog] = useState(false);
-  const [showHtmlPreview, setShowHtmlPreview] = useState(false);
 
   const {
     fields: attachments,
@@ -123,55 +136,21 @@ const Description = ({ form, isEditing }) => {
     }
   };
 
-  /**
-   * When an attachment is removed, update the internal state
-   * and also remove any embeds found in the description
-   */
-  const onAttachmentRemoved = (attachment, index) => {
-    let description = getValues("description") || "";
-    if (description.indexOf(attachment.id) > -1) {
-      // Find potential markup referencing the attachment
-      let updatedDescription = removeImageMarkup(description, attachment.id);
-      setValue("description", updatedDescription);
-    }
-    removeAttachment(index);
-  };
+  const { onDescriptionChanged, onAttachmentRemoved, resolveSrc } =
+    useEmbeddedAttachments({
+      editorRef,
+      getValues,
+      onChange: description.onChange,
+      appendAttachment,
+      removeAttachment,
+      isEditing
+    });
 
-  const handlePaste = (e) => {
-    e.preventDefault();
-    const items = Array.from(e.clipboardData.items);
-    for (let item of items) {
-      if (item.kind === "file" && item.type.match(/^image/)) {
-        const imageFile = item.getAsFile();
-
-        if (!isEditing && imageFile) {
-          setInitialImage(imageFile);
-          setShowEmbedImageDialog(true);
-        }
-      }
-
-      if (item.kind === "string" && item.type.match(/^text\/plain$/)) {
-        item.getAsString((text) => {
-          const { parsedContent, cursorPosition } = parseUrlToMarkdown(
-            text,
-            descriptionRef
-          );
-
-          setValue("description", parsedContent, {
-            shouldDirty: false,
-            shouldTouch: false,
-            shouldValidate: false
-          });
-
-          // Set correct cursor position after paste
-          setTimeout(() => {
-            if (descriptionRef.current) {
-              descriptionRef.current.selectionStart = cursorPosition;
-              descriptionRef.current.selectionEnd = cursorPosition;
-            }
-          }, 0);
-        });
-      }
+  // Opens the embed dialog for images pasted or dropped into the editor
+  const onImageFiles = (files) => {
+    if (!isEditing && files.length > 0) {
+      setInitialImage(files[0]);
+      setShowEmbedImageDialog(true);
     }
   };
 
@@ -186,14 +165,7 @@ const Description = ({ form, isEditing }) => {
     appendAttachment(
       new OlogAttachment({ file: generateUniqueFileName(file), id })
     );
-    const imageMarkup = `![](attachment/${id}){width=${width} height=${height}}`;
-    let description = getValues("description") || "";
-    description += imageMarkup;
-    setValue("description", description, {
-      shouldDirty: false,
-      shouldTouch: false,
-      shouldValidate: false
-    });
+    editorRef.current.insertImage({ id, width, height });
   };
 
   // Set the max attachment filesize
@@ -212,62 +184,46 @@ const Description = ({ form, isEditing }) => {
 
   return (
     <Stack gap={1}>
-      <TextInput
-        name="description"
-        label="Description"
-        control={control}
-        defaultValue=""
-        multiline
-        minRows={7}
-        maxRows={12}
-        sx={{ "& .MuiInputBase-root": { padding: 0 } }}
-        onPaste={handlePaste}
-        inputRef={descriptionRef}
-      />
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-      >
-        <Box mt={1}>
-          <ExternalLink
-            href={`${customization.BACKEND_URL}/help/CommonmarkCheatsheet`}
-            label="CommonMark Formatting Help"
-          >
-            <Stack
-              flexDirection="row"
-              gap={0.5}
-              alignItems="center"
-              justifyContent={"center"}
-            >
-              <FaMarkdown />
-              <Typography
-                fontSize="0.875rem"
-                component="span"
-              >
-                CommonMark Formatting Help
-              </Typography>
-            </Stack>
-          </ExternalLink>
-        </Box>
-        <Stack
-          direction="row"
-          gap={1}
-          mt={0.5}
+      <Stack gap={0.5}>
+        <Typography
+          variant="body2"
+          color="text.secondary"
         >
-          <Button
-            variant="outlined"
-            disabled={isEditing}
-            onClick={() => setShowEmbedImageDialog(true)}
+          Description
+        </Typography>
+        <Suspense fallback={editorSkeleton}>
+          <DescriptionEditor
+            value={description.value ?? ""}
+            onChange={onDescriptionChanged}
+            onBlur={description.onBlur}
+            editorRef={editorRef}
+            resolveSrc={resolveSrc}
+            onImageFiles={onImageFiles}
+            onEmbedImage={
+              isEditing ? undefined : () => setShowEmbedImageDialog(true)
+            }
+            fallback={editorSkeleton}
+          />
+        </Suspense>
+        <ExternalLink
+          href={`${customization.BACKEND_URL}/help/CommonmarkCheatsheet`}
+          label="CommonMark Formatting Help"
+          sx={{ alignSelf: "flex-start", mt: 0.5 }}
+        >
+          <Stack
+            flexDirection="row"
+            gap={0.5}
+            alignItems="center"
           >
-            Embed Image
-          </Button>
-          <Button
-            variant="outlined"
-            onClick={() => setShowHtmlPreview(true)}
-          >
-            Preview
-          </Button>
-        </Stack>
+            <FaMarkdown />
+            <Typography
+              variant="caption"
+              component="span"
+            >
+              CommonMark Formatting Help
+            </Typography>
+          </Stack>
+        </ExternalLink>
       </Stack>
       <Stack mt={2}>
         <RenderedAttachmentsContainer
@@ -309,15 +265,6 @@ const Description = ({ form, isEditing }) => {
         setInitialImage={setInitialImage}
         maxFileSizeMb={maxFileSizeMb}
       />
-      {showHtmlPreview && (
-        <HtmlPreviewModal
-          showHtmlPreview={showHtmlPreview}
-          setShowHtmlPreview={setShowHtmlPreview}
-          commonmarkSrc={getValues("description") ?? ""}
-          useRemoteAttachments={isEditing}
-          attachedFiles={attachments ?? []}
-        />
-      )}
     </Stack>
   );
 };
