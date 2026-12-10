@@ -3,13 +3,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import { FaMarkdown } from "react-icons/fa";
+import DescriptionInput from "./DescriptionInput";
 import EmbedImageDialog from "./EmbedImageDialog";
 import HtmlPreviewModal from "./HtmlPreviewModal";
 import removeImageMarkup from "./removeImageMarkup";
 import OlogAttachment from "./OlogAttachment";
 import { ologApi } from "api/ologApi";
 import { ExternalLink } from "components/shared/Link";
-import { TextInput } from "components/shared/input/TextInput";
+import { resolveImageSrc } from "components/shared/CommonMark/markdownDialect";
 import Attachment from "components/Attachment/Attachment";
 import customization from "config/customization";
 import { DroppableFileUploadInput } from "components/shared/input/FileInput";
@@ -39,6 +40,7 @@ const RenderedAttachmentsContainer = styled("div")(
 const Description = ({ form, isEditing }) => {
   const { control, formState, getValues, setValue } = form;
   const descriptionRef = useRef();
+  const richEditorRef = useRef();
 
   const { convertHeicToJpeg, splitFileName, isConvertingFile } = useFileUtils();
 
@@ -175,6 +177,16 @@ const Description = ({ form, isEditing }) => {
     }
   };
 
+  // Opens the embed dialog for images pasted or dropped into the editor
+  const onImageFiles = (files) => {
+    if (!isEditing && files.length > 0) {
+      setInitialImage(files[0]);
+      setShowEmbedImageDialog(true);
+    }
+  };
+
+  const resolveSrc = (src) => resolveImageSrc(src, getValues("attachments"));
+
   /**
    * Inserts image markup into the description field
    * @param {*} file
@@ -186,6 +198,10 @@ const Description = ({ form, isEditing }) => {
     appendAttachment(
       new OlogAttachment({ file: generateUniqueFileName(file), id })
     );
+    if (richEditorRef.current) {
+      richEditorRef.current.insertImage({ id, width, height });
+      return;
+    }
     const imageMarkup = `![](attachment/${id}){width=${width} height=${height}}`;
     let description = getValues("description") || "";
     description += imageMarkup;
@@ -212,17 +228,13 @@ const Description = ({ form, isEditing }) => {
 
   return (
     <Stack gap={1}>
-      <TextInput
-        name="description"
-        label="Description"
+      <DescriptionInput
+        editorRef={richEditorRef}
         control={control}
-        defaultValue=""
-        multiline
-        minRows={7}
-        maxRows={12}
-        sx={{ "& .MuiInputBase-root": { padding: 0 } }}
         onPaste={handlePaste}
         inputRef={descriptionRef}
+        resolveSrc={resolveSrc}
+        onImageFiles={onImageFiles}
       />
       <Stack
         direction="row"
