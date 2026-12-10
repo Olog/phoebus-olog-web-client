@@ -58,8 +58,9 @@ const EmbedImageDialog = ({
   // If provided with an initial image, then use it
   useEffect(() => {
     if (initialImage) {
-      setImageAttachment(initialImage);
+      convertHeicToJpeg(initialImage).then(setImageAttachment);
     }
+    // eslint-disable-next-line
   }, [initialImage]);
 
   const onFileChanged = async (files) => {
