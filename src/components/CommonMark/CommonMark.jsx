@@ -9,17 +9,11 @@ const htmlToPlainText = (html) => {
   return doc.body.textContent || "";
 };
 
-export const CommonMark = ({
-  commonmarkSrc,
-  isSummary,
-  attachments,
-  sx,
-  ...props
-}) => {
+export const CommonMark = ({ commonmarkSrc, isSummary, sx, ...props }) => {
   const [html, setHtml] = useState("");
   useEffect(() => {
-    setHtml(renderMarkdown(commonmarkSrc, { attachments }));
-  }, [commonmarkSrc, attachments]);
+    setHtml(renderMarkdown(commonmarkSrc));
+  }, [commonmarkSrc]);
 
   const plainText = htmlToPlainText(html);
 

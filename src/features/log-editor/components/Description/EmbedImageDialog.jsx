@@ -40,8 +40,11 @@ export const EmbedImageDialog = ({
   // If provided with an initial image, then use it
   useEffect(() => {
     if (initialImage) {
-      setImageAttachment(initialImage);
+      convertHeicToJpeg(initialImage)
+        .then(setImageAttachment)
+        .catch((error) => console.error("Failed to load image:", error));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialImage]);
 
   const onFileChanged = async (files) => {

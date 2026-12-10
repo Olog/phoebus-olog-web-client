@@ -64,20 +64,13 @@ export const resolveImageSrc = (src, attachments) => {
   return attachment?.url ?? `${customization.BACKEND_URL}/attachment/${id}`;
 };
 
-// DOMPurify's default plus blob:, for attached images not yet uploaded
-const ALLOWED_URI_REGEXP =
-  /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix|blob):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i;
-
-const sanitizeHtml = (html) => DOMPurify.sanitize(html, { ALLOWED_URI_REGEXP });
-
 const md = markdownit().use(imageAttributes);
 
 const renderImage = md.renderer.rules.image;
 md.renderer.rules.image = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
-  token.attrSet("src", resolveImageSrc(token.attrGet("src"), env.attachments));
+  token.attrSet("src", resolveImageSrc(token.attrGet("src")));
   return renderImage(tokens, idx, options, env, self);
 };
 
-export const renderMarkdown = (src, { attachments } = {}) =>
-  sanitizeHtml(md.render(src ?? "", { attachments }));
+export const renderMarkdown = (src) => DOMPurify.sanitize(md.render(src ?? ""));
