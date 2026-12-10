@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import { CommonMark } from "@/components/CommonMark/CommonMark";
-import { parseEmbeddedImages } from "@/utils/parseEmbeddedImages";
 
 export const HtmlPreviewModal = ({
   commonmarkSrc,
@@ -10,17 +8,6 @@ export const HtmlPreviewModal = ({
   setShowHtmlPreview,
   useRemoteAttachments
 }) => {
-  const [modifiedPreviewContent, setModifiedPreviewContent] =
-    useState(commonmarkSrc);
-
-  useEffect(() => {
-    if (!useRemoteAttachments) {
-      setModifiedPreviewContent(
-        parseEmbeddedImages(commonmarkSrc, attachedFiles)
-      );
-    }
-  }, [commonmarkSrc, attachedFiles, useRemoteAttachments]);
-
   return (
     <Modal
       open={showHtmlPreview}
@@ -28,8 +15,8 @@ export const HtmlPreviewModal = ({
       title="Description Preview"
       content={
         <CommonMark
-          commonmarkSrc={modifiedPreviewContent}
-          isPreview
+          commonmarkSrc={commonmarkSrc}
+          attachments={useRemoteAttachments ? undefined : attachedFiles}
         />
       }
       DialogProps={{
