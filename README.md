@@ -21,7 +21,7 @@ Commonmark cheatsheet: https://commonmark.org/help/
 
 The following extensions are supported:
 
-- Image size, e.g. `![alt-text](http://foo.bar.com/image.jpg){width=640 height=480}`.
+- Image size, e.g. `![alt-text](http://foo.bar.com/image.jpg){width=640 height=480}`. The braces must directly follow the image's closing `)` and hold only `width` and/or `height`, separated by spaces, with no spaces just inside the braces. This is the syntax the Phoebus desktop client accepts; any other text in braces is shown as written.
 - Tables, see https://docs.github.com/en/free-pro-team@latest/github/writing-on-github/organizing-information-with-tables.
 
 ## Current state of affairs:
