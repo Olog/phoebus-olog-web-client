@@ -16,10 +16,8 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-import { useEffect, useState } from "react";
 import Modal from "../../../shared/Modal";
 import { CommonMark } from "../../../shared/CommonMark";
-import { parseEmbeddedImages } from "src/hooks/parseEmbeddedImages";
 
 const HtmlPreviewModal = ({
   commonmarkSrc,
@@ -28,17 +26,6 @@ const HtmlPreviewModal = ({
   setShowHtmlPreview,
   useRemoteAttachments
 }) => {
-  const [modifiedPreviewContent, setModifiedPreviewContent] =
-    useState(commonmarkSrc);
-
-  useEffect(() => {
-    if (!useRemoteAttachments) {
-      setModifiedPreviewContent(
-        parseEmbeddedImages(commonmarkSrc, attachedFiles)
-      );
-    }
-  }, [commonmarkSrc, attachedFiles, useRemoteAttachments]);
-
   return (
     <Modal
       open={showHtmlPreview}
@@ -46,8 +33,8 @@ const HtmlPreviewModal = ({
       title="Description Preview"
       content={
         <CommonMark
-          commonmarkSrc={modifiedPreviewContent}
-          isPreview
+          commonmarkSrc={commonmarkSrc}
+          attachments={useRemoteAttachments ? undefined : attachedFiles}
         />
       }
       DialogProps={{

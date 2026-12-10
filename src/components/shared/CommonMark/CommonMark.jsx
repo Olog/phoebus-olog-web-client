@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { styled, Typography } from "@mui/material";
-import markdownit from "markdown-it";
-import markdownItAttrs from "markdown-it-attrs";
-import DOMPurify from "dompurify";
 import HtmlContent from "./HtmlContent";
-import { parseEmbeddedImages } from "src/hooks/parseEmbeddedImages";
-
-const md = markdownit().use(markdownItAttrs);
+import { renderMarkdown } from "./markdownDialect";
 
 const htmlToPlainText = (html) => {
   const parser = new DOMParser();
@@ -15,17 +10,11 @@ const htmlToPlainText = (html) => {
 };
 
 export const CommonMark = styled(
-  ({ commonmarkSrc, className, isSummary, isPreview, ...props }) => {
+  ({ commonmarkSrc, className, isSummary, attachments, ...props }) => {
     const [html, setHtml] = useState("");
     useEffect(() => {
-      const parsedEmbeddedImages = parseEmbeddedImages(commonmarkSrc);
-      const renderedHtml = md.render(parsedEmbeddedImages ?? commonmarkSrc);
-      if (isPreview) {
-        setHtml(renderedHtml);
-      } else {
-        setHtml(DOMPurify.sanitize(renderedHtml));
-      }
-    }, [commonmarkSrc, isPreview]);
+      setHtml(renderMarkdown(commonmarkSrc, { attachments }));
+    }, [commonmarkSrc, attachments]);
 
     const plainText = htmlToPlainText(html);
 
