@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import useFormPersist from "react-hook-form-persist";
@@ -17,12 +17,9 @@ const CreateLog = () => {
   const form = useForm({
     defaultValues: {
       attachments: []
-    },
-    values: {
-      level: defaultLevel
     }
   });
-  const { watch, setValue } = form;
+  const { watch, setValue, getValues } = form;
   const navigate = useNavigate();
 
   /**
@@ -34,6 +31,14 @@ const CreateLog = () => {
     storage: window.localStorage,
     exclude: "attachments" // serializing files is unsupported due to security risks
   });
+
+  // Not through useForm's values, which resets the form when the levels load
+  // and would wipe the restored draft
+  useEffect(() => {
+    if (defaultLevel && !getValues("level")) {
+      setValue("level", defaultLevel);
+    }
+  }, [defaultLevel, getValues, setValue]);
 
   const onSubmit = (formData) => {
     setCreateInProgress(true);
