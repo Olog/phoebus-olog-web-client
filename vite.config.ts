@@ -26,18 +26,7 @@ export default defineConfig(({ mode }) => {
     plugins: [svgr(), react()],
     resolve: {
       alias: {
-        src: "/src",
-        config: "/src/config",
-        components: "/src/components",
-        views: "/src/views",
-        hooks: "/src/hooks",
-        providers: "/src/providers",
-        features: "/src/features",
-        api: "/src/api",
-        lib: "/src/lib",
-        mocks: "/src/mocks",
-        stories: "/src/stories",
-        "test-utils": "/src/test-utils"
+        "@": "/src"
       }
     }
   };

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { WebSocketContext } from "src/providers/WebSocketProvider";
+import { WebSocketContext } from "@/lib/WebSocketProvider";
 
 export const useWebSockets = () => {
   const context = useContext(WebSocketContext);

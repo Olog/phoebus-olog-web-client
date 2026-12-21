@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useShowLogin, useUser } from "features/authSlice";
+import { useShowLogin, useUser } from "@/lib/auth";
 
 export const useIsAuthenticated = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

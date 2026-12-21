@@ -28,25 +28,13 @@ export default defineConfig([
       }
     },
     settings: {
+      "import/internal-regex": "^@/",
       "import/parsers": {
         "@typescript-eslint/parser": [".ts", ".tsx"]
       },
       "import/resolver": {
         alias: {
-          map: [
-            ["src", "./src"],
-            ["config", "./src/config"],
-            ["components", "./src/components"],
-            ["views", "./src/views"],
-            ["hooks", "./src/hooks"],
-            ["providers", "./src/providers"],
-            ["features", "./src/features"],
-            ["api", "./src/api"],
-            ["lib", "./src/lib"],
-            ["mocks", "./src/mocks"],
-            ["stories", "./src/stories"],
-            ["test-utils", "./src/test-utils"]
-          ],
+          map: [["@", "./src"]],
           extensions: [".ts", ".tsx", ".js", ".jsx"]
         }
       },
