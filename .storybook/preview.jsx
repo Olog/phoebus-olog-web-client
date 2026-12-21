@@ -1,6 +1,7 @@
-import { MuiThemeProvider, ReduxProvider } from "providers";
+import MuiThemeProvider from "../src/app/providers/MuiThemeProvider";
+import ReduxProvider from "../src/app/providers/ReduxProvider";
 import { initialize, mswLoader } from "msw-storybook-addon";
-import { defaultHandlers } from "../src/mocks/handlers";
+import { defaultHandlers } from "../src/testing/mocks/handlers";
 
 // Initialize MSW
 initialize({}, defaultHandlers);
