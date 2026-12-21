@@ -31,7 +31,7 @@ const LogDetailsAccordion = styled(
   ({ log, className, refProp, handleExpand, expandedLogs }) => {
     const { id: paramLogId } = useParams();
     const isSelected = log.id === Number(paramLogId);
-    const isSelectedColor = isSelected ? "#0099dc24" : "#f2f5f7";
+    const isSelectedColor = isSelected ? "neutral.selected" : "neutral.surface";
 
     const isExpanded = expandedLogs.includes(log.id);
     return (
@@ -319,7 +319,7 @@ export const LogView = ({ log, dateDescending }) => {
     >
       <Box
         borderRadius="4px"
-        bgcolor="#f2f5f7"
+        bgcolor="neutral.surface"
       >
         <LogHeader
           log={log}

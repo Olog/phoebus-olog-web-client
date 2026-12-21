@@ -101,24 +101,3 @@ export const log = ({
   properties,
   attachments
 });
-
-// Utility test function that will setup the server to respond to the request
-// with a log entry having the desired `title` is the `requestPredicate` is true
-// otherwise will respond with empty search results
-export const testEntry = ({ id, title, createdDate }) =>
-  log({
-    id,
-    owner: "jones",
-    source: `${title} source`,
-    description: `${title} description`,
-    title,
-    createdDate: createdDate || 1656599929021,
-    level: "Normal"
-  });
-
-export const resultList = (testEntries = [], hitCount) => {
-  return {
-    hitCount: hitCount || testEntries.length,
-    logs: [...testEntries]
-  };
-};

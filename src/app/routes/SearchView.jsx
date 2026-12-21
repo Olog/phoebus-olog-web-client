@@ -36,12 +36,12 @@ export const SearchView = () => {
     <Box height="100%">
       <ContentView className="SearchView">
         <Divider
-          sx={{ borderColor: "#E2E8EE" }}
+          sx={{ borderColor: "neutral.divider" }}
           orientation="vertical"
         />
         <SearchResults />
         <Divider
-          sx={{ borderColor: "#E2E8EE" }}
+          sx={{ borderColor: "neutral.divider" }}
           orientation="vertical"
         />
         <LogDetailsContainer

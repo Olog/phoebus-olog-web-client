@@ -40,7 +40,7 @@ export const TimelineMarker = ({ isOriginal, isLast }) => {
               top: dotCentre,
               width: 10,
               height: 10,
-              backgroundColor: "#616161"
+              backgroundColor: "grey.700"
             }}
           />
         </Tooltip>

@@ -21,7 +21,7 @@ export const SortToggleButton = ({ onClick, label, disabled }) => {
       <span style={disabled ? { cursor: "not-allowed" } : undefined}>
         <IconButton
           aria-label={`sort by ${label}, ${dateDescending ? "descending" : "ascending"}`}
-          sx={{ color: "#616161" }}
+          sx={{ color: "grey.700" }}
           onClick={onClick}
           disabled={disabled}
         >

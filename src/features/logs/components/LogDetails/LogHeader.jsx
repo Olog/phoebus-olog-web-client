@@ -65,7 +65,7 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
             <Typography
               sx={{
                 ml: 1,
-                backgroundColor: "#dfdfdf",
+                backgroundColor: "neutral.badge",
                 padding: "4px 6px",
                 borderRadius: "4px",
                 fontSize: ".7rem",
@@ -187,7 +187,7 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
               mr={1}
               sx={{
                 "& > svg": {
-                  color: "#616161",
+                  color: "grey.700",
                   opacity: 0.8,
                   cursor: cursorStyle
                 }

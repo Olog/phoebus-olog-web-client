@@ -2,14 +2,13 @@ import { Box, Stack, Typography } from "@mui/material";
 import { EntryPill } from "@/components/EntryPill";
 
 const NARROW = "@container (max-width: 520px)";
-const MUTED = "#5F6368";
 
 export const metadataLabelSx = {
   fontSize: 10,
   fontWeight: 500,
   letterSpacing: "0.06em",
   textTransform: "uppercase",
-  color: MUTED
+  color: "neutral.mutedText"
 };
 
 const Column = ({ name, kind, values = [], flex }) => (
