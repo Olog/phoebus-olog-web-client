@@ -18,9 +18,9 @@ import {
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
-import LogDetails from "./LogDetails";
-import LogHeader from "./LogHeader";
-import NewGroupEntryButton from "./NewGroupEntryButton";
+import { LogDetails } from "./LogDetails";
+import { LogHeader } from "./LogHeader";
+import { NewGroupEntryButton } from "./NewGroupEntryButton";
 import { ologApi } from "@/lib/ologApi";
 import { getLogEntryGroupId } from "@/utils/logGroups";
 import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
@@ -197,7 +197,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
   );
 };
 
-const LogGroupDetails = ({ log }) => {
+export const LogGroupDetails = ({ log }) => {
   const [parentRef, setParentRef] = useState(null);
   const [logRef, setLogRef] = useState(null);
   const { id: paramLogId } = useParams();
@@ -346,5 +346,3 @@ const LogGroupDetails = ({ log }) => {
     </Stack>
   );
 };
-
-export default LogGroupDetails;

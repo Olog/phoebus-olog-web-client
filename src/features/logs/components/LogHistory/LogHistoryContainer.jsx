@@ -1,9 +1,9 @@
 import { LinearProgress } from "@mui/material";
-import LogHistory from "./LogHistory";
+import { LogHistory } from "./LogHistory";
 import { ologApi } from "@/lib/ologApi";
-import ServerErrorPage from "@/components/errors/ServerErrorPage";
+import { ServerErrorPage } from "@/components/errors/ServerErrorPage";
 
-const LogHistoryContainer = ({ id }) => {
+export const LogHistoryContainer = ({ id }) => {
   const {
     data: currentLog,
     isLoading: loadingCurrentLog,
@@ -13,7 +13,7 @@ const LogHistoryContainer = ({ id }) => {
     data: logHistory,
     isLoading: loadingLogHistory,
     error: logHistoryError
-  } = ologApi.endpoints.getArchivedLogbooks.useQuery({ id });
+  } = ologApi.endpoints.getLogHistory.useQuery({ id });
 
   if (loadingCurrentLog || loadingLogHistory) {
     return <LinearProgress width="100%" />;
@@ -40,4 +40,3 @@ const LogHistoryContainer = ({ id }) => {
 
   return <LogHistory {...{ currentLog, logHistory }} />;
 };
-export default LogHistoryContainer;

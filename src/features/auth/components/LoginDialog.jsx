@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Alert, Button, Stack } from "@mui/material";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 import { TextInput } from "@/components/form/TextInput";
 import { ologApi } from "@/lib/ologApi";
 import { useShowLogin } from "@/lib/auth";
 
-const LoginDialog = () => {
+export const LoginDialog = () => {
   const { control, handleSubmit, reset, resetField, setFocus } = useForm();
   const [loginErrorMessage, setLoginErrorMessage] = useState("");
   const [login, { isSuccess, error }] = ologApi.endpoints.login.useMutation();
@@ -132,5 +132,3 @@ const LoginDialog = () => {
     />
   );
 };
-
-export default LoginDialog;

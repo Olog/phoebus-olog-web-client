@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 import { ExternalLink } from "@/components/Link/ExternalLink";
 
 export const HelpView = () => {

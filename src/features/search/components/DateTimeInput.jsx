@@ -4,14 +4,14 @@ import {
   DialogActions,
   IconButton,
   InputAdornment,
-  TextField,
-  styled
+  TextField
 } from "@mui/material";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { useController } from "react-hook-form";
 import { DateTimePicker, pickersLayoutClasses } from "@mui/x-date-pickers";
 import { useLocaleText } from "@mui/x-date-pickers/internals";
 import dayjs from "dayjs";
+import { inputSx } from "@/components/form/TextInput";
 
 const DATE_FORMAT = "YYYY-MM-DD HH:mm";
 
@@ -105,12 +105,7 @@ const ButtonField = ({
   );
 };
 
-export const ButtonDatePicker = ({
-  value,
-  slots,
-  ButtonFieldProps,
-  ...props
-}) => {
+const ButtonDatePicker = ({ value, slots, ButtonFieldProps, ...props }) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -147,71 +142,58 @@ export const ButtonDatePicker = ({
   );
 };
 
-const WizardDateInput = styled(
-  ({
-    name,
-    label,
-    form,
-    rules,
-    defaultValue,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    onChange,
-    DatePickerProps,
-    applyFilters,
-    ...props
-  }) => {
-    const { control, setValue, trigger } = form;
-    const {
-      field: { ...field },
-      fieldState
-    } = useController({ name, control, rules, defaultValue });
+export const DateTimeInput = ({
+  name,
+  label,
+  form,
+  rules,
+  defaultValue,
+  DatePickerProps,
+  applyFilters,
+  ...props
+}) => {
+  const { control, setValue, trigger } = form;
+  const {
+    field: { ...field },
+    fieldState
+  } = useController({ name, control, rules, defaultValue });
 
-    const onAccept = (dayjsDate) => {
-      if (dayjsDate) {
-        setValue(name, dayjsDate.format(DATE_FORMAT), {
-          shouldValidate: true
-        });
-        trigger(name === "start" ? "end" : "start");
-        applyFilters();
-      }
-    };
+  const onAccept = (dayjsDate) => {
+    if (dayjsDate) {
+      setValue(name, dayjsDate.format(DATE_FORMAT), {
+        shouldValidate: true
+      });
+      trigger(name === "start" ? "end" : "start");
+      applyFilters();
+    }
+  };
 
-    return (
-      <TextField
-        id={name}
-        label={label}
-        helperText={fieldState?.error?.message}
-        error={fieldState?.error}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <ButtonDatePicker
-                value={field.value ?? null}
-                onAccept={onAccept}
-                ButtonFieldProps={{
-                  inputProps: {
-                    "aria-label": `Select Absolute ${label ?? "Date/Time"}`
-                  }
-                }}
-                {...DatePickerProps}
-              />
-            </InputAdornment>
-          )
-        }}
-        {...field}
-        value={field.value ?? ""}
-        sx={{
-          "& .MuiFormLabel-root": {
-            fontSize: ".9rem",
-            top: "-4px"
-          },
-          "& .MuiInputLabel-shrink": { top: "0" },
-          "& .MuiInputBase-input": { padding: "12.5px 15px", fontSize: ".9rem" }
-        }}
-        {...props}
-      />
-    );
-  }
-)({});
-
-export default WizardDateInput;
+  return (
+    <TextField
+      id={name}
+      label={label}
+      helperText={fieldState?.error?.message}
+      error={fieldState?.error}
+      InputProps={{
+        endAdornment: (
+          <InputAdornment position="end">
+            <ButtonDatePicker
+              value={field.value ?? null}
+              onAccept={onAccept}
+              ButtonFieldProps={{
+                inputProps: {
+                  "aria-label": `Select Absolute ${label ?? "Date/Time"}`
+                }
+              }}
+              {...DatePickerProps}
+            />
+          </InputAdornment>
+        )
+      }}
+      {...field}
+      value={field.value ?? ""}
+      sx={inputSx}
+      {...props}
+    />
+  );
+};

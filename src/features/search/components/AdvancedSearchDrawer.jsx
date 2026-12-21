@@ -3,12 +3,12 @@ import { Box, Button, Stack } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
-import WizardDateInput from "./DateTimeInput";
+import { DateTimeInput } from "./DateTimeInput";
 import { DisabledTooltip } from "@/components/DisabledTooltip";
 import { TextInput } from "@/components/form/TextInput";
-import EntryTypeSelect from "@/components/form/EntryTypeSelect";
-import LogbooksMultiSelect from "@/components/form/LogbooksMultiSelect";
-import TagsMultiSelect from "@/components/form/TagsMultiSelect";
+import { EntryTypeSelect } from "@/components/form/EntryTypeSelect";
+import { LogbooksMultiSelect } from "@/components/form/LogbooksMultiSelect";
+import { TagsMultiSelect } from "@/components/form/TagsMultiSelect";
 import { Checkbox } from "@/components/form/Checkbox";
 import { ologApi } from "@/lib/ologApi";
 import {
@@ -163,7 +163,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
             fullWidth
           />
         </DisabledTooltip>
-        <WizardDateInput
+        <DateTimeInput
           name="start"
           label="Start Time"
           form={form}
@@ -189,7 +189,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
             }
           }}
         />
-        <WizardDateInput
+        <DateTimeInput
           name="end"
           label="End Time"
           form={form}

@@ -1,11 +1,11 @@
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 
 /**
  * Simple wrapper for a File object and a (pre-defined) id. The use case is when
  * adding an embedded image into the body/description markup: a unique id must be
  * determined at that point and later referenced when uploading the attachment.
  */
-export default class OlogAttachment {
+export class OlogAttachment {
   file;
   id;
   filename;

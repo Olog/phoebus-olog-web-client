@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
-const NewGroupEntryButton = ({ log, sx, ...props }) => (
+export const NewGroupEntryButton = ({ log, sx, ...props }) => (
   <Button
     component={Link}
     to={`/logs/${log.id}/new-group-entry`}
@@ -23,5 +23,3 @@ const NewGroupEntryButton = ({ log, sx, ...props }) => (
     New group entry
   </Button>
 );
-
-export default NewGroupEntryButton;

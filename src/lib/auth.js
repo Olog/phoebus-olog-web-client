@@ -10,7 +10,7 @@ const initialState = {
 };
 
 const authSlice = createSlice({
-  name: "user",
+  name: "auth",
   initialState,
   reducers: {
     setShowLogin: (state, action) => {
@@ -86,4 +86,4 @@ export const useShowLogout = () => {
     setShowLogout
   };
 };
-export default authSlice.reducer;
+export const authReducer = authSlice.reducer;

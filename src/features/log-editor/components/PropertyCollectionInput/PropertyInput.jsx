@@ -2,7 +2,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import { TextInput } from "@/components/form/TextInput";
 
-const PropertyInput = ({
+export const PropertyInput = ({
   control,
   index,
   property,
@@ -47,4 +47,3 @@ const PropertyInput = ({
     </Paper>
   );
 };
-export default PropertyInput;

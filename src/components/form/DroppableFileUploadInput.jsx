@@ -225,5 +225,3 @@ export const DroppableFileUploadInput = ({
     </StyledDroppableFileUploadArea>
   );
 };
-
-export default DroppableFileUploadInput;

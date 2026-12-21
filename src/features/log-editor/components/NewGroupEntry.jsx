@@ -13,7 +13,7 @@ const cleanLog = (log) => {
   return cleanedLog;
 };
 
-const NewGroupEntry = ({ log }) => {
+export const NewGroupEntry = ({ log }) => {
   const [createInProgress, setCreateInProgress] = useState(false);
   const [createGroupEntry] = ologApi.endpoints.createLog.useMutation();
   const navigate = useNavigate();
@@ -78,4 +78,3 @@ const NewGroupEntry = ({ log }) => {
     </>
   );
 };
-export default NewGroupEntry;

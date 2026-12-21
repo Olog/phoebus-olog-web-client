@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { useSelector } from "react-redux";
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 
 export const defaultSearchPageParamsState = {
   sort: customization.defaultSortDirection,
@@ -33,4 +33,4 @@ export const { toggleSortOrder, incrementPageSize, resetPageSize } =
 export const useSearchPageParams = () =>
   useSelector((state) => state.searchPageParams);
 
-export default searchPageParamsSlice.reducer;
+export const searchPageParamsReducer = searchPageParamsSlice.reducer;

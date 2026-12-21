@@ -20,15 +20,15 @@ import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import { useDispatch } from "react-redux";
 import { InternalButtonLink } from "@/components/Link/InternalLink";
 import { useShowLogin, useShowLogout, useUser } from "@/lib/auth";
-import LoginDialog from "@/features/auth/components/LoginDialog";
-import LogoutDialog from "@/features/auth/components/LogoutDialog";
-import SimpleSearch from "@/features/search/components/SimpleSearch";
+import { LoginDialog } from "@/features/auth/components/LoginDialog";
+import { LogoutDialog } from "@/features/auth/components/LogoutDialog";
+import { SimpleSearch } from "@/features/search/components/SimpleSearch";
 import { SortToggleButton } from "@/features/search/components/SortToggleButton";
 import { toggleSortOrder } from "@/features/search/stores/searchPageParamsSlice";
 import { theme } from "@/config/theme";
 import { useOnPage } from "@/hooks/useOnPage";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 
 const getFieldCount = (searchParams) => {
   let fieldCount = 0;
@@ -45,7 +45,7 @@ const getFieldCount = (searchParams) => {
   return fieldCount;
 };
 
-const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
+export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
   const user = useUser();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -271,4 +271,3 @@ const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
     </AppBar>
   );
 };
-export default AppNavBar;

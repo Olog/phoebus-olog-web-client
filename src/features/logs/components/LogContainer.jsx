@@ -1,8 +1,8 @@
 import { LinearProgress } from "@mui/material";
 import { ologApi } from "@/lib/ologApi";
-import ServerErrorPage from "@/components/errors/ServerErrorPage";
+import { ServerErrorPage } from "@/components/errors/ServerErrorPage";
 
-const LogContainer = ({ id, renderLog }) => {
+export const LogContainer = ({ id, renderLog }) => {
   const {
     data: log,
     isLoading,
@@ -33,4 +33,3 @@ const LogContainer = ({ id, renderLog }) => {
 
   return renderLog({ log });
 };
-export default LogContainer;

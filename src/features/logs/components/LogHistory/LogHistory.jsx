@@ -2,7 +2,7 @@ import { Button, Link, Stack, Tooltip, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
-import LogHistoryEntryCard from "./LogHistoryEntryCard";
+import { LogHistoryEntryCard } from "./LogHistoryEntryCard";
 
 const DownloadButton = ({ currentLog, logHistory }) => {
   const data = {
@@ -28,7 +28,7 @@ const DownloadButton = ({ currentLog, logHistory }) => {
   );
 };
 
-const LogHistory = ({ currentLog, logHistory }) => {
+export const LogHistory = ({ currentLog, logHistory }) => {
   const navigate = useNavigate();
   return (
     <Stack
@@ -121,4 +121,3 @@ const LogHistory = ({ currentLog, logHistory }) => {
     </Stack>
   );
 };
-export default LogHistory;

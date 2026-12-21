@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Box, styled } from "@mui/material";
-import AppNavBar from "./AppNavBar";
+import { AppNavBar } from "./AppNavBar";
 import { AdvancedSearchDrawer } from "@/features/search/components/AdvancedSearchDrawer";
 import { useOnPage } from "@/hooks/useOnPage";
-import { theme } from "@/config/theme";
 import { ologApi } from "@/lib/ologApi";
 
 const Overlay = styled("div")(({ theme }) => ({
@@ -19,7 +18,7 @@ const Overlay = styled("div")(({ theme }) => ({
   }
 }));
 
-const App = styled(({ className }) => {
+export const AppLayout = () => {
   const [advancedSearchOpen, setAdvancedSearchOpen] = useState(false);
   const { onHomePage } = useOnPage();
 
@@ -31,33 +30,34 @@ const App = styled(({ className }) => {
         <Overlay onClick={() => setAdvancedSearchOpen(false)} />
       )}
       <Box
-        sx={{
+        sx={(theme) => ({
           display: "grid",
           gridTemplateColumns: onHomePage ? "auto 2fr" : null,
           gridTemplateRows: "1fr",
           height: "100vh",
           overflow: "auto",
-          transition: "",
           [theme.breakpoints.down("md")]: {
             gridTemplateColumns: "auto"
           }
-        }}
+        })}
       >
         {onHomePage && (
           <AdvancedSearchDrawer advancedSearchOpen={advancedSearchOpen} />
         )}
         <Box
-          className={className}
-          sx={{
+          sx={(theme) => ({
             display: "flex",
             flexFlow: "column",
             height: "100vh",
             overflow: "auto",
+            "& > *": {
+              minHeight: 0
+            },
             [theme.breakpoints.down("md")]: {
               width: "auto",
               height: "auto"
             }
-          }}
+          })}
         >
           <AppNavBar
             advancedSearchOpen={advancedSearchOpen}
@@ -68,9 +68,4 @@ const App = styled(({ className }) => {
       </Box>
     </>
   );
-})({
-  "& > *": {
-    minHeight: 0
-  }
-});
-export default App;
+};

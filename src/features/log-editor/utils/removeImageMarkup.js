@@ -6,7 +6,7 @@
  * @param {*} imageId
  * @returns
  */
-export default function removeImageMarkup(markup, imageId) {
+export function removeImageMarkup(markup, imageId) {
   let index = markup.indexOf(imageId);
   if (index === -1) {
     return markup;

@@ -1,17 +1,14 @@
-import { Stack, styled } from "@mui/material";
-import AttachmentsGallery from "./AttachmentsGallery";
-import OlogAttachment from "@/utils/OlogAttachment";
+import { Stack } from "@mui/material";
+import { AttachmentsGallery } from "./AttachmentsGallery";
+import { OlogAttachment } from "@/utils/OlogAttachment";
 
-export const LogAttachmentsHeader = styled(({ log, className }) => {
+export const LogAttachmentsHeader = ({ log }) => {
   if (!log?.attachments?.length > 0) {
     return null;
   }
 
   return (
-    <Stack
-      mb={1}
-      className={className}
-    >
+    <Stack mb={1}>
       <AttachmentsGallery
         attachments={
           log?.attachments?.map(
@@ -21,4 +18,4 @@ export const LogAttachmentsHeader = styled(({ log, className }) => {
       />
     </Stack>
   );
-})({});
+};

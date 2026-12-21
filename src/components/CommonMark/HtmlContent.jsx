@@ -162,7 +162,7 @@ const Container = styled(Box)(({ theme }) => {
     `;
 });
 
-const HtmlContent = ({ html, className, ...props }) => {
+export const HtmlContent = ({ html, className, ...props }) => {
   return (
     <Container
       dangerouslySetInnerHTML={{ __html: html }}
@@ -171,5 +171,3 @@ const HtmlContent = ({ html, className, ...props }) => {
     />
   );
 };
-
-export default HtmlContent;

@@ -1,7 +1,7 @@
 import { Button, Stack, Typography } from "@mui/material";
 import { useState } from "react";
 import AddBoxIcon from "@mui/icons-material/AddBox";
-import Modal from "./Modal";
+import { Modal } from "./Modal";
 
 export default {
   title: "Common/Modal"

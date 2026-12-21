@@ -1,7 +1,7 @@
 import { Box, Button, Chip, Paper, Stack, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
-const PropertySelector = ({
+export const PropertySelector = ({
   selectedProperties,
   availableProperties,
   addProperty
@@ -52,5 +52,3 @@ const PropertySelector = ({
 
   return <Stack gap={1}>{rows}</Stack>;
 };
-
-export default PropertySelector;

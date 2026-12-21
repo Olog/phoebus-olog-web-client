@@ -1,31 +1,19 @@
-import { Button, styled } from "@mui/material";
-import { useCallback } from "react";
+import { Button } from "@mui/material";
+import { useCallback, useEffect } from "react";
 import { ErrorBoundary, useErrorBoundary } from "react-error-boundary";
 import { ErrorPage } from "./ErrorPage";
-import { useEffectOnMount } from "@/hooks/useMountEffects";
-import { theme } from "@/config/theme";
 
-function ReturnHomeButton({ resetErrorBoundary }) {
-  return (
-    <Button
-      variant="contained"
-      onClick={resetErrorBoundary}
-      aria-label="Reload Page and navigate home"
-    >
-      Return to Home
-    </Button>
-  );
-}
+const ReturnHomeButton = ({ resetErrorBoundary }) => (
+  <Button
+    variant="contained"
+    onClick={resetErrorBoundary}
+    aria-label="Reload Page and navigate home"
+  >
+    Return to Home
+  </Button>
+);
 
-/**
- * ErrorBoundary calls resetErrorBoundary prop of this component
- * @param {string} error error message
- * @param {string} supportHref app support link
- * @param {string} resetErrorBoundary callback for reseting error boundary
- * @param {string} error error object raised by the application
- * @returns
- */
-function AwSnap({ error, supportHref, resetErrorBoundary }) {
+const ErrorFallback = ({ error, resetErrorBoundary }) => {
   console.error("AwSnap", error);
 
   return (
@@ -33,18 +21,18 @@ function AwSnap({ error, supportHref, resetErrorBoundary }) {
       title="Whoops! Something went wrong"
       titleProps={{ component: "h1", variant: "h2" }}
       details={error.stack}
-      supportHref={supportHref}
-      // Navigation etc features don't work after error boundary has been breached
-      // So we must override the secondary action with a button that resets the boundary
+      // Navigation doesn't work once the boundary is breached, so the
+      // secondary action resets the boundary instead of linking home
       SecondaryActionComponent={
         <ReturnHomeButton resetErrorBoundary={resetErrorBoundary} />
       }
     />
   );
-}
+};
 
-function WindowErrorRedirect({ children }) {
+const WindowErrorRedirect = ({ children }) => {
   const { showBoundary } = useErrorBoundary();
+
   const onError = useCallback(
     (event) => {
       showBoundary(event.error ?? event.reason);
@@ -52,35 +40,25 @@ function WindowErrorRedirect({ children }) {
     [showBoundary]
   );
 
-  useEffectOnMount(() => {
+  useEffect(() => {
     window.addEventListener("error", onError);
     window.addEventListener("unhandledrejection", onError);
-    return function cleanup() {
+    return () => {
       window.removeEventListener("error", onError);
       window.removeEventListener("unhandledrejection", onError);
     };
-  });
+  }, [onError]);
 
   return children;
-}
+};
 
-export const AppErrorBoundary = styled(({ children, supportHref }) => {
-  const onReset = () => {
-    window.location.href = "/";
-  };
-
-  return (
-    <ErrorBoundary
-      FallbackComponent={({ resetErrorBoundary, error }) => (
-        <AwSnap
-          supportHref={supportHref}
-          resetErrorBoundary={resetErrorBoundary}
-          error={error}
-        />
-      )}
-      onReset={onReset}
-    >
-      <WindowErrorRedirect>{children}</WindowErrorRedirect>
-    </ErrorBoundary>
-  );
-})(theme);
+export const AppErrorBoundary = ({ children }) => (
+  <ErrorBoundary
+    FallbackComponent={ErrorFallback}
+    onReset={() => {
+      window.location.href = "/";
+    }}
+  >
+    <WindowErrorRedirect>{children}</WindowErrorRedirect>
+  </ErrorBoundary>
+);

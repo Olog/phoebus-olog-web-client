@@ -9,7 +9,7 @@ import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSear
 
 const SEARCH_DEBOUNCE_MS = 300;
 
-const SimpleSearch = () => {
+export const SimpleSearch = () => {
   const { searchParams, setSearchParams } = useEnhancedSearchParams();
 
   const hasAdvancedTextFilters = !!(
@@ -131,5 +131,3 @@ const SimpleSearch = () => {
     </Stack>
   );
 };
-
-export default SimpleSearch;

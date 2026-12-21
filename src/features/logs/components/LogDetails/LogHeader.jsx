@@ -4,12 +4,12 @@ import AttachFileIcon from "@mui/icons-material/AttachFile";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import HistoryIcon from "@mui/icons-material/History";
-import LogDetailActionButton from "./LogDetailActionButton";
-import FormattedDate from "@/components/FormattedDate";
+import { LogDetailActionButton } from "./LogDetailActionButton";
+import { FormattedDate } from "@/components/FormattedDate";
 import { InternalLink } from "@/components/Link/InternalLink";
 import { useUser } from "@/lib/auth";
 
-const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
+export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
   const [copyUrlLabel, setCopyUrlLabel] = useState("Copy URL");
   const timeoutRef = useRef(null);
   const user = useUser();
@@ -218,5 +218,3 @@ const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
     </Stack>
   );
 };
-
-export default LogHeader;

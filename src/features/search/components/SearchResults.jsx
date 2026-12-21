@@ -4,8 +4,7 @@ import {
   Divider,
   LinearProgress,
   Stack,
-  Typography,
-  styled
+  Typography
 } from "@mui/material";
 import { useEffect, useMemo, useRef } from "react";
 import { useDispatch } from "react-redux";
@@ -18,7 +17,7 @@ import {
 } from "@/features/search/stores/searchPageParamsSlice";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
 
-export const SearchResults = styled(({ className }) => {
+export const SearchResults = () => {
   const dispatch = useDispatch();
   const { searchParams } = useEnhancedSearchParams();
 
@@ -60,7 +59,7 @@ export const SearchResults = styled(({ className }) => {
 
   return (
     <Stack
-      className={`SearchResultList ${className}`}
+      className="SearchResultList"
       position="relative"
       sx={{ backgroundColor: "#fafafa", minHeight: 0 }}
     >
@@ -110,4 +109,4 @@ export const SearchResults = styled(({ className }) => {
       )}
     </Stack>
   );
-})({});
+};

@@ -1,20 +1,18 @@
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 const config = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
-  addons: [
-    "@storybook/addon-links",
-  ],
+  addons: ["@storybook/addon-links"],
   framework: {
     name: "@storybook/react-vite",
-    options: {},
+    options: {}
   },
   core: {
     disableTelemetry: true,
-    builder: "@storybook/builder-vite", // 👈 The builder enabled here.
+    builder: "@storybook/builder-vite" // 👈 The builder enabled here.
   },
   docs: {
-    autodocs: "tag",
+    autodocs: "tag"
   },
-  staticDirs: ["../public"],
+  staticDirs: ["../public"]
 };
 export default config;

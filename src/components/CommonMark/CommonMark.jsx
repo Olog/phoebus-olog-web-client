@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { styled, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import markdownit from "markdown-it";
 import markdownItAttrs from "markdown-it-attrs";
 import DOMPurify from "dompurify";
-import HtmlContent from "./HtmlContent";
+import { HtmlContent } from "./HtmlContent";
 import { parseEmbeddedImages } from "@/utils/parseEmbeddedImages";
 
 const md = markdownit().use(markdownItAttrs);
@@ -14,44 +14,47 @@ const htmlToPlainText = (html) => {
   return doc.body.textContent || "";
 };
 
-export const CommonMark = styled(
-  ({ commonmarkSrc, className, isSummary, isPreview, ...props }) => {
-    const [html, setHtml] = useState("");
-    useEffect(() => {
-      const parsedEmbeddedImages = parseEmbeddedImages(commonmarkSrc);
-      const renderedHtml = md.render(parsedEmbeddedImages ?? commonmarkSrc);
-      if (isPreview) {
-        setHtml(renderedHtml);
-      } else {
-        setHtml(DOMPurify.sanitize(renderedHtml));
-      }
-    }, [commonmarkSrc, isPreview]);
-
-    const plainText = htmlToPlainText(html);
-
-    if (isSummary) {
-      return (
-        <Typography
-          className={className}
-          mb={0.2}
-          sx={{
-            maxHeight: "22px",
-            whiteSpace: "nowrap"
-          }}
-          noWrap
-          {...props}
-        >
-          {plainText}
-        </Typography>
-      );
+export const CommonMark = ({
+  commonmarkSrc,
+  isSummary,
+  isPreview,
+  sx,
+  ...props
+}) => {
+  const [html, setHtml] = useState("");
+  useEffect(() => {
+    const parsedEmbeddedImages = parseEmbeddedImages(commonmarkSrc);
+    const renderedHtml = md.render(parsedEmbeddedImages ?? commonmarkSrc);
+    if (isPreview) {
+      setHtml(renderedHtml);
+    } else {
+      setHtml(DOMPurify.sanitize(renderedHtml));
     }
+  }, [commonmarkSrc, isPreview]);
 
+  const plainText = htmlToPlainText(html);
+
+  if (isSummary) {
     return (
-      <HtmlContent
-        className={className}
-        html={html}
+      <Typography
+        mb={0.2}
+        sx={[
+          { maxHeight: "22px", whiteSpace: "nowrap" },
+          ...(Array.isArray(sx) ? sx : [sx])
+        ]}
+        noWrap
         {...props}
-      />
+      >
+        {plainText}
+      </Typography>
     );
   }
-)({});
+
+  return (
+    <HtmlContent
+      sx={sx}
+      html={html}
+      {...props}
+    />
+  );
+};

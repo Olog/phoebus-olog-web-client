@@ -1,10 +1,10 @@
 import { Box, Stack, Typography } from "@mui/material";
-import LogDetails from "@/features/logs/components/LogDetails/LogDetails";
-import FormattedDate from "@/components/FormattedDate";
+import { LogDetails } from "@/features/logs/components/LogDetails/LogDetails";
+import { FormattedDate } from "@/components/FormattedDate";
 
 const HEADER_BG = "#f2f5f7";
 
-const LogHistoryEntryCard = ({ log }) => {
+export const LogHistoryEntryCard = ({ log }) => {
   const displayDate = log.modifyDate || log.createdDate;
   const dateLabel = log.modifyDate ? "Edited at:" : "Created at:";
 
@@ -88,5 +88,3 @@ const LogHistoryEntryCard = ({ log }) => {
     </Box>
   );
 };
-
-export default LogHistoryEntryCard;

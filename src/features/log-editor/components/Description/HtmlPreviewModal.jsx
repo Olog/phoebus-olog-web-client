@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 import { CommonMark } from "@/components/CommonMark/CommonMark";
 import { parseEmbeddedImages } from "@/utils/parseEmbeddedImages";
 
-const HtmlPreviewModal = ({
+export const HtmlPreviewModal = ({
   commonmarkSrc,
   attachedFiles,
   showHtmlPreview,
@@ -39,5 +39,3 @@ const HtmlPreviewModal = ({
     />
   );
 };
-
-export default HtmlPreviewModal;

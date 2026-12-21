@@ -2,12 +2,12 @@ import { Button, FormControl, Grid, Paper, Stack } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import AddIcon from "@mui/icons-material/Add";
-import PropertyInput from "./PropertyInput";
-import PropertySelector from "./PropertySelector";
-import Modal from "@/components/Modal";
+import { PropertyInput } from "./PropertyInput";
+import { PropertySelector } from "./PropertySelector";
+import { Modal } from "@/components/Modal";
 import { ologApi } from "@/lib/ologApi";
 
-const PropertyCollectionInput = ({ control, className }) => {
+export const PropertyCollectionInput = ({ control, className }) => {
   const [showAddProperty, setShowAddProperty] = useState(false);
   const { data: availableProperties } =
     ologApi.endpoints.getProperties.useQuery();
@@ -95,5 +95,3 @@ const PropertyCollectionInput = ({ control, className }) => {
     </FormControl>
   );
 };
-
-export default PropertyCollectionInput;
