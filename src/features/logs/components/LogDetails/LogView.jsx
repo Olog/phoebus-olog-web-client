@@ -21,10 +21,10 @@ import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import { LogDetails } from "./LogDetails";
 import { LogHeader } from "./LogHeader";
 import { NewGroupEntryButton } from "./NewGroupEntryButton";
+import { SwapLabel } from "@/components/SwapLabel";
 import { ologApi } from "@/lib/ologApi";
 import { getLogEntryGroupId } from "@/utils/logGroups";
 import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
-import { useSearchPageParams } from "@/features/search/stores/searchPageParamsSlice";
 import { useUser } from "@/lib/auth";
 
 const LogDetailsAccordion = styled(
@@ -164,24 +164,10 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
         sx={[{ color: "primary.main", fontWeight: 500 }, dockButtonSx]}
         onClick={onExpandAll}
       >
-        <Box
-          component="span"
-          sx={{ display: "inline-grid", textAlign: "left" }}
-        >
-          {["Collapse all", "Expand all"].map((label, index) => (
-            <Box
-              key={label}
-              component="span"
-              sx={{
-                gridArea: "1 / 1",
-                visibility:
-                  isExpandedAll === (index === 0) ? "visible" : "hidden"
-              }}
-            >
-              {label}
-            </Box>
-          ))}
-        </Box>
+        <SwapLabel
+          labels={["Collapse all", "Expand all"]}
+          showFirst={isExpandedAll}
+        />
       </Button>
       {user && (
         <>
@@ -197,7 +183,8 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
   );
 };
 
-export const LogGroupDetails = ({ log }) => {
+// Shows an entry on its own, or with the rest of its group when it has one
+export const LogView = ({ log, dateDescending }) => {
   const [parentRef, setParentRef] = useState(null);
   const [logRef, setLogRef] = useState(null);
   const { id: paramLogId } = useParams();
@@ -209,7 +196,6 @@ export const LogGroupDetails = ({ log }) => {
     error: groupEntriesError
   } = ologApi.endpoints.getLogGroup.useQuery({ groupId });
 
-  const dateDescending = useSearchPageParams().sort === "down";
   const [expandedLogs, setExpandedLogs] = useState([]);
 
   const sortedGroupEntries = useMemo(() => {

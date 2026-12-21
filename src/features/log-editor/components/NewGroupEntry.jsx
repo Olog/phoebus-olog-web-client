@@ -1,72 +1,39 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { Backdrop, CircularProgress } from "@mui/material";
 import { EntryEditor } from "./EntryEditor";
+import { SubmitBackdrop } from "./SubmitBackdrop";
+import {
+  toLogBody,
+  useSubmitLog
+} from "@/features/log-editor/hooks/useSubmitLog";
 import { ologApi } from "@/lib/ologApi";
-import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
-
-const cleanLog = (log) => {
-  let cleanedLog = { ...log };
-  cleanedLog.description = "";
-  cleanedLog.attachments = [];
-  return cleanedLog;
-};
 
 export const NewGroupEntry = ({ log }) => {
-  const [createInProgress, setCreateInProgress] = useState(false);
   const [createGroupEntry] = ologApi.endpoints.createLog.useMutation();
-  const navigate = useNavigate();
-  const { enqueueSnackbar } = useCustomSnackbar();
+  const { submit, inProgress } = useSubmitLog({
+    mutation: createGroupEntry,
+    action: "create group entry"
+  });
 
+  // Starts from the parent entry, without its description and attachments
   const form = useForm({
     defaultValues: {
       attachments: []
     },
     values: {
-      ...cleanLog(log),
+      ...log,
+      description: "",
+      attachments: [],
       level: { name: log?.level, defaultLevel: false }
     }
   });
 
-  const onSubmit = async (formData) => {
-    setCreateInProgress(true);
-    const body = {
-      logbooks: formData.logbooks,
-      tags: formData.tags,
-      properties: formData.properties,
-      title: formData.title,
-      level: formData.level?.name,
-      description: formData.description || "",
-      attachments: formData.attachments || []
-    };
-    createGroupEntry({ log: body, replyTo: log.id })
-      .unwrap()
-      .then((data) => {
-        setCreateInProgress(false);
-        navigate(`/logs/${data.id}`);
-      })
-      .catch((error) => {
-        setCreateInProgress(false);
-        enqueueSnackbar(
-          "Failed to create group entry. Please try again later.",
-          {
-            severity: "error"
-          }
-        );
-        console.error("Failed to create group entry.", error);
-        return error;
-      });
+  const onSubmit = (formData) => {
+    submit({ log: toLogBody(formData), replyTo: log.id });
   };
 
   return (
     <>
-      <Backdrop
-        sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
-        open={createInProgress}
-      >
-        <CircularProgress color="inherit" />
-      </Backdrop>
+      <SubmitBackdrop open={inProgress} />
       <EntryEditor
         {...{
           form,

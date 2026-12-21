@@ -53,6 +53,33 @@ const FileLink = ({ attachment }) => (
   </Link>
 );
 
+const shortFilename = (attachment) => {
+  const splitArr = attachment.filename.split(".");
+  const extension = splitArr[splitArr.length - 1];
+  return `${splitArr[0].substring(0, 7)}...${extension}`;
+};
+
+const AttachmentCaption = ({ attachment }) => (
+  <ImageListItemBar
+    position="below"
+    sx={{
+      "& .MuiImageListItemBar-titleWrap": {
+        padding: "4px 0 0"
+      }
+    }}
+    title={
+      <Tooltip title={attachment.filename}>
+        <Typography
+          fontSize=".775rem"
+          component="span"
+        >
+          {shortFilename(attachment)}
+        </Typography>
+      </Tooltip>
+    }
+  />
+);
+
 const GalleryView = ({ attachments, onPrevious, onNext, currentIndex }) => {
   const attachment = attachments[currentIndex];
 
@@ -146,12 +173,6 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
     }
   };
 
-  const renderAttachmentTitle = (attachment) => {
-    const splitArr = attachment.filename.split(".");
-    const extension = splitArr[splitArr.length - 1];
-    return `${splitArr[0].substring(0, 7)}...${extension}`;
-  };
-
   return (
     <Stack
       mt={0.5}
@@ -171,24 +192,7 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             attachment={attachment}
             size={size}
           />
-          <ImageListItemBar
-            position="below"
-            sx={{
-              "& .MuiImageListItemBar-titleWrap": {
-                padding: "4px 0 0"
-              }
-            }}
-            title={
-              <Tooltip title={attachment.filename}>
-                <Typography
-                  fontSize=".775rem"
-                  component="span"
-                >
-                  {renderAttachmentTitle(attachment)}
-                </Typography>
-              </Tooltip>
-            }
-          />
+          <AttachmentCaption attachment={attachment} />
         </Stack>
       ))}
       {fileAttachments.map((attachment) => (
@@ -206,25 +210,7 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             key={attachment.id}
             attachment={attachment}
           />
-
-          <ImageListItemBar
-            position="below"
-            sx={{
-              "& .MuiImageListItemBar-titleWrap": {
-                padding: "4px 0 0"
-              }
-            }}
-            title={
-              <Tooltip title={attachment.filename}>
-                <Typography
-                  fontSize=".775rem"
-                  component="span"
-                >
-                  {renderAttachmentTitle(attachment)}
-                </Typography>
-              </Tooltip>
-            }
-          />
+          <AttachmentCaption attachment={attachment} />
         </Stack>
       ))}
       <Modal
@@ -239,7 +225,6 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             {...{
               attachments: imageAttachments,
               currentIndex,
-              setCurrentIndex,
               onPrevious,
               onNext
             }}

@@ -4,7 +4,7 @@ import AttachFileIcon from "@mui/icons-material/AttachFile";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import HistoryIcon from "@mui/icons-material/History";
-import { LogDetailActionButton } from "./LogDetailActionButton";
+import { LogActions } from "./LogActions";
 import { FormattedDate } from "@/components/FormattedDate";
 import { InternalLink } from "@/components/Link/InternalLink";
 import { useUser } from "@/lib/auth";
@@ -175,7 +175,7 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
           mb={expanded ? "-3px" : "3px"}
         >
           {expanded && (
-            <LogDetailActionButton
+            <LogActions
               log={log}
               hideNewGroupEntry={hideNewGroupEntry}
             />

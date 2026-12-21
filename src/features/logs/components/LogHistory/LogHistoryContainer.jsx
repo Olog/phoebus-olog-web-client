@@ -19,23 +19,9 @@ export const LogHistoryContainer = ({ id }) => {
     return <LinearProgress width="100%" />;
   }
 
-  const renderError = (error, message) => {
-    if (error.status === 404) {
-      return (
-        <ServerErrorPage
-          message={message}
-          status={error?.code}
-        />
-      );
-    }
+  const error = currentLogError ?? logHistoryError;
+  if (error) {
     return <ServerErrorPage status={error?.code} />;
-  };
-
-  if (currentLogError) {
-    return renderError(currentLogError);
-  }
-  if (logHistoryError) {
-    return renderError(logHistoryError);
   }
 
   return <LogHistory {...{ currentLog, logHistory }} />;

@@ -1,8 +1,7 @@
 import { Button, Link, Stack, Tooltip, Typography } from "@mui/material";
-import { useNavigate } from "react-router-dom";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import { LogHistoryEntryCard } from "./LogHistoryEntryCard";
+import { BackButton } from "@/components/BackButton";
 
 const DownloadButton = ({ currentLog, logHistory }) => {
   const data = {
@@ -29,7 +28,6 @@ const DownloadButton = ({ currentLog, logHistory }) => {
 };
 
 export const LogHistory = ({ currentLog, logHistory }) => {
-  const navigate = useNavigate();
   return (
     <Stack
       px={4}
@@ -56,18 +54,7 @@ export const LogHistory = ({ currentLog, logHistory }) => {
           alignItems="center"
           gap={3}
         >
-          <Tooltip title="Go back">
-            <Button
-              sx={{
-                borderRadius: "100%",
-                minWidth: "fit-content",
-                color: (theme) => theme.palette.text.primary
-              }}
-              onClick={() => navigate(-1)}
-            >
-              <ArrowBackIcon />
-            </Button>
-          </Tooltip>
+          <BackButton />
 
           <Stack
             direction="row"

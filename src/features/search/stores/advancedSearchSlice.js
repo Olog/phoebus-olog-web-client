@@ -1,12 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { useSelector } from "react-redux";
 
-export const defaultAdvancedSearchState = {
+const defaultAdvancedSearchState = {
   groupedEntries: true,
   condensedEntries: false
 };
 
-export const advancedSearchSlice = createSlice({
+const advancedSearchSlice = createSlice({
   name: "advancedSearch",
   initialState: defaultAdvancedSearchState,
   reducers: {

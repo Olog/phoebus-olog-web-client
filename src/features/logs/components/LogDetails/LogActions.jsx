@@ -3,7 +3,7 @@ import { ContextMenu } from "./ContextMenu";
 import { NewGroupEntryButton } from "./NewGroupEntryButton";
 import { useUser } from "@/lib/auth";
 
-export const LogDetailActionButton = ({ log, hideNewGroupEntry }) => {
+export const LogActions = ({ log, hideNewGroupEntry }) => {
   const user = useUser();
 
   return (
