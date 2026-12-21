@@ -1,7 +1,7 @@
 import { configureStore, createSlice } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
-import LogDetails from "./LogDetails";
+import { LogDetails } from "./LogDetails";
 
 export default {
   title: "LogDetails",

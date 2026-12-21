@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import EditIcon from "@mui/icons-material/Edit";
-import FormattedDate from "@/components/FormattedDate";
+import { FormattedDate } from "@/components/FormattedDate";
 import { EntryPillList } from "@/features/search/components/EntryPillList";
 import { CommonMark } from "@/components/CommonMark/CommonMark";
 import { useAdvancedSearch } from "@/features/search/stores/advancedSearchSlice";

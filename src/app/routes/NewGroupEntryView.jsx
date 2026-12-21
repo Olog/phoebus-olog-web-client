@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
-import NewGroupEntry from "@/features/log-editor/components/NewGroupEntry";
-import LogContainer from "@/features/logs/components/LogContainer";
+import { NewGroupEntry } from "@/features/log-editor/components/NewGroupEntry";
+import { LogContainer } from "@/features/logs/components/LogContainer";
 
-const NewGroupEntryView = () => {
+export const NewGroupEntryView = () => {
   const { id } = useParams();
 
   return (
@@ -12,4 +12,3 @@ const NewGroupEntryView = () => {
     />
   );
 };
-export default NewGroupEntryView;

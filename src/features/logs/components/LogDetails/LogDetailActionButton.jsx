@@ -1,9 +1,9 @@
 import { Stack, alpha } from "@mui/material";
 import { ContextMenu } from "./ContextMenu";
-import NewGroupEntryButton from "./NewGroupEntryButton";
+import { NewGroupEntryButton } from "./NewGroupEntryButton";
 import { useUser } from "@/lib/auth";
 
-const LogDetailActionButton = ({ log, hideNewGroupEntry }) => {
+export const LogDetailActionButton = ({ log, hideNewGroupEntry }) => {
   const user = useUser();
 
   return (
@@ -26,5 +26,3 @@ const LogDetailActionButton = ({ log, hideNewGroupEntry }) => {
     </Stack>
   );
 };
-
-export default LogDetailActionButton;

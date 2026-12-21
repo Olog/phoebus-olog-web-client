@@ -2,7 +2,7 @@ import { Box, Stack } from "@mui/material";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import DownloadIcon from "@mui/icons-material/Download";
 
-export const isLocalFile = (attachment) => {
+const isLocalFile = (attachment) => {
   return Boolean(attachment?.file);
 };
 

@@ -1,7 +1,7 @@
 import { Stack, Typography } from "@mui/material";
 import dayjs from "dayjs";
 
-const FormattedDate = ({ date, expanded, ...props }) => {
+export const FormattedDate = ({ date, expanded, ...props }) => {
   const dateFormatted = dayjs(date).format("YYYY-MM-DD");
   const timeFormatted = dayjs(date).format("HH:mm:ss");
 
@@ -27,5 +27,3 @@ const FormattedDate = ({ date, expanded, ...props }) => {
     </Stack>
   );
 };
-
-export default FormattedDate;

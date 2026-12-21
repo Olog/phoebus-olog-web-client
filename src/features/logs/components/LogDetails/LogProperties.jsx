@@ -7,7 +7,7 @@ const activeAttributes = (property) =>
   property.attributes?.filter((it) => it.state.toLowerCase() === "active") ??
   [];
 
-const LogProperties = ({ id, properties }) => {
+export const LogProperties = ({ id, properties }) => {
   const panelRef = useRef(null);
 
   useEffect(() => {
@@ -52,5 +52,3 @@ const LogProperties = ({ id, properties }) => {
     </Stack>
   );
 };
-
-export default LogProperties;

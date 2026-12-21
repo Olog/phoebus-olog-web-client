@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form";
 import { Backdrop, CircularProgress } from "@mui/material";
 import { EntryEditor } from "./EntryEditor";
 import { ologApi } from "@/lib/ologApi";
-import { useWebSockets } from "@/hooks/useWebSockets";
+import { useWebSockets } from "@/lib/WebSocketProvider";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
 
-const EditLog = ({ log }) => {
+export const EditLog = ({ log }) => {
   const navigate = useNavigate();
   const { updatedLogEntryId, setUpdatedLogEntryId } = useWebSockets();
   const { enqueueSnackbar } = useCustomSnackbar();
@@ -100,4 +100,3 @@ const EditLog = ({ log }) => {
     </>
   );
 };
-export default EditLog;

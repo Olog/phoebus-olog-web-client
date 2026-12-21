@@ -22,4 +22,4 @@ export const { updateAdvancedSearch } = advancedSearchSlice.actions;
 export const useAdvancedSearch = () =>
   useSelector((state) => state.advancedSearch);
 
-export default advancedSearchSlice.reducer;
+export const advancedSearchReducer = advancedSearchSlice.reducer;

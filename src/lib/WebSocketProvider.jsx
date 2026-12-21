@@ -1,12 +1,20 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Client } from "@stomp/stompjs";
 import { ologApi, TagTypes } from "./ologApi";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 import { editPageRegex } from "@/hooks/useOnPage";
 
-export const WebSocketContext = createContext();
+const WebSocketContext = createContext();
+
+export const useWebSockets = () => {
+  const context = useContext(WebSocketContext);
+  if (!context) {
+    throw new Error("useWebSocket must be used within a WebSocketProvider");
+  }
+  return context;
+};
 
 const getBasePath = () => {
   try {

@@ -1,31 +1,16 @@
 import packageInfo from "../../package.json";
 
-let customization = {
-  NAME: packageInfo.name,
+export const customization = {
   /**
    * The name of the "level" (legacy name) meta data field.
    */
   level: "Entry Type",
-  /**
-   * Specifies whether to support grouping of log entries.
-   */
-  log_entry_groups_support: true,
 
-  /**
-   * Specifies whether to support editing of log entries.
-   */
-  log_edit_support: true,
-
-  /**
-   * Default search params
-   */
-  defaultSearchParams: { start: "", end: "" },
   defaultSortDirection: "down",
 
   /**
    * Default page size in search
    */
-  defaultRowsPerPageOptions: [10, 30, 50],
   defaultPageSize: 50,
 
   /**
@@ -49,5 +34,3 @@ let customization = {
 
   APP_TITLE: import.meta.env.VITE_APP_APP_TITLE ?? "ESS Logbook"
 };
-
-export default customization;

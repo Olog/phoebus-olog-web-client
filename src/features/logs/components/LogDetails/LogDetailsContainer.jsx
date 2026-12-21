@@ -1,8 +1,8 @@
 import { Stack, Typography } from "@mui/material";
-import LogGroupDetails from "./LogGroupDetails";
-import LogContainer from "@/features/logs/components/LogContainer";
+import { LogGroupDetails } from "./LogGroupDetails";
+import { LogContainer } from "@/features/logs/components/LogContainer";
 
-const LogDetailsContainer = ({ id }) => {
+export const LogDetailsContainer = ({ id }) => {
   if (id) {
     return (
       <LogContainer
@@ -18,5 +18,3 @@ const LogDetailsContainer = ({ id }) => {
     </Stack>
   );
 };
-
-export default LogDetailsContainer;

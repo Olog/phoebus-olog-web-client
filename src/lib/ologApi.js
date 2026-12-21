@@ -1,61 +1,46 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import customization from "@/config/customization";
+import { customization } from "@/config/customization";
 
-export function ologClientInfoHeader() {
-  return {
-    "X-Olog-Client-Info":
-      "Olog Web " + customization.VERSION + " on " + window.navigator.userAgent
-  };
-}
+export const TagTypes = {
+  GetLogs: "GetLogs"
+};
 
-const ologApi = createApi({
+const SEARCH_PARAMS = [
+  "query",
+  "title",
+  "desc",
+  "properties",
+  "start",
+  "end",
+  "level",
+  "logbooks",
+  "tags",
+  "owner",
+  "attachments",
+  "from",
+  "size",
+  "sort",
+  "tz"
+];
+
+export const ologApi = createApi({
   reducerPath: "ologApi",
   baseQuery: fetchBaseQuery({
     baseUrl: customization.BACKEND_URL, // e.g. http://localhost:8080/Olog
     credentials: "include", // send credentials with requests
-    headers: { ...ologClientInfoHeader() }
+    headers: {
+      "X-Olog-Client-Info": `Olog Web ${customization.VERSION} on ${window.navigator.userAgent}`
+    }
   }),
+  tagTypes: Object.values(TagTypes),
   keepUnusedDataFor: 0, // Don't cache anything
   endpoints: (builder) => ({
     searchLogs: builder.query({
-      query: ({
-        query,
-        title,
-        desc,
-        properties,
-        start,
-        end,
-        level,
-        logbooks,
-        tags,
-        owner,
-        attachments,
-        from,
-        size,
-        sort,
-        tz
-      }) => {
-        return {
-          url: "/logs/search",
-          params: {
-            query,
-            title,
-            desc,
-            properties,
-            start,
-            end,
-            level,
-            logbooks,
-            tags,
-            owner,
-            attachments,
-            from,
-            size,
-            sort,
-            tz
-          }
-        };
-      }
+      query: (args) => ({
+        url: "/logs/search",
+        params: Object.fromEntries(SEARCH_PARAMS.map((key) => [key, args[key]]))
+      }),
+      providesTags: [TagTypes.GetLogs]
     }),
     getTags: builder.query({
       query: () => ({
@@ -67,7 +52,7 @@ const ologApi = createApi({
         url: "/logbooks"
       })
     }),
-    getArchivedLogbooks: builder.query({
+    getLogHistory: builder.query({
       query: ({ id }) => ({
         url: `logs/archived/${id}`
       })
@@ -83,12 +68,15 @@ const ologApi = createApi({
     getLog: builder.query({
       query: ({ id }) => ({
         url: `/logs/${id}`
-      })
+      }),
+      providesTags: (result, error, { noInvalidate }) =>
+        noInvalidate ? [] : [TagTypes.GetLogs]
     }),
     getLogGroup: builder.query({
       query: ({ groupId }) => ({
         url: `/logs?properties=Log Entry Group.id.${groupId}`
-      })
+      }),
+      providesTags: [TagTypes.GetLogs]
     }),
     createLog: builder.mutation({
       query: ({ log, replyTo }) => {
@@ -157,25 +145,3 @@ const ologApi = createApi({
     })
   })
 });
-
-export const TagTypes = {
-  GetLogs: "GetLogs"
-};
-
-const enhancedApiWithTags = ologApi.enhanceEndpoints({
-  addTagTypes: Object.values(TagTypes),
-  endpoints: {
-    searchLogs: {
-      providesTags: [TagTypes.GetLogs]
-    },
-    getLogGroup: {
-      providesTags: [TagTypes.GetLogs]
-    },
-    getLog: {
-      providesTags: (result, error, { noInvalidate }) =>
-        noInvalidate ? [] : [TagTypes.GetLogs]
-    }
-  }
-});
-
-export { enhancedApiWithTags as ologApi };

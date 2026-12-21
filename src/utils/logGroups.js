@@ -1,10 +1,4 @@
-import { v4 as uuidv4 } from "uuid";
-
-/**
- * Checks if a log entry contains the special purpose property "Log Entry Group" and returns
- * its id attribute value if it does. Otherwise returns null.
- * @param {*} logEntry
- */
+// Returns the id of the entry's "Log Entry Group" property, or null
 export function getLogEntryGroupId(properties) {
   if (!properties || properties.length === 0) {
     return null;
@@ -22,19 +16,4 @@ export function getLogEntryGroupId(properties) {
     }
   }
   return null;
-}
-
-/**
- * Creates a new Log Entry Group property with an UUID id attribute value.
- */
-export function newLogEntryGroup() {
-  return {
-    name: "Log Entry Group",
-    attributes: [
-      {
-        name: "id",
-        value: uuidv4()
-      }
-    ]
-  };
 }

@@ -3,15 +3,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import { FaMarkdown } from "react-icons/fa";
-import EmbedImageDialog from "./EmbedImageDialog";
-import HtmlPreviewModal from "./HtmlPreviewModal";
-import removeImageMarkup from "@/features/log-editor/utils/removeImageMarkup";
-import OlogAttachment from "@/utils/OlogAttachment";
+import { EmbedImageDialog } from "./EmbedImageDialog";
+import { HtmlPreviewModal } from "./HtmlPreviewModal";
+import { removeImageMarkup } from "@/features/log-editor/utils/removeImageMarkup";
+import { OlogAttachment } from "@/utils/OlogAttachment";
 import { ologApi } from "@/lib/ologApi";
 import { ExternalLink } from "@/components/Link/ExternalLink";
 import { TextInput } from "@/components/form/TextInput";
-import Attachment from "@/features/log-editor/components/Attachment";
-import customization from "@/config/customization";
+import { Attachment } from "@/features/log-editor/components/Attachment";
+import { customization } from "@/config/customization";
 import { DroppableFileUploadInput } from "@/components/form/DroppableFileUploadInput";
 import { parseUrlToMarkdown } from "@/features/log-editor/utils/parseUrlToMarkdown";
 import { useFileUtils } from "@/features/log-editor/hooks/useFileUtils";
@@ -36,7 +36,7 @@ const RenderedAttachmentsContainer = styled("div")(
   })
 );
 
-const Description = ({ form, isEditing }) => {
+export const Description = ({ form, isEditing }) => {
   const { control, formState, getValues, setValue } = form;
   const descriptionRef = useRef();
 
@@ -321,5 +321,3 @@ const Description = ({ form, isEditing }) => {
     </Stack>
   );
 };
-
-export default Description;

@@ -1,6 +1,8 @@
-import MuiThemeProvider from "../src/app/providers/MuiThemeProvider";
-import ReduxProvider from "../src/app/providers/ReduxProvider";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import { Provider } from "react-redux";
 import { initialize, mswLoader } from "msw-storybook-addon";
+import { store } from "../src/app/store";
+import { theme } from "../src/config/theme";
 import { defaultHandlers } from "../src/testing/mocks/handlers";
 
 // Initialize MSW
@@ -18,11 +20,12 @@ const preview = {
   },
   decorators: [
     (Story) => (
-      <MuiThemeProvider>
-        <ReduxProvider>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Provider store={store}>
           <Story />
-        </ReduxProvider>
-      </MuiThemeProvider>
+        </Provider>
+      </ThemeProvider>
     )
   ],
   loaders: [mswLoader]

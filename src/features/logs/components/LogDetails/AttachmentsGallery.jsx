@@ -14,7 +14,7 @@ import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import DownloadIcon from "@mui/icons-material/Download";
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 import { ImageOrFile } from "@/components/ImageOrFile";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 
 const Image = styled(({ attachment, className }) => {
   return (
@@ -111,7 +111,7 @@ const GalleryView = ({ attachments, onPrevious, onNext, currentIndex }) => {
   );
 };
 
-const AttachmentsGallery = ({ attachments, size = 85 }) => {
+export const AttachmentsGallery = ({ attachments, size = 85 }) => {
   const [show, setShow] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -257,5 +257,3 @@ const AttachmentsGallery = ({ attachments, size = 85 }) => {
     </Stack>
   );
 };
-
-export default AttachmentsGallery;

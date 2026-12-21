@@ -7,7 +7,7 @@ import { EntryEditor } from "./EntryEditor";
 import { ologApi } from "@/lib/ologApi";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
 
-const CreateLog = () => {
+export const CreateLog = () => {
   const [createInProgress, setCreateInProgress] = useState(false);
   const [createLog] = ologApi.endpoints.createLog.useMutation();
   const { data: levels } = ologApi.endpoints.getLevels.useQuery();
@@ -83,4 +83,3 @@ const CreateLog = () => {
     </>
   );
 };
-export default CreateLog;

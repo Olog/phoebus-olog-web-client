@@ -5,15 +5,13 @@ import {
   DialogContentText,
   IconButton,
   Stack,
-  Typography,
-  styled
+  Typography
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
-const ModalTitle = styled(({ onClose, className, children }) => {
+const ModalTitle = ({ onClose, children }) => {
   return (
     <Stack
-      className={className}
       flexDirection="row"
       justifyContent="space-between"
       alignItems="center"
@@ -40,9 +38,9 @@ const ModalTitle = styled(({ onClose, className, children }) => {
       </IconButton>
     </Stack>
   );
-})({});
+};
 
-const Modal = ({
+export const Modal = ({
   title,
   content,
   actions,
@@ -71,5 +69,3 @@ const Modal = ({
     </Dialog>
   );
 };
-
-export default Modal;

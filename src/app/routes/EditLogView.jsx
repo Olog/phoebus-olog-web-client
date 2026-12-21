@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
 import { Alert, LinearProgress } from "@mui/material";
-import EditLog from "@/features/log-editor/components/EditLog";
+import { EditLog } from "@/features/log-editor/components/EditLog";
 import { ologApi } from "@/lib/ologApi";
 
-const EditLogView = () => {
+export const EditLogView = () => {
   const { id } = useParams();
   const {
     data: log,
@@ -33,5 +33,3 @@ const EditLogView = () => {
 
   return <EditLog log={log} />;
 };
-
-export default EditLogView;

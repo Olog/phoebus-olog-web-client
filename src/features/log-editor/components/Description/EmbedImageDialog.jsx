@@ -7,12 +7,12 @@ import {
   ImageListItem,
   Stack
 } from "@mui/material";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 import { TextInput } from "@/components/form/TextInput";
 import { DroppableFileUploadInput } from "@/components/form/DroppableFileUploadInput";
 import { useFileUtils } from "@/features/log-editor/hooks/useFileUtils";
 
-const EmbedImageDialog = ({
+export const EmbedImageDialog = ({
   addEmbeddedImage,
   initialImage = null,
   setInitialImage,
@@ -222,5 +222,3 @@ const EmbedImageDialog = ({
     />
   );
 };
-
-export default EmbedImageDialog;

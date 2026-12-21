@@ -47,7 +47,7 @@ const Column = ({ name, kind, values = [], flex }) => (
 
 const names = (items = []) => items.map(({ name }) => name);
 
-const MetadataTable = ({ log }) => (
+export const MetadataTable = ({ log }) => (
   <Box sx={{ containerType: "inline-size" }}>
     <Stack
       direction="row"
@@ -75,5 +75,3 @@ const MetadataTable = ({ log }) => (
     </Stack>
   </Box>
 );
-
-export default MetadataTable;

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Stack, Typography } from "@mui/material";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 import { ologApi } from "@/lib/ologApi";
 import { useShowLogout } from "@/lib/auth";
 
-const LogoutDialog = () => {
+export const LogoutDialog = () => {
   const [logoutErrorMessage, setLogoutErrorMessage] = useState("");
   const [logout, { isSuccess, error }] = ologApi.endpoints.logout.useMutation();
   const { showLogout, setShowLogout } = useShowLogout();
@@ -69,5 +69,3 @@ const LogoutDialog = () => {
     />
   );
 };
-
-export default LogoutDialog;

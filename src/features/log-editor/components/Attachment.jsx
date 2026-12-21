@@ -9,7 +9,7 @@ import {
   styled
 } from "@mui/material";
 import { ImageOrFile, isImage } from "@/components/ImageOrFile";
-import Modal from "@/components/Modal";
+import { Modal } from "@/components/Modal";
 
 const ImageContainer = styled("div")`
   display: flex;
@@ -42,7 +42,12 @@ const StyledAttachmentImage = styled(ImageOrFile)`
   flex-grow: 1;
 `;
 
-const Attachment = ({ attachment, removeAttachment, disabled, className }) => {
+export const Attachment = ({
+  attachment,
+  removeAttachment,
+  disabled,
+  className
+}) => {
   const [showPreview, setShowPreview] = useState(false);
 
   const previewImage = () => {
@@ -108,5 +113,3 @@ const Attachment = ({ attachment, removeAttachment, disabled, className }) => {
     </>
   );
 };
-
-export default Attachment;

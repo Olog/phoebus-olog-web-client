@@ -2,11 +2,11 @@ import { useId, useState } from "react";
 import { Box, Stack } from "@mui/material";
 import { DetailsToggle } from "./DetailsToggle";
 import { LogAttachmentsHeader } from "./LogAttachmentsHeader";
-import LogProperties from "./LogProperties";
-import MetadataTable from "./MetadataTable";
+import { LogProperties } from "./LogProperties";
+import { MetadataTable } from "./MetadataTable";
 import { CommonMark } from "@/components/CommonMark/CommonMark";
 
-const LogDetails = ({ log, className }) => {
+export const LogDetails = ({ log }) => {
   const panelId = useId();
   const [detailsOpen, setDetailsOpen] = useState(false);
 
@@ -21,7 +21,7 @@ const LogDetails = ({ log, className }) => {
 
   return (
     <Stack
-      className={`LogDetails ${className}`}
+      className="LogDetails"
       gap={0}
       pt={1.5}
       pb={1.5}
@@ -53,5 +53,3 @@ const LogDetails = ({ log, className }) => {
     </Stack>
   );
 };
-
-export default LogDetails;

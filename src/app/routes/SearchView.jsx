@@ -1,6 +1,6 @@
 import { Box, Divider, styled } from "@mui/material";
 import { useParams } from "react-router-dom";
-import LogDetailsContainer from "@/features/logs/components/LogDetails/LogDetailsContainer";
+import { LogDetailsContainer } from "@/features/logs/components/LogDetails/LogDetailsContainer";
 import { SearchResults } from "@/features/search/components/SearchResults";
 
 const ContentView = styled(Box)(({ theme }) => ({
@@ -24,7 +24,7 @@ const ContentView = styled(Box)(({ theme }) => ({
   }
 }));
 
-const SearchView = styled(({ className }) => {
+export const SearchView = styled(({ className }) => {
   const { id } = useParams();
 
   return (
@@ -48,5 +48,3 @@ const SearchView = styled(({ className }) => {
     minWidth: 0
   }
 });
-
-export default SearchView;

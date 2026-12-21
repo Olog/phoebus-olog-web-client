@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
 import { useForm } from "react-hook-form";
-import Description from "./Description";
+import { Description } from "./Description";
 
 export default {
   title: "inputs/Description",

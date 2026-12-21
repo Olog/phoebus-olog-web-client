@@ -9,12 +9,12 @@ import {
   Typography
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import Description from "@/features/log-editor/components/Description/Description";
+import { Description } from "@/features/log-editor/components/Description/Description";
 import { TextInput } from "@/components/form/TextInput";
-import LogbooksMultiSelect from "@/components/form/LogbooksMultiSelect";
-import TagsMultiSelect from "@/components/form/TagsMultiSelect";
-import EntryTypeSelect from "@/components/form/EntryTypeSelect";
-import PropertyCollectionInput from "@/features/log-editor/components/PropertyCollectionInput/PropertyCollectionInput";
+import { LogbooksMultiSelect } from "@/components/form/LogbooksMultiSelect";
+import { TagsMultiSelect } from "@/components/form/TagsMultiSelect";
+import { EntryTypeSelect } from "@/components/form/EntryTypeSelect";
+import { PropertyCollectionInput } from "@/features/log-editor/components/PropertyCollectionInput/PropertyCollectionInput";
 import { ologApi } from "@/lib/ologApi";
 import { useIsAuthenticated } from "@/hooks/useIsAuthenticated";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
