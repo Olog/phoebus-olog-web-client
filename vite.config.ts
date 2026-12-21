@@ -39,14 +39,6 @@ export default defineConfig(({ mode }) => {
         stories: "/src/stories",
         "test-utils": "/src/test-utils"
       }
-    },
-    test: {
-      setupFiles: "./src/setupTests.ts",
-      environment: "jsdom",
-      coverage: {
-        reporter: ["lcov", "text"]
-      },
-      outputFile: "coverage/sonar-report.xml"
     }
   };
 });

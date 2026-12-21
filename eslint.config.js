@@ -2,7 +2,6 @@ import { defineConfig } from "eslint/config";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import typescriptEslint from "typescript-eslint";
-import cypress from "eslint-plugin-cypress";
 import prettier from "eslint-config-prettier/flat";
 import globals from "globals";
 import js from "@eslint/js";
@@ -18,7 +17,6 @@ export default defineConfig([
       reactHooks.configs["recommended-latest"],
       importPlugin.flatConfigs.recommended,
       typescriptEslint.configs.recommended,
-      cypress.configs.recommended,
       prettier
     ],
     languageOptions: {
