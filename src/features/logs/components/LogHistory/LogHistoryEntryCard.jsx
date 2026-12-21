@@ -2,8 +2,6 @@ import { Box, Stack, Typography } from "@mui/material";
 import { LogDetails } from "@/features/logs/components/LogDetails/LogDetails";
 import { FormattedDate } from "@/components/FormattedDate";
 
-const HEADER_BG = "#f2f5f7";
-
 export const LogHistoryEntryCard = ({ log }) => {
   const displayDate = log.modifyDate || log.createdDate;
   const dateLabel = log.modifyDate ? "Edited at:" : "Created at:";
@@ -19,7 +17,7 @@ export const LogHistoryEntryCard = ({ log }) => {
       <Box
         sx={{
           borderRadius: "4px 4px 0 0",
-          bgcolor: HEADER_BG,
+          bgcolor: "neutral.surface",
           pt: 1.25,
           pb: 1,
           px: 3
@@ -79,7 +77,7 @@ export const LogHistoryEntryCard = ({ log }) => {
           padding: 0,
           borderWidth: "0 2px 2px 2px",
           borderStyle: "solid",
-          borderColor: HEADER_BG,
+          borderColor: "neutral.surface",
           borderRadius: "0 0 4px 4px"
         }}
       >

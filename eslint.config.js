@@ -7,6 +7,23 @@ import globals from "globals";
 import js from "@eslint/js";
 import importPlugin from "eslint-plugin-import";
 
+const features = ["auth", "logs", "log-editor", "search"];
+const shared = ["components", "hooks", "lib", "utils", "config", "testing"];
+
+// Imports flow one way: shared -> features -> app
+const boundaries = [
+  ...features.map((feature) => ({
+    target: `./src/features/${feature}`,
+    from: "./src/features",
+    except: [`./${feature}`]
+  })),
+  { target: "./src/features", from: "./src/app" },
+  ...shared.map((dir) => ({
+    target: `./src/${dir}`,
+    from: ["./src/features", "./src/app"]
+  }))
+];
+
 export default defineConfig([
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
@@ -61,6 +78,7 @@ export default defineConfig([
         }
       ],
       "import/no-duplicates": "error",
+      "import/no-restricted-paths": ["error", { zones: boundaries }],
       "no-console": [
         "error",
         {

@@ -26,7 +26,7 @@ export const GroupToggle = ({ expanded, count, onToggle }) => {
           top: titleCentre - BUTTON_HEIGHT / 2,
           width: "100%",
           height: BUTTON_HEIGHT,
-          color: "#5F6368",
+          color: "neutral.mutedText",
           "&.Mui-focusVisible": {
             outline: "2px solid #0099db",
             outlineOffset: "-2px"

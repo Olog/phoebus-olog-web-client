@@ -94,6 +94,24 @@ npm start
 
 The application will be available on `http://localhost:3000`.
 
+### Project Structure
+
+The source follows the [bulletproof-react](https://github.com/alan2207/bulletproof-react) layout:
+
+```
+src/
+  app/         providers, router, store, layout and route views
+  features/    auth, logs, log-editor, search (each with components, hooks, stores, utils as needed)
+  components/  shared UI
+  hooks/       shared hooks
+  lib/         API client, auth state, websocket
+  utils/       shared helpers
+  config/      customization and theme
+  testing/     mock data and handlers for Storybook
+```
+
+Imports flow one way, `shared -> features -> app`, and a feature never imports from another feature. ESLint enforces this. Use the `@/` alias for anything outside the current folder.
+
 ### Previewing Components (Storybook)
 
 If you want to view components in isolation (without running the backend or starting the app above),

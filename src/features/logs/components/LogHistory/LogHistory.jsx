@@ -73,7 +73,7 @@ export const LogHistory = ({ currentLog, logHistory }) => {
               <Typography
                 component="span"
                 sx={{
-                  backgroundColor: "#dfdfdf",
+                  backgroundColor: "neutral.badge",
                   padding: "6px 10px",
                   borderRadius: "4px",
                   fontSize: "1rem",

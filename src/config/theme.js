@@ -53,6 +53,14 @@ theme = createTheme(theme, {
       },
       name: "ologNavy"
     }),
+    neutral: {
+      divider: "#E2E8EE",
+      border: "#dedede",
+      surface: "#f2f5f7",
+      badge: "#dfdfdf",
+      mutedText: "#5F6368",
+      selected: "#0099dc24"
+    },
     entryPill: {
       logbook: { fill: "#F3E8F7", text: "#6A1B8A", border: "#C9A0DC" },
       tag: { fill: "#FDEFE0", text: "#8A4208", border: "#E9AE78" },

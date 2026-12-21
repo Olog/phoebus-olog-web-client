@@ -17,7 +17,7 @@ export const KeyValueTable = ({ data }) => (
       <Fragment key={`${name}-${i}`}>
         <Box
           component="span"
-          color="#5F6368"
+          color="neutral.mutedText"
         >
           {name}
         </Box>

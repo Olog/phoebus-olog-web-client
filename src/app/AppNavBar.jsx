@@ -25,7 +25,6 @@ import { LogoutDialog } from "@/features/auth/components/LogoutDialog";
 import { SimpleSearch } from "@/features/search/components/SimpleSearch";
 import { SortToggleButton } from "@/features/search/components/SortToggleButton";
 import { toggleSortOrder } from "@/features/search/stores/searchPageParamsSlice";
-import { theme } from "@/config/theme";
 import { useOnPage } from "@/hooks/useOnPage";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
 import { customization } from "@/config/customization";
@@ -62,8 +61,8 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
     <AppBar
       sx={{
         backgroundColor: "transparent",
-        borderBottom: "1px solid #E2E8EE",
-        color: "#0099dc"
+        borderBottom: (theme) => `1px solid ${theme.palette.neutral.divider}`,
+        color: "primary.main"
       }}
       component={"header"}
       position="static"
@@ -71,7 +70,7 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
     >
       <Toolbar
         disableGutters
-        sx={{
+        sx={(theme) => ({
           display: "grid",
           gridTemplateColumns: onHomePage
             ? "auto 1.25fr auto 2fr"
@@ -95,10 +94,10 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
               display: "none"
             }
           }
-        }}
+        })}
       >
         <Divider
-          sx={{ borderColor: "#E2E8EE" }}
+          sx={{ borderColor: "neutral.divider" }}
           orientation="vertical"
         />
         {onHomePage && (
@@ -120,11 +119,11 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
                     sx={{
                       marginRight: "10px",
                       backgroundColor: advancedSearchOpen
-                        ? "#dedede"
+                        ? "neutral.border"
                         : "inherit",
                       "&:hover": {
                         backgroundColor: advancedSearchOpen
-                          ? "#dedede"
+                          ? "neutral.border"
                           : "#F5F5F5"
                       }
                     }}
@@ -135,7 +134,7 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
                         badgeContent={getFieldCount(searchParams)}
                         color="primary"
                       >
-                        <FilterAltIcon sx={{ color: "#616161" }} />
+                        <FilterAltIcon sx={{ color: "grey.700" }} />
                       </Badge>
                     </Tooltip>
                   </IconButton>
@@ -149,7 +148,7 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
               </Stack>
             </nav>
             <Divider
-              sx={{ borderColor: "#E2E8EE" }}
+              sx={{ borderColor: "neutral.divider" }}
               orientation="vertical"
             />
           </>

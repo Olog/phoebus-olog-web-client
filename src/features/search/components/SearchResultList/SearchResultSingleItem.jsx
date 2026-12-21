@@ -26,7 +26,8 @@ export const SearchResultSingleItem = ({
       pl={0.5}
       sx={{
         position: "relative",
-        borderBottom: insetDivider ? "none" : "1px solid #dedede",
+        borderBottom: (theme) =>
+          insetDivider ? "none" : `1px solid ${theme.palette.neutral.border}`,
         borderRadius: "1px",
         "&:focus": {
           outline: "none"
@@ -42,7 +43,7 @@ export const SearchResultSingleItem = ({
             cursor: "pointer"
           },
           borderRadius: "1px",
-          backgroundColor: "#0099dc24"
+          backgroundColor: "neutral.selected"
         }),
         "&:last-child": {
           borderBottom: "none"
@@ -126,7 +127,7 @@ export const SearchResultSingleItem = ({
             alignItems="center"
             flexShrink={0}
             gap={0.5}
-            sx={{ "& > svg": { color: "#616161", opacity: 0.8 } }}
+            sx={{ "& > svg": { color: "grey.700", opacity: 0.8 } }}
             mt={0.8}
           >
             {log?.attachments?.length > 0 && (
