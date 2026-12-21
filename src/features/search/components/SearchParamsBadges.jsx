@@ -35,6 +35,22 @@ export const SearchParamsBadges = () => {
     logbooks
   } = searchParams;
 
+  // The owner filter is shown as "author"
+  const textChips = [
+    ["title", title],
+    ["desc", desc],
+    ["properties", properties],
+    ["author", owner],
+    ["attachments", attachments],
+    ["start", start],
+    ["end", end]
+  ];
+  const listChips = [
+    ["level", level, "type"],
+    ["tags", tags, "tag"],
+    ["logbooks", logbooks, "logbook"]
+  ];
+
   const handleDelete = (name) => {
     let nameCopy = name;
 
@@ -61,76 +77,26 @@ export const SearchParamsBadges = () => {
       flexWrap="wrap"
       padding={0.5}
     >
-      {title ? (
-        <TextChip
-          name="title"
-          value={title}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {desc ? (
-        <TextChip
-          name="desc"
-          value={desc}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {properties ? (
-        <TextChip
-          name="properties"
-          value={properties}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {owner ? (
-        <TextChip
-          name="author"
-          value={owner}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {attachments ? (
-        <TextChip
-          name="attachments"
-          value={attachments}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {start ? (
-        <TextChip
-          name="start"
-          value={start}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {end ? (
-        <TextChip
-          name="end"
-          value={end}
-          onDelete={handleDelete}
-        />
-      ) : null}
-      {level ? (
-        <ChipList
-          items={level}
-          onDelete={(items) => handleDeleteList("level", items)}
-          kind="type"
-        />
-      ) : null}
-      {tags ? (
-        <ChipList
-          items={tags}
-          onDelete={(items) => handleDeleteList("tags", items)}
-          kind="tag"
-        />
-      ) : null}
-      {logbooks ? (
-        <ChipList
-          items={logbooks}
-          onDelete={(items) => handleDeleteList("logbooks", items)}
-          kind="logbook"
-        />
-      ) : null}
+      {textChips.map(([name, value]) =>
+        value ? (
+          <TextChip
+            key={name}
+            name={name}
+            value={value}
+            onDelete={handleDelete}
+          />
+        ) : null
+      )}
+      {listChips.map(([key, items, kind]) =>
+        items ? (
+          <ChipList
+            key={key}
+            items={items}
+            onDelete={(rest) => handleDeleteList(key, rest)}
+            kind={kind}
+          />
+        ) : null
+      )}
     </Stack>
   );
 };

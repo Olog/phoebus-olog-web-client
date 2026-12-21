@@ -78,6 +78,20 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
     dispatch(updateAdvancedSearch({ [field.name]: value }));
   };
 
+  const textFilter = (name, label) => (
+    <DisabledTooltip reason={disabledReason}>
+      <TextInput
+        name={name}
+        label={label}
+        control={control}
+        defaultValue=""
+        disabled={hasQuery}
+        onBlur={applyFilters}
+        fullWidth
+      />
+    </DisabledTooltip>
+  );
+
   return (
     <Box
       sx={{
@@ -103,39 +117,9 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
         gap={1.5}
         px={1}
       >
-        <DisabledTooltip reason={disabledReason}>
-          <TextInput
-            name="title"
-            label="Title"
-            control={control}
-            defaultValue=""
-            disabled={hasQuery}
-            onBlur={applyFilters}
-            fullWidth
-          />
-        </DisabledTooltip>
-        <DisabledTooltip reason={disabledReason}>
-          <TextInput
-            name="desc"
-            label="Description"
-            control={control}
-            defaultValue=""
-            disabled={hasQuery}
-            onBlur={applyFilters}
-            fullWidth
-          />
-        </DisabledTooltip>
-        <DisabledTooltip reason={disabledReason}>
-          <TextInput
-            name="properties"
-            label="Properties"
-            control={control}
-            defaultValue=""
-            disabled={hasQuery}
-            onBlur={applyFilters}
-            fullWidth
-          />
-        </DisabledTooltip>
+        {textFilter("title", "Title")}
+        {textFilter("desc", "Description")}
+        {textFilter("properties", "Properties")}
         <EntryTypeSelect
           onChange={handleSelectChange}
           control={control}
@@ -152,17 +136,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
           control={control}
           options={tags?.map((tag) => tag.name)}
         />
-        <DisabledTooltip reason={disabledReason}>
-          <TextInput
-            name="owner"
-            label="Author"
-            control={control}
-            defaultValue=""
-            disabled={hasQuery}
-            onBlur={applyFilters}
-            fullWidth
-          />
-        </DisabledTooltip>
+        {textFilter("owner", "Author")}
         <DateTimeInput
           name="start"
           label="Start Time"
@@ -215,17 +189,7 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
             }
           }}
         />
-        <DisabledTooltip reason={disabledReason}>
-          <TextInput
-            name="attachments"
-            label="Attachments"
-            control={control}
-            defaultValue=""
-            disabled={hasQuery}
-            onBlur={applyFilters}
-            fullWidth
-          />
-        </DisabledTooltip>
+        {textFilter("attachments", "Attachments")}
 
         <Stack
           flexDirection="column"

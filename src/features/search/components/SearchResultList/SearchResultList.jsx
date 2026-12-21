@@ -1,16 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Box, CircularProgress, Stack } from "@mui/material";
 import { SearchResultSingleItem } from "./SearchResultSingleItem";
 import { SearchResultGroupItem } from "@/features/search/components/SearchResultList/SearchResultGroupItem/SearchResultGroupItem";
 import { getLogEntryGroupId } from "@/utils/logGroups";
 import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
+import { useAdvancedSearch } from "@/features/search/stores/advancedSearchSlice";
 import {
   incrementPageSize,
   useSearchPageParams
 } from "@/features/search/stores/searchPageParamsSlice";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
+
+// Keeps only the first entry of each group
+const withoutRepeatedGroups = (logs) => {
+  const visitedGroups = new Set();
+  return logs.filter(({ groupId }) => {
+    if (groupId && visitedGroups.has(groupId)) {
+      return false;
+    }
+    visitedGroups.add(groupId);
+    return true;
+  });
+};
 
 export const SearchResultList = ({
   logs,
@@ -22,9 +35,7 @@ export const SearchResultList = ({
   const dispatch = useDispatch();
   const { searchParams, hasQuery } = useEnhancedSearchParams();
 
-  const groupedEntriesActive = useSelector(
-    (state) => state.advancedSearch.groupedEntries
-  );
+  const { groupedEntries } = useAdvancedSearch();
   const dateDescending = useSearchPageParams().sort === "down";
   const searchResultListRef = useRef(null);
   const loadMoreLogsRef = useRef(null);
@@ -33,18 +44,6 @@ export const SearchResultList = ({
   const currentLogEntryId = Number(paramLogId);
 
   const [idToToggleExpand, setIdToToggleExpand] = useState(null);
-
-  const removeSubsequentGroupEntries = (logs) => {
-    const visitedGroups = [];
-    return logs.reduce((res, log) => {
-      if (log.groupId && visitedGroups.includes(log.groupId)) {
-        return [...res];
-      } else {
-        visitedGroups.push(log.groupId);
-        return [...res, log];
-      }
-    }, []);
-  };
 
   const logsWithGroupIds = useMemo(
     () =>
@@ -57,7 +56,7 @@ export const SearchResultList = ({
 
   const logsWithTrimmedGroupIds = useMemo(
     () =>
-      removeSubsequentGroupEntries(
+      withoutRepeatedGroups(
         hasQuery
           ? logsWithGroupIds
           : logsWithGroupIds.toSorted(sortByCreatedDate(dateDescending))
@@ -65,34 +64,31 @@ export const SearchResultList = ({
     [logsWithGroupIds, dateDescending, hasQuery]
   );
 
+  const visibleLogs = groupedEntries
+    ? logsWithTrimmedGroupIds
+    : logsWithGroupIds;
+
   const navigateToEntry = (logId) => {
     navigate(`/logs/${logId}${location.search}`);
   };
 
+  const selectSibling = (sibling) => {
+    if ((sibling?.id ?? "").includes("search-result-log")) {
+      navigateToEntry(sibling.getAttribute("data-id"));
+      sibling.focus();
+    }
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {
-      const nextSibling = e?.target?.nextElementSibling;
-      const id = nextSibling?.id ?? "";
-
-      if (id.includes("search-result-log")) {
-        const logId = nextSibling.getAttribute("data-id");
-        navigateToEntry(logId);
-        nextSibling.focus();
-      }
+      selectSibling(e?.target?.nextElementSibling);
     }
 
     if (e.key === "ArrowUp") {
-      const prevSibling = e?.target?.previousElementSibling;
-      const id = prevSibling?.id ?? "";
-
-      if (id.includes("search-result-log")) {
-        const logId = prevSibling.getAttribute("data-id");
-        navigateToEntry(logId);
-        prevSibling.focus();
-      }
+      selectSibling(e?.target?.previousElementSibling);
     }
 
-    if ((e.key === "ArrowRight") | (e.key === "ArrowLeft")) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       setIdToToggleExpand(currentLogEntryId);
     }
   };
@@ -148,43 +144,27 @@ export const SearchResultList = ({
       id="searchResultList"
       className="SearchResultList"
     >
-      {groupedEntriesActive
-        ? logsWithTrimmedGroupIds?.map((log) => {
-            if (log.groupId) {
-              return (
-                <SearchResultGroupItem
-                  key={log.id}
-                  log={log}
-                  dateDescending={dateDescending}
-                  onClick={navigateToEntry}
-                  handleKeyDown={handleKeyDown}
-                  shouldParentToggleExpand={idToToggleExpand === log.id}
-                  onToggleComplete={() => setIdToToggleExpand(null)}
-                />
-              );
-            } else {
-              return (
-                <SearchResultSingleItem
-                  key={log.id}
-                  log={log}
-                  selected={`${currentLogEntryId}` === `${log.id}`}
-                  onClick={navigateToEntry}
-                  handleKeyDown={handleKeyDown}
-                />
-              );
-            }
-          })
-        : logsWithGroupIds.map((log) => {
-            return (
-              <SearchResultSingleItem
-                key={log.id}
-                log={log}
-                selected={`${currentLogEntryId}` === `${log.id}`}
-                onClick={navigateToEntry}
-                handleKeyDown={handleKeyDown}
-              />
-            );
-          })}
+      {visibleLogs.map((log) =>
+        groupedEntries && log.groupId ? (
+          <SearchResultGroupItem
+            key={log.id}
+            log={log}
+            dateDescending={dateDescending}
+            onClick={navigateToEntry}
+            handleKeyDown={handleKeyDown}
+            shouldParentToggleExpand={idToToggleExpand === log.id}
+            onToggleComplete={() => setIdToToggleExpand(null)}
+          />
+        ) : (
+          <SearchResultSingleItem
+            key={log.id}
+            log={log}
+            selected={`${currentLogEntryId}` === `${log.id}`}
+            onClick={navigateToEntry}
+            handleKeyDown={handleKeyDown}
+          />
+        )
+      )}
       <Box ref={loadMoreLogsRef}>
         {isFetchingSearchResults && (
           <Box

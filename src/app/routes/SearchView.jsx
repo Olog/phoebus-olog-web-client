@@ -2,6 +2,7 @@ import { Box, Divider, styled } from "@mui/material";
 import { useParams } from "react-router-dom";
 import { LogDetailsContainer } from "@/features/logs/components/LogDetails/LogDetailsContainer";
 import { SearchResults } from "@/features/search/components/SearchResults";
+import { useSearchPageParams } from "@/features/search/stores/searchPageParamsSlice";
 
 const ContentView = styled(Box)(({ theme }) => ({
   display: "grid",
@@ -21,15 +22,19 @@ const ContentView = styled(Box)(({ theme }) => ({
       height: "auto",
       minHeight: "auto"
     }
+  },
+  "& > *": {
+    minWidth: 0
   }
 }));
 
-export const SearchView = styled(({ className }) => {
+export const SearchView = () => {
   const { id } = useParams();
+  const dateDescending = useSearchPageParams().sort === "down";
 
   return (
     <Box height="100%">
-      <ContentView className={`SearchView ${className}`}>
+      <ContentView className="SearchView">
         <Divider
           sx={{ borderColor: "#E2E8EE" }}
           orientation="vertical"
@@ -39,12 +44,11 @@ export const SearchView = styled(({ className }) => {
           sx={{ borderColor: "#E2E8EE" }}
           orientation="vertical"
         />
-        <LogDetailsContainer id={id} />
+        <LogDetailsContainer
+          id={id}
+          dateDescending={dateDescending}
+        />
       </ContentView>
     </Box>
   );
-})({
-  "& > *": {
-    minWidth: 0
-  }
-});
+};

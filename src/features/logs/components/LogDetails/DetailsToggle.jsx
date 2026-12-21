@@ -1,5 +1,6 @@
-import { Box, Link } from "@mui/material";
+import { Link } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { SwapLabel } from "@/components/SwapLabel";
 
 export const DetailsToggle = ({ open, panelId, onToggle }) => (
   <Link
@@ -18,23 +19,10 @@ export const DetailsToggle = ({ open, panelId, onToggle }) => (
       fontSize: ".8rem"
     }}
   >
-    <Box
-      component="span"
-      sx={{ display: "inline-grid", textAlign: "left" }}
-    >
-      {["Hide properties", "Show properties"].map((label, index) => (
-        <Box
-          key={label}
-          component="span"
-          sx={{
-            gridArea: "1 / 1",
-            visibility: open === (index === 0) ? "visible" : "hidden"
-          }}
-        >
-          {label}
-        </Box>
-      ))}
-    </Box>
+    <SwapLabel
+      labels={["Hide properties", "Show properties"]}
+      showFirst={open}
+    />
     <ExpandMoreIcon
       sx={{
         fontSize: 16,

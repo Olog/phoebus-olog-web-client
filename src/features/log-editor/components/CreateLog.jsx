@@ -1,18 +1,17 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import useFormPersist from "react-hook-form-persist";
-import { Backdrop, CircularProgress } from "@mui/material";
 import { EntryEditor } from "./EntryEditor";
+import { SubmitBackdrop } from "./SubmitBackdrop";
+import {
+  toLogBody,
+  useSubmitLog
+} from "@/features/log-editor/hooks/useSubmitLog";
 import { ologApi } from "@/lib/ologApi";
-import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
 
 export const CreateLog = () => {
-  const [createInProgress, setCreateInProgress] = useState(false);
   const [createLog] = ologApi.endpoints.createLog.useMutation();
   const { data: levels } = ologApi.endpoints.getLevels.useQuery();
   const defaultLevel = levels?.find((level) => level?.defaultLevel);
-  const { enqueueSnackbar } = useCustomSnackbar();
 
   const form = useForm({
     defaultValues: {
@@ -23,11 +22,8 @@ export const CreateLog = () => {
     }
   });
   const { watch, setValue } = form;
-  const navigate = useNavigate();
 
-  /**
-   * Save/restore form data
-   */
+  // Save/restore form data
   const { clear: clearFormData } = useFormPersist("entryEditorFormData", {
     watch,
     setValue,
@@ -35,44 +31,21 @@ export const CreateLog = () => {
     exclude: "attachments" // serializing files is unsupported due to security risks
   });
 
+  const { submit, inProgress } = useSubmitLog({
+    mutation: createLog,
+    action: "create log entry",
+    onSuccess: clearFormData
+  });
+
   const onSubmit = (formData) => {
-    setCreateInProgress(true);
-
-    const body = {
-      logbooks: formData.logbooks,
-      tags: formData.tags,
-      properties: formData.properties,
-      title: formData.title || "",
-      level: formData.level?.name,
-      description: formData.description || "",
-      attachments: formData.attachments || []
-    };
-
-    createLog({ log: body })
-      .unwrap()
-      .then((data) => {
-        clearFormData();
-        setCreateInProgress(false);
-        navigate(`/logs/${data.id}`);
-      })
-      .catch((error) => {
-        setCreateInProgress(false);
-        enqueueSnackbar("Failed to create log entry. Please try again later.", {
-          severity: "error"
-        });
-        console.error("Failed to create log entry.", error);
-        return error;
-      });
+    submit({
+      log: { ...toLogBody(formData), title: formData.title || "" }
+    });
   };
 
   return (
     <>
-      <Backdrop
-        sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
-        open={createInProgress}
-      >
-        <CircularProgress color="inherit" />
-      </Backdrop>
+      <SubmitBackdrop open={inProgress} />
       <EntryEditor
         {...{
           form,

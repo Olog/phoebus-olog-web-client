@@ -1,13 +1,18 @@
 import { Stack, Typography } from "@mui/material";
-import { LogGroupDetails } from "./LogGroupDetails";
+import { LogView } from "./LogView";
 import { LogContainer } from "@/features/logs/components/LogContainer";
 
-export const LogDetailsContainer = ({ id }) => {
+export const LogDetailsContainer = ({ id, dateDescending }) => {
   if (id) {
     return (
       <LogContainer
         id={id}
-        renderLog={({ log }) => <LogGroupDetails log={log} />}
+        renderLog={({ log }) => (
+          <LogView
+            log={log}
+            dateDescending={dateDescending}
+          />
+        )}
       />
     );
   }

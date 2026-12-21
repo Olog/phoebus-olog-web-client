@@ -16,7 +16,7 @@ const options = {
   }
 };
 
-export function withoutParams(searchParams) {
+function withoutParams(searchParams) {
   const copy = { ...searchParams };
   delete copy.groupedEntries;
   delete copy.condensedEntries;
@@ -27,7 +27,7 @@ const isEmptyObject = (obj) => {
   return Object.keys(obj).length === 0;
 };
 
-export const removeEmptyKeys = (params) => {
+const removeEmptyKeys = (params) => {
   const cleanedParams = {};
 
   Object.entries(withoutParams(params)).forEach(([key, value]) => {
@@ -51,7 +51,7 @@ export const removeEmptyKeys = (params) => {
 
 // `query` is free text, so it bypasses query-string: otherwise "," would parse
 // to an array and "&" or "+" wouldn't survive the round trip.
-export const toUrlSearchParams = (searchParams) => {
+const toUrlSearchParams = (searchParams) => {
   const { query, ...rest } = removeEmptyKeys(searchParams);
   const urlParams = new URLSearchParams(
     queryStringParser.stringify(rest, options)
@@ -62,7 +62,7 @@ export const toUrlSearchParams = (searchParams) => {
   return urlParams;
 };
 
-export const fromUrlSearchParams = (urlParams) => {
+const fromUrlSearchParams = (urlParams) => {
   const rest = new URLSearchParams(urlParams);
   rest.delete("query");
   const parsed = queryStringParser.parse(

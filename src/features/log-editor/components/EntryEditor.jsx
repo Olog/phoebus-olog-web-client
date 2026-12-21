@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Alert,
-  Button,
-  Snackbar,
-  Stack,
-  Tooltip,
-  Typography
-} from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { Alert, Button, Snackbar, Stack, Typography } from "@mui/material";
 import { Description } from "@/features/log-editor/components/Description/Description";
+import { BackButton } from "@/components/BackButton";
 import { TextInput } from "@/components/form/TextInput";
 import { LogbooksMultiSelect } from "@/components/form/LogbooksMultiSelect";
 import { TagsMultiSelect } from "@/components/form/TagsMultiSelect";
@@ -88,18 +81,7 @@ export const EntryEditor = ({
         alignItems="center"
         gap={2}
       >
-        <Tooltip title="Go back">
-          <Button
-            sx={{
-              borderRadius: "100%",
-              minWidth: "fit-content",
-              color: (theme) => theme.palette.text.primary
-            }}
-            onClick={() => navigate(-1)}
-          >
-            <ArrowBackIcon />
-          </Button>
-        </Tooltip>
+        <BackButton />
         <Typography
           component="h2"
           variant="h3"

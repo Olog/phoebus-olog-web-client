@@ -15,8 +15,7 @@ export const PropertyCollectionInput = ({ control, className }) => {
   const {
     fields: properties,
     remove: removeProperty,
-    append: appendProperty,
-    update: updateProperty
+    append: appendProperty
   } = useFieldArray({
     control,
     name: "properties",
@@ -72,7 +71,6 @@ export const PropertyCollectionInput = ({ control, className }) => {
                   control={control}
                   property={property}
                   removeProperty={removeProperty}
-                  updateProperty={updateProperty}
                   hidden={property.name === "Log Entry Group"}
                 />
               );

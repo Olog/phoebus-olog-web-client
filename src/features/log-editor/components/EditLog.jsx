@@ -1,25 +1,32 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { Backdrop, CircularProgress } from "@mui/material";
 import { EntryEditor } from "./EntryEditor";
+import { SubmitBackdrop } from "./SubmitBackdrop";
+import {
+  toLogBody,
+  useSubmitLog
+} from "@/features/log-editor/hooks/useSubmitLog";
 import { ologApi } from "@/lib/ologApi";
 import { useWebSockets } from "@/lib/WebSocketProvider";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
 
 export const EditLog = ({ log }) => {
-  const navigate = useNavigate();
   const { updatedLogEntryId, setUpdatedLogEntryId } = useWebSockets();
   const { enqueueSnackbar } = useCustomSnackbar();
 
-  const [editInProgress, setEditInProgress] = useState(false);
   const [editLog] = ologApi.endpoints.editLog.useMutation();
+  const { submit, inProgress } = useSubmitLog({
+    mutation: editLog,
+    action: "edit log entry",
+    snackbarOptions: { variant: "error" },
+    onFailure: () => setUpdatedLogEntryId(null)
+  });
 
   useEffect(() => {
     if (
       updatedLogEntryId &&
       Number(updatedLogEntryId) === log?.id &&
-      !editInProgress
+      !inProgress
     ) {
       enqueueSnackbar(
         "This log entry has been updated. Please refresh the page.",
@@ -30,7 +37,7 @@ export const EditLog = ({ log }) => {
         }
       );
     }
-  }, [editInProgress, enqueueSnackbar, log?.id, updatedLogEntryId]);
+  }, [inProgress, enqueueSnackbar, log?.id, updatedLogEntryId]);
 
   useEffect(() => {
     return () => {
@@ -49,45 +56,13 @@ export const EditLog = ({ log }) => {
     }
   });
 
-  const onSubmit = async (formData) => {
-    setEditInProgress(true);
-
-    const body = {
-      id: log.id,
-      logbooks: formData.logbooks,
-      tags: formData.tags,
-      properties: formData.properties,
-      title: formData.title,
-      level: formData.level?.name,
-      description: formData.description || "",
-      attachments: formData.attachments || []
-    };
-
-    editLog({ log: body })
-      .unwrap()
-      .then((data) => {
-        setEditInProgress(false);
-        navigate(`/logs/${data.id}`);
-      })
-      .catch((error) => {
-        setUpdatedLogEntryId(null);
-        setEditInProgress(false);
-        enqueueSnackbar("Failed to edit log entry. Please try again later.", {
-          variant: "error"
-        });
-        console.error("Failed to edit log entry.", error);
-        return error;
-      });
+  const onSubmit = (formData) => {
+    submit({ log: { id: log.id, ...toLogBody(formData) } });
   };
 
   return (
     <>
-      <Backdrop
-        sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
-        open={editInProgress}
-      >
-        <CircularProgress color="inherit" />
-      </Backdrop>
+      <SubmitBackdrop open={inProgress} />
       <EntryEditor
         {...{
           form,
