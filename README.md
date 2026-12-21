@@ -7,8 +7,6 @@ Technology stack:
 - ReactJS (main framework)
 - Redux Toolkit (app state, http clients)
 - Remarkable for commonmark processing/rendering (https://github.com/jonschlinkert/remarkable)
-- Jest for unit testing
-- Cypress and docker-compose for end-to-end testing
 - Storybook for previewing components in isolation (without a backend)
 
 ## Commonmark support
@@ -106,43 +104,6 @@ npm run storybook
 ```
 
 Components can then be previewed at `http://localhost:6006/`
-
-### Unit and Component Tests
-
-This test script runs both React Testing Library (RTL) unit tests and [Cypress](https://www.cypress.io/) component tests:
-
-```
-./scripts/test.sh
-```
-
-> **Note:**
->
-> You may see warnings or errors in the console related to being unable
-> to reach the logbook service; these are part of negative tests that exercise
-> the frontend when the service is unavailable, and can be ignored if passing.
-
-### End-To-End Tests
-
-End-to-end testing is run via [Cypress](https://www.cypress.io/), and is provided via a separate project in the `e2e/` folder that does not depend on the frontend code.
-
-You can run tests interactively (this will open cypress, a browser, etc. and execute the tests live) or you can run them headlessly one-time via docker compose (videos of the tests are made available in the `cypress/videos` and `cypress/screenshots` folders, and is ignored by git)
-
-Run end-to-end tests interactively (opens Cypress's test runner in a new window):
-
-```
-# (start the backend services in one console)
-# (start the frontend in another console)
-# In a new console:
-cd e2e
-npm ci
-npm test
-```
-
-Run end-to-end tests headlessly (from the main project directory):
-
-```
-./scripts/e2e-test.sh
-```
 
 ## Deployment
 

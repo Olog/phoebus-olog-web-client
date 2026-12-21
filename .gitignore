@@ -7,11 +7,3 @@ build
 .vscode
 .idea/**
 **/.DS_Store
-
-# Cypress
-**/videos/*
-**/screenshots/*
-**/downloads/*
-
-# Test results
-coverage/*
