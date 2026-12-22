@@ -3,6 +3,11 @@
   "version": "2.9.0",
   "private": true,
   "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",

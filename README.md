@@ -73,7 +73,7 @@ Note that, by default, `VITE_APP_*` variables are only embedded during build tim
 
 In order to develop and test with reasonable effort you will need the proper toolchain:
 
-- Node JS, install latest (>= 17.x) version.
+- Node JS and npm, the versions pinned in `.nvmrc` and `package.json` (`engines`). With nvm: `nvm use`.
 - Docker; backend services are defined via compose files. IMPORTANT: Allocate at least 4 CPU cores and 8GB RAM, consider increasing if tests fail.
 - A reasonably clever text editor. Visual Studio Code is a good alternative as it comes with some support for React development.
 - Optional: a React JS add-on to your browser.
