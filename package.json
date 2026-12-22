@@ -17,7 +17,7 @@
     "@reduxjs/toolkit": "^2.8.2",
     "@stomp/stompjs": "^7.1.1",
     "dayjs": "^1.11.13",
-    "dompurify": "^3.2.6",
+    "dompurify": "^3.5.0",
     "heic2any": "^0.0.4",
     "markdown-it": "^14.1.0",
     "markdown-it-attrs": "^4.3.1",
