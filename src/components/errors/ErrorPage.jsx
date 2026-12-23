@@ -56,7 +56,10 @@ export const ErrorPage = ({
             aria-controls="error-details-content"
             expandIcon={<ExpandMoreIcon />}
           >
-            <Typography variant="body1">
+            <Typography
+              component="span"
+              variant="body1"
+            >
               {showDetails ? "Hide Details" : "Show Details"}
             </Typography>
           </AccordionSummary>

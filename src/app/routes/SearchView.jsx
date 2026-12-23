@@ -15,10 +15,10 @@ const ContentView = styled(Box)(({ theme }) => ({
     height: "100%",
     width: "auto",
     minWidth: 0,
-    "& > div": {
+    "& > div:not(.MuiDivider-root)": {
       flex: 1
     },
-    "& > hr": {
+    "& > .MuiDivider-root": {
       height: "auto",
       minHeight: "auto"
     }

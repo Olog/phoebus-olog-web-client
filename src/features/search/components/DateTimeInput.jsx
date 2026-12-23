@@ -165,19 +165,21 @@ export const DateTimeInput = ({
       label={label}
       helperText={fieldState?.error?.message}
       error={fieldState?.error}
-      InputProps={{
-        endAdornment: (
-          <InputAdornment position="end">
-            <ButtonDatePicker
-              value={field.value ?? null}
-              onAccept={onAccept}
-              ButtonFieldProps={{
-                "aria-label": `Select Absolute ${label ?? "Date/Time"}`
-              }}
-              {...DatePickerProps}
-            />
-          </InputAdornment>
-        )
+      slotProps={{
+        input: {
+          endAdornment: (
+            <InputAdornment position="end">
+              <ButtonDatePicker
+                value={field.value ?? null}
+                onAccept={onAccept}
+                ButtonFieldProps={{
+                  "aria-label": `Select Absolute ${label ?? "Date/Time"}`
+                }}
+                {...DatePickerProps}
+              />
+            </InputAdornment>
+          )
+        }
       }}
       {...field}
       value={field.value ?? ""}
