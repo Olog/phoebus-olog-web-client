@@ -60,17 +60,22 @@ export const SearchResults = () => {
   return (
     <Stack
       className="SearchResultList"
-      position="relative"
-      sx={{ backgroundColor: "#fafafa", minHeight: 0 }}
+      sx={{
+        position: "relative",
+        backgroundColor: "#fafafa",
+        minHeight: 0
+      }}
     >
       {hasBadgeParams && (
         <Box>
-          <Box px={4}>
+          <Box sx={{ px: 4 }}>
             <Stack
-              flexDirection="row"
-              justifyContent="space-between"
-              alignItems="center"
-              pt={1}
+              sx={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+                pt: 1
+              }}
             >
               <SearchParamsBadges />
             </Stack>
@@ -100,9 +105,11 @@ export const SearchResults = () => {
         />
       ) : (
         <Box
-          flex={1}
-          py={2}
-          px={4}
+          sx={{
+            flex: 1,
+            py: 2,
+            px: 4
+          }}
         >
           <Typography>No records found</Typography>
         </Box>

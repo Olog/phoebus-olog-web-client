@@ -48,7 +48,7 @@ const FileLink = ({ attachment }) => (
     <ImageOrFile
       attachment={attachment}
       alt={`file: ${attachment.filename}`}
-      fontSize={85}
+      sx={{ fontSize: 85 }}
     />
   </Link>
 );
@@ -70,8 +70,8 @@ const AttachmentCaption = ({ attachment }) => (
     title={
       <Tooltip title={attachment.filename}>
         <Typography
-          fontSize=".775rem"
           component="span"
+          sx={{ fontSize: ".775rem" }}
         >
           {shortFilename(attachment)}
         </Typography>
@@ -85,9 +85,13 @@ const GalleryView = ({ attachments, onPrevious, onNext, currentIndex }) => {
 
   return (
     <Stack
-      alignItems="center"
-      justifyContent="space-between"
-      sx={{ maxWidth: "100%", maxHeight: "100%", margin: "0 auto" }}
+      sx={{
+        alignItems: "center",
+        justifyContent: "space-between",
+        maxWidth: "100%",
+        maxHeight: "100%",
+        margin: "0 auto"
+      }}
     >
       <Image
         {...{
@@ -98,14 +102,16 @@ const GalleryView = ({ attachments, onPrevious, onNext, currentIndex }) => {
         }}
       />
       <Stack
-        width="100%"
-        maxWidth="350px"
-        flexWrap="wrap"
         direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        gap={2}
-        pt={4}
+        sx={{
+          width: "100%",
+          maxWidth: "350px",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 2,
+          pt: 4
+        }}
       >
         <Button
           component="a"
@@ -175,18 +181,22 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
 
   return (
     <Stack
-      mt={0.5}
-      gap={1.5}
-      flexWrap={"wrap"}
-      flexDirection="row"
       onKeyUp={onKeyPress}
+      sx={{
+        mt: 0.5,
+        gap: 1.5,
+        flexWrap: "wrap",
+        flexDirection: "row"
+      }}
     >
       {imageAttachments.map((attachment, index) => (
         <Stack
-          alignItems="center"
           key={attachment.id}
           onClick={() => onClick(index)}
-          sx={{ cursor: "pointer" }}
+          sx={{
+            alignItems: "center",
+            cursor: "pointer"
+          }}
         >
           <Image
             attachment={attachment}
@@ -197,10 +207,11 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
       ))}
       {fileAttachments.map((attachment) => (
         <Stack
-          alignItems="center"
           key={attachment.id}
           sx={{
+            alignItems: "center",
             cursor: "pointer",
+
             "&:hover > a > div > .file-overlay": {
               display: "block"
             }

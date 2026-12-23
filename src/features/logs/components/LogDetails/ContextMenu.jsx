@@ -50,10 +50,12 @@ export const ContextMenu = ({ log }) => {
           onClick={handleClose}
         >
           <Stack
-            flexDirection={"row"}
-            alignItems="center"
-            gap={1}
-            color="primary.main"
+            sx={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 1,
+              color: "primary.main"
+            }}
           >
             <EditIcon
               fontSize="small"

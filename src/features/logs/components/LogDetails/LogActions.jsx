@@ -9,9 +9,11 @@ export const LogActions = ({ log, hideNewGroupEntry }) => {
   return (
     <Stack
       direction="row"
-      alignItems="center"
-      gap={1}
       onClick={(e) => e.stopPropagation()}
+      sx={{
+        alignItems: "center",
+        gap: 1
+      }}
     >
       {user && !hideNewGroupEntry && (
         <NewGroupEntryButton

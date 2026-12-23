@@ -145,9 +145,11 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
       <LayersOutlinedIcon sx={{ fontSize: 16, color: "text.secondary" }} />
       <Typography
         variant="body2"
-        color="text.secondary"
-        fontSize="0.8rem"
-        fontWeight={500}
+        sx={{
+          color: "text.secondary",
+          fontSize: "0.8rem",
+          fontWeight: 500
+        }}
       >
         {entryCount} entries
       </Typography>
@@ -318,15 +320,17 @@ export const LogView = ({ log, dateDescending }) => {
       }}
     >
       <Box
-        borderRadius="4px"
-        bgcolor="neutral.surface"
+        sx={{
+          borderRadius: "4px",
+          bgcolor: "neutral.surface"
+        }}
       >
         <LogHeader
           log={log}
           expanded
         />
       </Box>
-      <Box px="2px">
+      <Box sx={{ px: "2px" }}>
         <LogDetails log={log} />
       </Box>
     </Stack>

@@ -64,12 +64,13 @@ export const SimpleSearch = () => {
   return (
     <Stack
       component="form"
-      gap={1}
-      width="100%"
       onSubmit={handleSubmit(onSubmit)}
       sx={{
+        gap: 1,
+        width: "100%",
         flex: 3,
         padding: "0 14px 0 38px",
+
         "& .MuiFormLabel-root[data-shrink='false']": {
           transform: "translate(14px, 14px)"
         }

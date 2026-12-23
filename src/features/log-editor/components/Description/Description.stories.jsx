@@ -11,7 +11,7 @@ const Template = (props) => {
   const form = useForm();
 
   return (
-    <Stack padding={1}>
+    <Stack sx={{ padding: 1 }}>
       <Description
         {...{ form }}
         {...props}

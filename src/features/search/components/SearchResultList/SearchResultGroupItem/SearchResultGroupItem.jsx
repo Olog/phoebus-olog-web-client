@@ -104,8 +104,10 @@ export const SearchResultGroupItem = ({
       )}
       {groupEntriesLoading && (
         <Box
-          px={8}
-          py={2}
+          sx={{
+            px: 8,
+            py: 2
+          }}
         >
           <LinearProgress sx={{ height: "4px", width: "100%" }} />
         </Box>

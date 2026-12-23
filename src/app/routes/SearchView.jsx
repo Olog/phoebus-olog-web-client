@@ -33,7 +33,7 @@ export const SearchView = () => {
   const dateDescending = useSearchPageParams().sort === "down";
 
   return (
-    <Box height="100%">
+    <Box sx={{ height: "100%" }}>
       <ContentView className="SearchView">
         <Divider
           sx={{ borderColor: "neutral.divider" }}

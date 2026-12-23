@@ -38,8 +38,10 @@ export const LogoutDialog = () => {
       content={
         <Stack
           component="form"
-          gap={1}
-          paddingY={1}
+          sx={{
+            gap: 1,
+            paddingY: 1
+          }}
         >
           <Typography>Would you like to logout?</Typography>
           {logoutErrorMessage ? (

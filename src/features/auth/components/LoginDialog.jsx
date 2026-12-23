@@ -64,8 +64,10 @@ export const LoginDialog = () => {
         <Stack
           component="form"
           onSubmit={handleSubmit(handleLogin)}
-          gap={2}
-          marginY={2}
+          sx={{
+            gap: 2,
+            marginY: 2
+          }}
         >
           <TextInput
             name="username"

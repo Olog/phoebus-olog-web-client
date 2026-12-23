@@ -133,7 +133,7 @@ export const EmbedImageDialog = ({
         <Stack
           component="form"
           onSubmit={handleSubmit}
-          gap={2}
+          sx={{ gap: 2 }}
         >
           {imageAttachment ? (
             <ImageList cols={1}>
@@ -146,8 +146,10 @@ export const EmbedImageDialog = ({
             </ImageList>
           ) : (
             <Stack
-              alignItems="center"
-              my={1}
+              sx={{
+                alignItems: "center",
+                my: 1
+              }}
             >
               {isConvertingFile ? (
                 <CircularProgress />

@@ -107,10 +107,12 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
               aria-label="app menu"
             >
               <Stack
-                flexDirection="row"
-                justifyContent="space-between"
-                alignItems="center"
-                sx={{ height: "100%" }}
+                sx={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  height: "100%"
+                }}
               >
                 <SimpleSearch />
 
@@ -154,12 +156,14 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
           </>
         )}
         <Stack
-          flexDirection="row"
-          justifyContent="space-between"
-          alignItems="center"
-          width="100%"
-          height="100%"
-          px={5}
+          sx={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            height: "100%",
+            px: 5
+          }}
         >
           <Button
             component={RouterLink}
@@ -187,9 +191,11 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
               <HomeIcon titleAccess="home" />
             </IconButton>
             <Typography
-              ml={1}
-              fontSize="1.3rem"
               component="span"
+              sx={{
+                ml: 1,
+                fontSize: "1.3rem"
+              }}
             >
               {customization.APP_TITLE}
             </Typography>

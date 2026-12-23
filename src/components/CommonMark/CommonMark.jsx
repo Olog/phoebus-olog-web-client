@@ -37,9 +37,8 @@ export const CommonMark = ({
   if (isSummary) {
     return (
       <Typography
-        mb={0.2}
         sx={[
-          { maxHeight: "22px", whiteSpace: "nowrap" },
+          { mb: 0.2, maxHeight: "22px", whiteSpace: "nowrap" },
           ...(Array.isArray(sx) ? sx : [sx])
         ]}
         noWrap

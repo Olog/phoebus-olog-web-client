@@ -67,26 +67,32 @@ export const EntryEditor = ({
 
   return (
     <Stack
-      gap={1}
-      px={4}
-      pb={4}
-      pt={2}
-      maxWidth="900px"
-      margin="0 auto"
-      width="100%"
-      height="fit-content"
+      sx={{
+        gap: 1,
+        px: 4,
+        pb: 4,
+        pt: 2,
+        maxWidth: "900px",
+        margin: "0 auto",
+        width: "100%",
+        height: "fit-content"
+      }}
     >
       <Stack
         direction="row"
-        alignItems="center"
-        gap={2}
+        sx={{
+          alignItems: "center",
+          gap: 2
+        }}
       >
         <BackButton />
         <Typography
           component="h2"
           variant="h3"
-          fontSize="1.75rem"
-          py={1}
+          sx={{
+            fontSize: "1.75rem",
+            py: 1
+          }}
         >
           {title}
         </Typography>
@@ -103,17 +109,21 @@ export const EntryEditor = ({
       <Stack
         component="form"
         onSubmit={handleEntrySubmit}
-        gap={2}
-        pb={6}
+        sx={{
+          gap: 2,
+          pb: 6
+        }}
       >
         <Stack
           direction="column"
-          gap={2}
+          sx={{ gap: 2 }}
         >
           <Stack
             direction="row"
-            gap={2}
-            sx={{ "& > div": { flex: "1" } }}
+            sx={{
+              gap: 2,
+              "& > div": { flex: "1" }
+            }}
           >
             <TextInput
               name="title"
@@ -156,8 +166,10 @@ export const EntryEditor = ({
           </Stack>
           <Stack
             direction="row"
-            gap={2}
-            sx={{ "& > div": { flex: "1" } }}
+            sx={{
+              gap: 2,
+              "& > div": { flex: "1" }
+            }}
           >
             <LogbooksMultiSelect
               control={control}
@@ -185,10 +197,12 @@ export const EntryEditor = ({
         />
         <PropertyCollectionInput control={control} />
         <Stack
-          gap={2}
           direction="row"
-          justifyContent="flex-end"
-          sx={{ "& button": { minWidth: "90px" } }}
+          sx={{
+            gap: 2,
+            justifyContent: "flex-end",
+            "& button": { minWidth: "90px" }
+          }}
         >
           <Button
             variant="outlined"

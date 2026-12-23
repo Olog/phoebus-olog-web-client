@@ -12,13 +12,15 @@ import CloseIcon from "@mui/icons-material/Close";
 const ModalTitle = ({ onClose, children }) => {
   return (
     <Stack
-      flexDirection="row"
-      justifyContent="space-between"
-      alignItems="center"
-      backgroundColor="primary.main"
-      color="ologWhite.main"
-      paddingX={2}
-      paddingY={1}
+      sx={{
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        backgroundColor: "primary.main",
+        color: "ologWhite.main",
+        paddingX: 2,
+        paddingY: 1
+      }}
     >
       {typeof children === "string" ? (
         <Typography>{children}</Typography>

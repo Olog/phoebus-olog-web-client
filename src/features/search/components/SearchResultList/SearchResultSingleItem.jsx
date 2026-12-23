@@ -23,21 +23,30 @@ export const SearchResultSingleItem = ({
     <Stack
       id={`search-result-log-${log.id}`}
       direction="row"
-      pl={0.5}
+      onClick={() => onClick(log.id)}
+      tabIndex={-1}
+      onKeyDown={handleKeyDown}
+      data-id={log.id}
       sx={{
+        pl: 0.5,
         position: "relative",
+
         borderBottom: (theme) =>
           insetDivider ? "none" : `1px solid ${theme.palette.neutral.border}`,
+
         borderRadius: "1px",
+
         "&:focus": {
           outline: "none"
         },
+
         ...(!selected && {
           "&:hover": {
             cursor: "pointer",
             backgroundColor: "#ECF0F3"
           }
         }),
+
         ...(selected && {
           "&:hover": {
             cursor: "pointer"
@@ -45,90 +54,104 @@ export const SearchResultSingleItem = ({
           borderRadius: "1px",
           backgroundColor: "neutral.selected"
         }),
+
         "&:last-child": {
           borderBottom: "none"
         }
       }}
-      onClick={() => onClick(log.id)}
-      tabIndex={-1}
-      onKeyDown={handleKeyDown}
-      data-id={log.id}
     >
       <Box
-        width={34}
-        flexShrink={0}
-        position="relative"
+        sx={{
+          width: 34,
+          flexShrink: 0,
+          position: "relative"
+        }}
       >
         {margin}
       </Box>
       <Stack
-        flex={1}
-        minWidth={0}
-        pr={5}
-        py={!condensedEntries ? 0.6 : 0.8}
-        sx={{ borderBottom: insetDivider ? "1px solid #ECEEF0" : "none" }}
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          pr: 5,
+          py: !condensedEntries ? 0.6 : 0.8,
+          borderBottom: insetDivider ? "1px solid #ECEEF0" : "none"
+        }}
       >
         <Stack
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="space-between"
+          sx={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between"
+          }}
         >
           <Typography
             noWrap
-            fontSize=".7rem"
             variant="body2"
-            lineHeight={1.2}
+            sx={{
+              fontSize: ".7rem",
+              lineHeight: 1.2
+            }}
           >
             {log.owner}
           </Typography>
 
           <FormattedDate
             date={log.createdDate}
-            whiteSpace="nowrap"
             variant="body2"
-            fontSize="0.75rem"
+            sx={{ whiteSpace: "nowrap", fontSize: "0.75rem" }}
           />
         </Stack>
         <Stack
-          maxHeight="20px"
-          flexDirection="row"
-          justifyContent="space-between"
-          alignItems="center"
-          gap={1}
+          sx={{
+            maxHeight: "20px",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 1
+          }}
         >
           <Stack
-            flexDirection="row"
-            alignItems="baseline"
-            minWidth={0}
+            sx={{
+              flexDirection: "row",
+              alignItems: "baseline",
+              minWidth: 0
+            }}
           >
             <Typography
-              fontSize=".8rem"
-              fontWeight="bold"
               noWrap
-              textOverflow="ellipsis"
+              sx={{
+                fontSize: ".8rem",
+                fontWeight: "bold",
+                textOverflow: "ellipsis"
+              }}
             >
               {log.title}
             </Typography>
             {groupCount > 0 && (
               <Typography
                 component="span"
-                fontSize=".75rem"
-                color="#4A5560"
-                whiteSpace="nowrap"
-                flexShrink={0}
-                ml={1}
+                sx={{
+                  fontSize: ".75rem",
+                  color: "#4A5560",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                  ml: 1
+                }}
               >
                 {groupCount} entries
               </Typography>
             )}
           </Stack>
           <Stack
-            flexDirection="row"
-            alignItems="center"
-            flexShrink={0}
-            gap={0.5}
-            sx={{ "& > svg": { color: "grey.700", opacity: 0.8 } }}
-            mt={0.8}
+            sx={{
+              flexDirection: "row",
+              alignItems: "center",
+              flexShrink: 0,
+              gap: 0.5,
+              mt: 0.8,
+              "& > svg": { color: "grey.700", opacity: 0.8 }
+            }}
           >
             {log?.attachments?.length > 0 && (
               <AttachFileIcon

@@ -114,8 +114,10 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
         onSubmit={handleSubmit(applyFilters)}
         aria-labelledby="advanced-search"
         role="search"
-        gap={1.5}
-        px={1}
+        sx={{
+          gap: 1.5,
+          px: 1
+        }}
       >
         {textFilter("title", "Title")}
         {textFilter("desc", "Description")}
@@ -192,8 +194,10 @@ export const AdvancedSearchDrawer = ({ advancedSearchOpen }) => {
         {textFilter("attachments", "Attachments")}
 
         <Stack
-          flexDirection="column"
-          alignItems="flex-start"
+          sx={{
+            flexDirection: "column",
+            alignItems: "flex-start"
+          }}
         >
           <Checkbox
             name="groupedEntries"

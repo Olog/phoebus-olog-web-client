@@ -34,30 +34,39 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
 
   return (
     <Stack
-      flexDirection="column"
-      alignItems="center"
       className={className}
-      width="100%"
-      pt={1.5}
-      pb={2}
-      px={3}
+      sx={{
+        flexDirection: "column",
+        alignItems: "center",
+        width: "100%",
+        pt: 1.5,
+        pb: 2,
+        px: 3
+      }}
     >
       <Stack
-        flexDirection="row"
-        alignItems="center"
-        justifyContent="space-between"
-        width="100%"
+        sx={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "100%"
+        }}
       >
         <Stack
           direction="row"
-          alignItems="center"
-          height="22px"
+          sx={{
+            alignItems: "center",
+            height: "22px"
+          }}
         >
           <Typography
-            fontSize=".8rem"
             noWrap
             onClick={expanded ? stopPropagation : undefined}
-            sx={{ cursor: cursorStyle, lineHeight: 1.5 }}
+            sx={{
+              fontSize: ".8rem",
+              cursor: cursorStyle,
+              lineHeight: 1.5
+            }}
           >
             {log.owner}
           </Typography>
@@ -102,8 +111,10 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
           )}
         </Stack>
         <Box
-          flexShrink={0}
-          mr={1.5}
+          sx={{
+            flexShrink: 0,
+            mr: 1.5
+          }}
         >
           <FormattedDate
             date={log.createdDate}
@@ -116,17 +127,21 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
         </Box>
       </Stack>
       <Stack
-        flexDirection="row"
-        alignItems="flex-end"
-        justifyContent="space-between"
-        width="100%"
-        minHeight={30}
-        mt="5px"
+        sx={{
+          flexDirection: "row",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          width: "100%",
+          minHeight: 30,
+          mt: "5px"
+        }}
       >
         <Stack
           direction="row"
-          alignItems="center"
-          minWidth={0}
+          sx={{
+            alignItems: "center",
+            minWidth: 0
+          }}
         >
           <Typography
             sx={{
@@ -143,9 +158,11 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
             <Tooltip title="View history">
               <Box
                 component="span"
-                flexShrink={0}
-                ml={1.5}
-                mt="3px"
+                sx={{
+                  flexShrink: 0,
+                  ml: 1.5,
+                  mt: "3px"
+                }}
               >
                 <InternalLink
                   to={`/logs/${log.id}/history`}
@@ -170,9 +187,11 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
           )}
         </Stack>
         <Box
-          flexShrink={0}
-          mt={expanded ? "-1px" : 0}
-          mb={expanded ? "-3px" : "3px"}
+          sx={{
+            flexShrink: 0,
+            mt: expanded ? "-1px" : 0,
+            mb: expanded ? "-3px" : "3px"
+          }}
         >
           {expanded && (
             <LogActions
@@ -183,16 +202,17 @@ export const LogHeader = ({ log, expanded, className, hideNewGroupEntry }) => {
           {!expanded && (
             <Stack
               direction="row"
-              alignItems="center"
-              mr={1}
+              onClick={expanded ? stopPropagation : undefined}
               sx={{
+                alignItems: "center",
+                mr: 1,
+
                 "& > svg": {
                   color: "grey.700",
                   opacity: 0.8,
                   cursor: cursorStyle
                 }
               }}
-              onClick={expanded ? stopPropagation : undefined}
             >
               {log?.modifyDate && (
                 <EditIcon

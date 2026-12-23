@@ -13,18 +13,22 @@ export const PropertyInput = ({
     <Paper
       component={Stack}
       variant="outlined"
-      padding={1.5}
-      gap={0.5}
-      width="100%"
-      visibility={hidden ? "hidden" : "visible"}
-      display={hidden ? "none" : "inherit"}
+      sx={{
+        padding: 1.5,
+        gap: 0.5,
+        width: "100%",
+        visibility: hidden ? "hidden" : "visible",
+        display: hidden ? "none" : "inherit"
+      }}
     >
       <Stack
-        flexDirection="row"
-        justifyContent="space-between"
-        alignItems="center"
+        sx={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}
       >
-        <Typography fontWeight="bold">{property.name}</Typography>
+        <Typography sx={{ fontWeight: "bold" }}>{property.name}</Typography>
         <IconButton
           onClick={() => removeProperty(index)}
           aria-label={`remove property ${property.name}`}
@@ -32,7 +36,7 @@ export const PropertyInput = ({
           <CloseIcon />
         </IconButton>
       </Stack>
-      <Stack gap={1}>
+      <Stack sx={{ gap: 1 }}>
         {property.attributes.map((attribute, attributeIndex) => {
           return (
             <TextInput
