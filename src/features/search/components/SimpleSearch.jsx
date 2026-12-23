@@ -90,40 +90,42 @@ export const SimpleSearch = () => {
           defaultValue=""
           fullWidth
           disabled={hasAdvancedTextFilters}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon
-                  sx={{
-                    height: "20px",
-                    width: "20px"
-                  }}
-                />
-              </InputAdornment>
-            ),
-            endAdornment: (
-              <>
-                {queryValue && (
-                  <IconButton
-                    onClick={() => setValue("query", "")}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon
                     sx={{
-                      "&:hover": { backgroundColor: "transparent" },
-                      padding: "4px",
-                      marginRight: "-4px"
+                      height: "20px",
+                      width: "20px"
                     }}
-                    fontSize="small"
-                  >
-                    <ClearIcon sx={{ fontSize: "18px" }} />
-                  </IconButton>
-                )}
-              </>
-            ),
-            sx: {
-              fontSize: ".9rem",
-              backgroundColor: "#f5f5f5",
-              "& .MuiInputBase-input": {
-                padding: "10px 0",
-                paddingRight: 0
+                  />
+                </InputAdornment>
+              ),
+              endAdornment: (
+                <>
+                  {queryValue && (
+                    <IconButton
+                      onClick={() => setValue("query", "")}
+                      sx={{
+                        "&:hover": { backgroundColor: "transparent" },
+                        padding: "4px",
+                        marginRight: "-4px"
+                      }}
+                      fontSize="small"
+                    >
+                      <ClearIcon sx={{ fontSize: "18px" }} />
+                    </IconButton>
+                  )}
+                </>
+              ),
+              sx: {
+                fontSize: ".9rem",
+                backgroundColor: "#f5f5f5",
+                "& .MuiInputBase-input": {
+                  padding: "10px 0",
+                  paddingRight: 0
+                }
               }
             }
           }}

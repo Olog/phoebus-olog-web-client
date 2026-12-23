@@ -124,7 +124,7 @@ export const EntryPillList = ({
               </Stack>
             }
             arrow
-            componentsProps={{
+            slotProps={{
               tooltip: {
                 sx: {
                   bgcolor: "white",

@@ -42,9 +42,12 @@ const LogDetailsAccordion = styled(
         variant="outlined"
         className={className}
         square
-        transitionProps={{ timeout: 0 }}
+        slotProps={{
+          transition: { timeout: 0 },
+          heading: { component: "div" }
+        }}
         sx={{
-          "& > .MuiButtonBase-root": { padding: 0 },
+          "& .MuiAccordionSummary-root": { padding: 0 },
           border: 0,
           opacity: !isExpanded ? 0.7 : 1,
           "-webkit-filter": !isExpanded ? "grayscale(100%)" : "none",
@@ -55,6 +58,9 @@ const LogDetailsAccordion = styled(
         }}
       >
         <AccordionSummary
+          // Not a button: the header contains links and buttons
+          component="div"
+          nativeButton={false}
           aria-controls={`${log.id}-content`}
           id={`${log.id}-header`}
           sx={{

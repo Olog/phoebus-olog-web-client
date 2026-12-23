@@ -90,7 +90,7 @@ export const LoginDialog = () => {
             label="Password"
             control={control}
             defaultValue=""
-            inputProps={{ type: "password" }}
+            slotProps={{ htmlInput: { type: "password" } }}
             sx={{
               "& .MuiFormLabel-root": {
                 fontSize: "1rem",

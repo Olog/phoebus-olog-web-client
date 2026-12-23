@@ -1,4 +1,4 @@
-import { Button, FormControl, Grid, Paper, Stack } from "@mui/material";
+import { Button, FormControl, Box, Paper, Stack } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import AddIcon from "@mui/icons-material/Add";
@@ -55,7 +55,7 @@ export const PropertyCollectionInput = ({ control, className }) => {
           Add Property
         </Button>
         {properties.length > 0 && (
-          <Grid
+          <Box
             sx={{
               mt: 2,
               display: "grid",
@@ -75,7 +75,7 @@ export const PropertyCollectionInput = ({ control, className }) => {
                 />
               );
             })}
-          </Grid>
+          </Box>
         )}
       </Paper>
       <Modal

@@ -22,6 +22,22 @@ export const MultiSelect = ({
     defaultValue: isMulti ? [] : null
   });
 
+  const renderPills = (value, getItemProps) =>
+    value.map((option, index) => {
+      const { key, ...itemProps } = getItemProps({ index });
+      const optionLabel = getOptionLabel?.(option) ?? option;
+      return (
+        <EntryPill
+          key={key}
+          kind={pillKind}
+          aria-label={optionLabel}
+          {...itemProps}
+        >
+          {optionLabel}
+        </EntryPill>
+      );
+    });
+
   return (
     <Autocomplete
       {...field}
@@ -43,38 +59,26 @@ export const MultiSelect = ({
           helperText={
             fieldState.error ? `Error: ${fieldState?.error?.message}` : null
           }
-          InputProps={{
-            ...params.InputProps,
-            endAdornment: (
-              <>
-                {props?.loading ? (
-                  <CircularProgress
-                    color="inherit"
-                    size={20}
-                  />
-                ) : null}
-                {params.InputProps.endAdornment}
-              </>
-            )
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              endAdornment: (
+                <>
+                  {props?.loading ? (
+                    <CircularProgress
+                      color="inherit"
+                      size={20}
+                    />
+                  ) : null}
+                  {params.slotProps.input.endAdornment}
+                </>
+              )
+            }
           }}
         />
       )}
-      renderTags={(value, getTagProps) =>
-        value.map((option, index) => {
-          const { key, ...tagProps } = getTagProps({ index });
-          const optionLabel = getOptionLabel?.(option) ?? option;
-          return (
-            <EntryPill
-              key={key}
-              kind={pillKind}
-              aria-label={optionLabel}
-              {...tagProps}
-            >
-              {optionLabel}
-            </EntryPill>
-          );
-        })
-      }
+      renderValue={isMulti ? renderPills : undefined}
       multiple={isMulti}
       filterSelectedOptions={isMulti}
       selectOnFocus
@@ -91,9 +95,11 @@ export const MultiSelect = ({
         "& .MuiInputBase-input": { fontSize: ".9rem" },
         "& .MuiAutocomplete-popper": { fontSize: ".9rem" }
       }}
-      ListboxProps={{
-        sx: {
-          fontSize: ".95rem"
+      slotProps={{
+        listbox: {
+          sx: {
+            fontSize: ".95rem"
+          }
         }
       }}
       {...props}
