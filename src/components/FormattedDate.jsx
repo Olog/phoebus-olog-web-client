@@ -1,29 +1,20 @@
-import { Stack, Typography } from "@mui/material";
+import { Tooltip, Typography } from "@mui/material";
 import dayjs from "dayjs";
+import { formatFullDate, formatHumanDate } from "@/utils/humanDate";
 
-export const FormattedDate = ({ date, expanded, ...props }) => {
-  const dateFormatted = dayjs(date).format("YYYY-MM-DD");
-  const timeFormatted = dayjs(date).format("HH:mm:ss");
-
-  return (
-    <Stack
-      direction="row"
-      gap={0.7}
+export const FormattedDate = ({ date, expanded, ...props }) => (
+  <Tooltip
+    title={formatFullDate(date)}
+    placement="top"
+  >
+    <Typography
+      {...props}
+      component="time"
+      dateTime={dayjs(date).toISOString()}
       onClick={expanded ? (e) => e.stopPropagation() : undefined}
-      sx={{ cursor: expanded ? "auto" : "pointer" }}
+      sx={{ cursor: expanded ? "auto" : "pointer", ...props.sx }}
     >
-      <Typography
-        {...props}
-        component="time"
-      >
-        {dateFormatted}
-      </Typography>
-      <Typography
-        {...props}
-        component="time"
-      >
-        {timeFormatted}
-      </Typography>
-    </Stack>
-  );
-};
+      {formatHumanDate(date)}
+    </Typography>
+  </Tooltip>
+);
