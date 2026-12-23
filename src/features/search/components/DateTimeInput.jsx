@@ -9,21 +9,19 @@ import {
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { useController } from "react-hook-form";
 import { DateTimePicker, pickersLayoutClasses } from "@mui/x-date-pickers";
-import { useLocaleText } from "@mui/x-date-pickers/internals";
+import {
+  usePickerContext,
+  usePickerTranslations
+} from "@mui/x-date-pickers/hooks";
 import dayjs from "dayjs";
 import { inputSx } from "@/components/form/TextInput";
 
 const DATE_FORMAT = "YYYY-MM-DD HH:mm";
 
-const CustomActionBar = ({
-  onAccept,
-  onCancel,
-  onSetToday,
-  actions,
-  className,
-  ownerState
-}) => {
-  const localeText = useLocaleText();
+const CustomActionBar = ({ actions, className }) => {
+  const localeText = usePickerTranslations();
+  const { acceptValueChanges, cancelValueChanges, setValueToToday } =
+    usePickerContext();
 
   if (!actions || actions.length === 0) {
     return null;
@@ -34,7 +32,7 @@ const CustomActionBar = ({
       case "cancel":
         return (
           <Button
-            onClick={onCancel}
+            onClick={cancelValueChanges}
             key={actionType}
             variant="contained"
             color="secondary"
@@ -46,7 +44,7 @@ const CustomActionBar = ({
       case "accept":
         return (
           <Button
-            onClick={onAccept}
+            onClick={acceptValueChanges}
             key={actionType}
             variant="contained"
           >
@@ -57,7 +55,7 @@ const CustomActionBar = ({
       case "today":
         return (
           <Button
-            onClick={onSetToday}
+            onClick={setValueToToday}
             key={actionType}
             variant="contained"
             color="secondary"
@@ -71,31 +69,20 @@ const CustomActionBar = ({
     }
   });
 
-  return (
-    <DialogActions
-      className={className}
-      ownerState={ownerState}
-    >
-      {buttons}
-    </DialogActions>
-  );
+  return <DialogActions className={className}>{buttons}</DialogActions>;
 };
 
-const ButtonField = ({
-  setOpen,
-  id,
-  disabled,
-  InputProps: { ref } = {},
-  inputProps: { "aria-label": ariaLabel } = {}
-}) => {
+const ButtonField = ({ id, "aria-label": ariaLabel }) => {
+  const { disabled, setOpen, triggerRef } = usePickerContext();
+
   return (
     <IconButton
       variant="outlined"
       id={id}
       disabled={disabled}
-      ref={ref}
+      ref={triggerRef}
       aria-label={ariaLabel}
-      onClick={() => setOpen?.((prev) => !prev)}
+      onClick={() => setOpen((prev) => !prev)}
     >
       <CalendarMonthIcon
         sx={{ width: "1.4rem", height: "1.4rem" }}
@@ -108,16 +95,19 @@ const ButtonField = ({
 const ButtonDatePicker = ({ value, slots, ButtonFieldProps, ...props }) => {
   const [open, setOpen] = useState(false);
 
+  // The picker keeps the unconfirmed selection itself; the key resets it when the
+  // value changes from outside, e.g. by typing or resetting filters
   return (
     <DateTimePicker
-      value={value ? dayjs(value) : null}
+      key={value}
+      defaultValue={value ? dayjs(value) : null}
       slots={{
         field: ButtonField,
         actionBar: CustomActionBar,
         ...slots
       }}
       slotProps={{
-        field: { setOpen, ...ButtonFieldProps },
+        field: ButtonFieldProps,
         actionBar: {
           actions: ["today", "cancel", "accept"]
         },
@@ -136,6 +126,7 @@ const ButtonDatePicker = ({ value, slots, ButtonFieldProps, ...props }) => {
       onOpen={() => setOpen(true)}
       format={DATE_FORMAT}
       ampm={false}
+      closeOnSelect
       disableFuture
       {...props}
     />
@@ -181,9 +172,7 @@ export const DateTimeInput = ({
               value={field.value ?? null}
               onAccept={onAccept}
               ButtonFieldProps={{
-                inputProps: {
-                  "aria-label": `Select Absolute ${label ?? "Date/Time"}`
-                }
+                "aria-label": `Select Absolute ${label ?? "Date/Time"}`
               }}
               {...DatePickerProps}
             />
