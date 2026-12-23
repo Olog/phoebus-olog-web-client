@@ -1,4 +1,5 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import { AppLayout } from "./AppLayout";
 import { EditLogView } from "@/app/routes/EditLogView";
 import { HelpView } from "@/app/routes/HelpView";

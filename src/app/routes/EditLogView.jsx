@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { Alert, LinearProgress } from "@mui/material";
 import { EditLog } from "@/features/log-editor/components/EditLog";
 import { ologApi } from "@/lib/ologApi";

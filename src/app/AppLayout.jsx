@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import { Box, styled } from "@mui/material";
 import { AppNavBar } from "./AppNavBar";
 import { AdvancedSearchDrawer } from "@/features/search/components/AdvancedSearchDrawer";

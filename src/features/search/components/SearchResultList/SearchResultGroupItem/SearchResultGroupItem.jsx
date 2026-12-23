@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { Box, LinearProgress } from "@mui/material";
 import { GroupToggle } from "./GroupToggle";
 import { TimelineMarker } from "./Timeline";

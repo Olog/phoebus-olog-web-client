@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { NewGroupEntry } from "@/features/log-editor/components/NewGroupEntry";
 import { LogContainer } from "@/features/logs/components/LogContainer";
 
