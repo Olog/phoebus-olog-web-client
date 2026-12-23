@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { Box, CircularProgress, Stack } from "@mui/material";
+import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { SearchResultSingleItem } from "./SearchResultSingleItem";
 import { SearchResultGroupItem } from "@/features/search/components/SearchResultList/SearchResultGroupItem/SearchResultGroupItem";
 import { getLogEntryGroupId } from "@/utils/logGroups";
 import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
+import { getDateBucket } from "@/utils/humanDate";
 import { useAdvancedSearch } from "@/features/search/stores/advancedSearchSlice";
 import {
   incrementPageSize,
@@ -24,6 +25,28 @@ const withoutRepeatedGroups = (logs) => {
     return true;
   });
 };
+
+const DateDivider = ({ label }) => (
+  <Typography
+    variant="overline"
+    component="div"
+    pl={(theme) => `calc(${theme.spacing(0.5)} + 34px)`}
+    pr={1.5}
+    fontSize="0.65rem"
+    lineHeight={1.8}
+    fontWeight="bold"
+    sx={{
+      position: "sticky",
+      top: 0,
+      zIndex: 1,
+      color: "neutral.mutedText",
+      bgcolor: "neutral.surface",
+      borderBottom: (theme) => `1px solid ${theme.palette.neutral.border}`
+    }}
+  >
+    {label}
+  </Typography>
+);
 
 export const SearchResultList = ({
   logs,
@@ -68,12 +91,18 @@ export const SearchResultList = ({
     ? logsWithTrimmedGroupIds
     : logsWithGroupIds;
 
+  const showDateDividers = !hasQuery;
+
   const navigateToEntry = (logId) => {
     navigate(`/logs/${logId}${location.search}`);
   };
 
-  const selectSibling = (sibling) => {
-    if ((sibling?.id ?? "").includes("search-result-log")) {
+  const selectSibling = (start, direction) => {
+    let sibling = start;
+    while (sibling && !sibling.id.includes("search-result-log")) {
+      sibling = sibling[direction];
+    }
+    if (sibling) {
       navigateToEntry(sibling.getAttribute("data-id"));
       sibling.focus();
     }
@@ -81,11 +110,14 @@ export const SearchResultList = ({
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {
-      selectSibling(e?.target?.nextElementSibling);
+      selectSibling(e?.target?.nextElementSibling, "nextElementSibling");
     }
 
     if (e.key === "ArrowUp") {
-      selectSibling(e?.target?.previousElementSibling);
+      selectSibling(
+        e?.target?.previousElementSibling,
+        "previousElementSibling"
+      );
     }
 
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -144,27 +176,39 @@ export const SearchResultList = ({
       id="searchResultList"
       className="SearchResultList"
     >
-      {visibleLogs.map((log) =>
-        groupedEntries && log.groupId ? (
-          <SearchResultGroupItem
-            key={log.id}
-            log={log}
-            dateDescending={dateDescending}
-            onClick={navigateToEntry}
-            handleKeyDown={handleKeyDown}
-            shouldParentToggleExpand={idToToggleExpand === log.id}
-            onToggleComplete={() => setIdToToggleExpand(null)}
-          />
-        ) : (
-          <SearchResultSingleItem
-            key={log.id}
-            log={log}
-            selected={`${currentLogEntryId}` === `${log.id}`}
-            onClick={navigateToEntry}
-            handleKeyDown={handleKeyDown}
-          />
-        )
-      )}
+      {visibleLogs.map((log, index) => {
+        const bucket = showDateDividers && getDateBucket(log.createdDate);
+        const showDivider =
+          bucket &&
+          (index === 0 ||
+            bucket !== getDateBucket(visibleLogs[index - 1].createdDate));
+        const item =
+          groupedEntries && log.groupId ? (
+            <SearchResultGroupItem
+              key={log.id}
+              log={log}
+              dateDescending={dateDescending}
+              onClick={navigateToEntry}
+              handleKeyDown={handleKeyDown}
+              shouldParentToggleExpand={idToToggleExpand === log.id}
+              onToggleComplete={() => setIdToToggleExpand(null)}
+            />
+          ) : (
+            <SearchResultSingleItem
+              key={log.id}
+              log={log}
+              selected={`${currentLogEntryId}` === `${log.id}`}
+              onClick={navigateToEntry}
+              handleKeyDown={handleKeyDown}
+            />
+          );
+        return (
+          <Fragment key={log.id}>
+            {showDivider && <DateDivider label={bucket} />}
+            {item}
+          </Fragment>
+        );
+      })}
       <Box ref={loadMoreLogsRef}>
         {isFetchingSearchResults && (
           <Box
