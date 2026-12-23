@@ -6,7 +6,7 @@ COPY . .
 RUN npm ci
 RUN npm run build --force
 
-FROM nginx:1.23.1-alpine
+FROM nginx:1.30.9-alpine
 
 COPY docker/default.conf /etc/nginx/conf.d
 COPY --from=builder /usr/src/phoebus-olog-web-client/build /usr/share/nginx/html/
