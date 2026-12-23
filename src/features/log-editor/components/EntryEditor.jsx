@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Alert, Button, Snackbar, Stack, Typography } from "@mui/material";
 import { Description } from "@/features/log-editor/components/Description/Description";
 import { BackButton } from "@/components/BackButton";

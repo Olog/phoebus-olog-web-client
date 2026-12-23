@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router";
 import { useDispatch } from "react-redux";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { SearchResultSingleItem } from "./SearchResultSingleItem";

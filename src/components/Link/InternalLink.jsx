@@ -1,5 +1,5 @@
 import { Button, Link } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 
 // An MUI Link that routes within the app.
 // Pass `label` for a11y when the children aren't plain text.

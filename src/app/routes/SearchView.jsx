@@ -1,5 +1,5 @@
 import { Box, Divider, styled } from "@mui/material";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { LogDetailsContainer } from "@/features/logs/components/LogDetails/LogDetailsContainer";
 import { SearchResults } from "@/features/search/components/SearchResults";
 import { useSearchPageParams } from "@/features/search/stores/searchPageParamsSlice";
