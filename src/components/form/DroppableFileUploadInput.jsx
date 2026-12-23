@@ -153,9 +153,13 @@ export const DroppableFileUploadInput = ({
         onClick={blockOperations ? undefined : onClick}
         disabled={blockOperations}
       >
-        <Box mb={0.5}>{disabled ? <CloudOffIcon /> : <BackupIcon />}</Box>
+        <Box sx={{ mb: 0.5 }}>
+          {disabled ? <CloudOffIcon /> : <BackupIcon />}
+        </Box>
         {disabled ? (
-          <Typography fontSize=".875rem">File upload disabled</Typography>
+          <Typography sx={{ fontSize: ".875rem" }}>
+            File upload disabled
+          </Typography>
         ) : (
           <>
             {isConvertingFile ? (
@@ -164,8 +168,10 @@ export const DroppableFileUploadInput = ({
               <>
                 <Stack
                   direction="row"
-                  alignItems="center"
-                  gap={0.8}
+                  sx={{
+                    alignItems: "center",
+                    gap: 0.8
+                  }}
                 >
                   <InternalLink
                     onClick={onClick}
@@ -173,11 +179,13 @@ export const DroppableFileUploadInput = ({
                   >
                     {browseLabel}
                   </InternalLink>
-                  <Typography fontSize=".875rem">or</Typography>
+                  <Typography sx={{ fontSize: ".875rem" }}>or</Typography>
                   <Typography
                     component="span"
-                    fontSize=".875rem"
-                    fontWeight="bold"
+                    sx={{
+                      fontSize: ".875rem",
+                      fontWeight: "bold"
+                    }}
                   >
                     {dragLabel}
                   </Typography>
@@ -193,8 +201,10 @@ export const DroppableFileUploadInput = ({
               </>
             )}
             <Typography
-              mt={0.5}
-              fontSize=".78rem"
+              sx={{
+                mt: 0.5,
+                fontSize: ".78rem"
+              }}
             >
               (max size per file: {maxFileSizeMb}MB, max total form size:{" "}
               {maxRequestSizeMb}MB)
@@ -214,10 +224,12 @@ export const DroppableFileUploadInput = ({
       />
       {error ? (
         <Typography
-          mb={2}
           variant="body2"
-          fontStyle="italic"
           color="error"
+          sx={{
+            mb: 2,
+            fontStyle: "italic"
+          }}
         >
           {error}
         </Typography>

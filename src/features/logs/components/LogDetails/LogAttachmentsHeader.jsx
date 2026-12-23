@@ -8,7 +8,7 @@ export const LogAttachmentsHeader = ({ log }) => {
   }
 
   return (
-    <Stack mb={1}>
+    <Stack sx={{ mb: 1 }}>
       <AttachmentsGallery
         attachments={
           log?.attachments?.map(

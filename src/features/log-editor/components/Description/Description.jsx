@@ -211,7 +211,7 @@ export const Description = ({ form, isEditing }) => {
   }, [serverInfo]);
 
   return (
-    <Stack gap={1}>
+    <Stack sx={{ gap: 1 }}>
       <TextInput
         name="description"
         label="Description"
@@ -226,23 +226,25 @@ export const Description = ({ form, isEditing }) => {
       />
       <Stack
         direction="row"
-        justifyContent="space-between"
+        sx={{ justifyContent: "space-between" }}
       >
-        <Box mt={1}>
+        <Box sx={{ mt: 1 }}>
           <ExternalLink
             href={`${customization.BACKEND_URL}/help/CommonmarkCheatsheet`}
             label="CommonMark Formatting Help"
           >
             <Stack
-              flexDirection="row"
-              gap={0.5}
-              alignItems="center"
-              justifyContent={"center"}
+              sx={{
+                flexDirection: "row",
+                gap: 0.5,
+                alignItems: "center",
+                justifyContent: "center"
+              }}
             >
               <FaMarkdown />
               <Typography
-                fontSize="0.875rem"
                 component="span"
+                sx={{ fontSize: "0.875rem" }}
               >
                 CommonMark Formatting Help
               </Typography>
@@ -251,8 +253,10 @@ export const Description = ({ form, isEditing }) => {
         </Box>
         <Stack
           direction="row"
-          gap={1}
-          mt={0.5}
+          sx={{
+            gap: 1,
+            mt: 0.5
+          }}
         >
           <Button
             variant="outlined"
@@ -269,7 +273,7 @@ export const Description = ({ form, isEditing }) => {
           </Button>
         </Stack>
       </Stack>
-      <Stack mt={2}>
+      <Stack sx={{ mt: 2 }}>
         <RenderedAttachmentsContainer
           hasAttachments={attachments && attachments.length > 0}
         >

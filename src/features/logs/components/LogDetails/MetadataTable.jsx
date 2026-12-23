@@ -13,15 +13,20 @@ export const metadataLabelSx = {
 
 const Column = ({ name, kind, values = [], flex }) => (
   <Stack
-    gap={0.75}
-    minWidth={0}
-    sx={{ flex, [NARROW]: { flex: "none", width: "100%" } }}
+    sx={{
+      gap: 0.75,
+      minWidth: 0,
+      flex,
+      [NARROW]: { flex: "none", width: "100%" }
+    }}
   >
     <Typography sx={metadataLabelSx}>{name}</Typography>
     <Stack
       direction="row"
-      flexWrap="wrap"
-      gap={0.75}
+      sx={{
+        flexWrap: "wrap",
+        gap: 0.75
+      }}
     >
       {values.length > 0 ? (
         values.map((value) => (
@@ -33,12 +38,7 @@ const Column = ({ name, kind, values = [], flex }) => (
           </EntryPill>
         ))
       ) : (
-        <Typography
-          color="gray"
-          pl={0.25}
-        >
-          ---
-        </Typography>
+        <Typography sx={{ color: "gray", pl: 0.25 }}>---</Typography>
       )}
     </Stack>
   </Stack>
@@ -50,8 +50,10 @@ export const MetadataTable = ({ log }) => (
   <Box sx={{ containerType: "inline-size" }}>
     <Stack
       direction="row"
-      gap={3}
-      sx={{ [NARROW]: { flexDirection: "column", gap: 1.5 } }}
+      sx={{
+        gap: 3,
+        [NARROW]: { flexDirection: "column", gap: 1.5 }
+      }}
     >
       <Column
         name="Logbooks"

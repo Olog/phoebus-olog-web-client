@@ -30,42 +30,52 @@ const DownloadButton = ({ currentLog, logHistory }) => {
 export const LogHistory = ({ currentLog, logHistory }) => {
   return (
     <Stack
-      px={4}
-      pb={2}
-      width="100%"
-      maxWidth={"900px"}
-      mx={"auto"}
+      sx={{
+        px: 4,
+        pb: 2,
+        width: "100%",
+        maxWidth: "900px",
+        mx: "auto"
+      }}
     >
       <Stack
-        flexDirection="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={(theme) => ({
-          position: "sticky",
-          top: 0,
-          zIndex: 1,
-          py: 2,
-          mb: 1,
-          backgroundColor: theme.palette.background.paper
-        })}
+        sx={[
+          {
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center"
+          },
+          (theme) => ({
+            position: "sticky",
+            top: 0,
+            zIndex: 1,
+            py: 2,
+            mb: 1,
+            backgroundColor: theme.palette.background.paper
+          })
+        ]}
       >
         <Stack
           direction="row"
-          alignItems="center"
-          gap={3}
+          sx={{
+            alignItems: "center",
+            gap: 3
+          }}
         >
           <BackButton />
 
           <Stack
             direction="row"
-            alignItems="center"
-            gap={1.5}
-            py={1}
+            sx={{
+              alignItems: "center",
+              gap: 1.5,
+              py: 1
+            }}
           >
             <Typography
               component="h2"
               variant="h3"
-              fontSize="1.75rem"
+              sx={{ fontSize: "1.75rem" }}
             >
               Log History
             </Typography>
@@ -89,13 +99,17 @@ export const LogHistory = ({ currentLog, logHistory }) => {
         <DownloadButton {...{ currentLog, logHistory }} />
       </Stack>
       <Stack
-        mb={4}
-        sx={{ "& > *:last-child": { marginBottom: "15px" } }}
+        sx={{
+          mb: 4,
+          "& > *:last-child": { marginBottom: "15px" }
+        }}
       >
         <LogHistoryEntryCard log={currentLog} />
 
         {logHistory?.hitCount === 0 ? (
-          <Typography fontStyle="italic">(No edit history)</Typography>
+          <Typography sx={{ fontStyle: "italic" }}>
+            (No edit history)
+          </Typography>
         ) : (
           logHistory?.logs?.map((log, index) => (
             <LogHistoryEntryCard

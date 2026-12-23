@@ -27,11 +27,13 @@ export const LogProperties = ({ id, properties }) => {
       role="region"
       aria-label="Properties"
       direction="row"
-      flexWrap="wrap"
-      columnGap={5}
-      rowGap={2}
-      mt={2}
-      sx={{ scrollMarginBottom: "70px" }}
+      sx={{
+        flexWrap: "wrap",
+        columnGap: 5,
+        rowGap: 2,
+        mt: 2,
+        scrollMarginBottom: "70px"
+      }}
     >
       {properties.map((property, index) => (
         <Box

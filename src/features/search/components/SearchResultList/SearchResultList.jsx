@@ -30,12 +30,12 @@ const DateDivider = ({ label }) => (
   <Typography
     variant="overline"
     component="div"
-    pl={(theme) => `calc(${theme.spacing(0.5)} + 34px)`}
-    pr={1.5}
-    fontSize="0.65rem"
-    lineHeight={1.8}
-    fontWeight="bold"
     sx={{
+      pl: (theme) => `calc(${theme.spacing(0.5)} + 34px)`,
+      pr: 1.5,
+      fontSize: "0.65rem",
+      lineHeight: 1.8,
+      fontWeight: "bold",
       position: "sticky",
       top: 0,
       zIndex: 1,
@@ -170,11 +170,13 @@ export const SearchResultList = ({
   return (
     <Stack
       ref={searchResultListRef}
-      flex={2}
-      px={0}
-      overflow="auto"
       id="searchResultList"
       className="SearchResultList"
+      sx={{
+        flex: 2,
+        px: 0,
+        overflow: "auto"
+      }}
     >
       {visibleLogs.map((log, index) => {
         const bucket = showDateDividers && getDateBucket(log.createdDate);
@@ -212,9 +214,11 @@ export const SearchResultList = ({
       <Box ref={loadMoreLogsRef}>
         {isFetchingSearchResults && (
           <Box
-            display="flex"
-            justifyContent="center"
-            py={1.25}
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              py: 1.25
+            }}
           >
             <CircularProgress
               size="1.5rem"

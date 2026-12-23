@@ -21,17 +21,23 @@ export const ImageOrFile = ({
   disabled,
   alt,
   className,
+  sx,
   ...props
 }) => {
   return (
     <Stack
-      fontSize="5rem"
-      color="gray"
-      justifyContent="center"
-      alignItems="center"
-      position="relative"
       className={className}
       {...props}
+      sx={[
+        {
+          fontSize: "5rem",
+          color: "gray",
+          justifyContent: "center",
+          alignItems: "center",
+          position: "relative"
+        },
+        ...(Array.isArray(sx) ? sx : [sx])
+      ]}
     >
       {isImage(attachment) ? (
         <img

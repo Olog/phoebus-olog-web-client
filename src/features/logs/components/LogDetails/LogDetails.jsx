@@ -22,10 +22,12 @@ export const LogDetails = ({ log }) => {
   return (
     <Stack
       className="LogDetails"
-      gap={0}
-      pt={1.5}
-      pb={1.5}
-      px={3}
+      sx={{
+        gap: 0,
+        pt: 1.5,
+        pb: 1.5,
+        px: 3
+      }}
     >
       <LogAttachmentsHeader log={log} />
       {log.source && (
@@ -34,7 +36,7 @@ export const LogDetails = ({ log }) => {
           commonmarkSrc={log.source}
         />
       )}
-      <Box mt={hasContentAbove ? 1.5 : 0}>
+      <Box sx={{ mt: hasContentAbove ? 1.5 : 0 }}>
         <MetadataTable log={log} />
       </Box>
       {hasDetails && (

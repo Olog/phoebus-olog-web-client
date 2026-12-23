@@ -19,16 +19,20 @@ export const PropertySelector = ({
         key={property.name}
         component={Stack}
         variant="outlined"
-        padding={1}
-        flexDirection="row"
-        justifyContent="space-between"
-        alignItems="center"
+        sx={{
+          padding: 1,
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}
       >
         <Box>
           <Typography>{property.name}</Typography>
           <Stack
-            flexDirection="row"
-            gap={0.5}
+            sx={{
+              flexDirection: "row",
+              gap: 0.5
+            }}
           >
             {property?.attributes?.map((attr) => (
               <Chip
@@ -50,5 +54,5 @@ export const PropertySelector = ({
       </Paper>
     ));
 
-  return <Stack gap={1}>{rows}</Stack>;
+  return <Stack sx={{ gap: 1 }}>{rows}</Stack>;
 };

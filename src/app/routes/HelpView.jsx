@@ -6,14 +6,16 @@ export const HelpView = () => {
   const { SUPPORT_HREF, VERSION } = customization;
   return (
     <Box
-      margin="0 auto"
-      maxWidth="800px"
+      sx={{
+        margin: "0 auto",
+        maxWidth: "800px"
+      }}
     >
-      <Stack gap={1}>
+      <Stack sx={{ gap: 1 }}>
         <Box>
           <Typography
             variant="h3"
-            my="1rem"
+            sx={{ my: "1rem" }}
           >
             About
           </Typography>
@@ -26,13 +28,15 @@ export const HelpView = () => {
         <Box>
           <Typography
             variant="h3"
-            my="1rem"
+            sx={{ my: "1rem" }}
           >
             Support
           </Typography>
           <Typography
-            display="flex"
-            gap={0.5}
+            sx={{
+              display: "flex",
+              gap: 0.5
+            }}
           >
             Want more information about this app?
             <ExternalLink
@@ -43,8 +47,10 @@ export const HelpView = () => {
             </ExternalLink>
           </Typography>
           <Typography
-            display="flex"
-            gap={0.5}
+            sx={{
+              display: "flex",
+              gap: 0.5
+            }}
           >
             Want more information about how the search functionality works?
             <ExternalLink
@@ -56,8 +62,10 @@ export const HelpView = () => {
             </ExternalLink>
           </Typography>
           <Typography
-            display="flex"
-            gap={0.5}
+            sx={{
+              display: "flex",
+              gap: 0.5
+            }}
           >
             Want to use the Swagger API client?
             <ExternalLink
@@ -71,8 +79,10 @@ export const HelpView = () => {
           {SUPPORT_HREF && (
             <>
               <Typography
-                display="flex"
-                gap={0.5}
+                sx={{
+                  display: "flex",
+                  gap: 0.5
+                }}
               >
                 Experiencing issues or want to suggest an improvement?
                 <ExternalLink
@@ -86,15 +96,17 @@ export const HelpView = () => {
           )}
         </Box>
 
-        <Box mt="1rem">
+        <Box sx={{ mt: "1rem" }}>
           <Typography
-            fontWeight="bold"
-            display="flex"
+            sx={{
+              fontWeight: "bold",
+              display: "flex"
+            }}
           >
             Version:{" "}
             {VERSION ? (
               <ExternalLink
-                ml={1}
+                sx={{ ml: 1 }}
                 href={`https://github.com/Olog/phoebus-olog-web-client/tree/v${VERSION}`}
                 label={`version ${VERSION}`}
               >

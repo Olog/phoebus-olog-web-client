@@ -42,7 +42,7 @@ export const PropertyCollectionInput = ({ control, className }) => {
       <Paper
         variant="outlined"
         component={Stack}
-        padding={1.5}
+        sx={{ padding: 1.5 }}
       >
         <Button
           variant="outlined"
@@ -57,11 +57,11 @@ export const PropertyCollectionInput = ({ control, className }) => {
         {properties.length > 0 && (
           <Grid
             sx={{
+              mt: 2,
               display: "grid",
               gridTemplateColumns: "repeat(2, 1fr)",
               gap: 2
             }}
-            mt={2}
           >
             {properties.map((property, index) => {
               return (

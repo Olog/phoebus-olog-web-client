@@ -9,8 +9,8 @@ export const DetailsToggle = ({ open, panelId, onToggle }) => (
     aria-expanded={open}
     aria-controls={panelId}
     onClick={onToggle}
-    color="text.secondary"
     sx={{
+      color: "text.secondary",
       alignSelf: "flex-start",
       display: "flex",
       alignItems: "center",

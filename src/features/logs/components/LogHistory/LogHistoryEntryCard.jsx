@@ -24,15 +24,19 @@ export const LogHistoryEntryCard = ({ log }) => {
         }}
       >
         <Stack
-          flexDirection="row"
-          justifyContent="space-between"
-          width="100%"
+          sx={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            width: "100%"
+          }}
         >
           <Stack>
             <Typography
-              fontSize=".85rem"
               noWrap
-              sx={{ lineHeight: "100%" }}
+              sx={{
+                fontSize: ".85rem",
+                lineHeight: "100%"
+              }}
             >
               {log.owner}
             </Typography>
@@ -48,14 +52,18 @@ export const LogHistoryEntryCard = ({ log }) => {
           </Stack>
 
           <Stack
-            minWidth="130px"
-            alignItems="flex-end"
+            sx={{
+              minWidth: "130px",
+              alignItems: "flex-end"
+            }}
           >
             <Stack
               direction="row"
-              alignItems="center"
-              mr={1.5}
-              gap={1.25}
+              sx={{
+                alignItems: "center",
+                mr: 1.5,
+                gap: 1.25
+              }}
             >
               <Typography
                 component="span"

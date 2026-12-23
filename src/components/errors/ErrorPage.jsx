@@ -31,10 +31,12 @@ export const ErrorPage = ({
 
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      gap={2}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2
+      }}
     >
       <Typography variant="h3">{subtitle}</Typography>
       <Typography
@@ -66,7 +68,7 @@ export const ErrorPage = ({
           >
             <Typography
               variant="body2"
-              fontFamily="monospace"
+              sx={{ fontFamily: "monospace" }}
             >
               {details}
             </Typography>
@@ -74,9 +76,11 @@ export const ErrorPage = ({
         </Accordion>
       ) : null}
       <Box
-        display="flex"
-        justifyContent="center"
-        gap={2}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          gap: 2
+        }}
       >
         {SecondaryActionComponent ?? (
           <InternalButtonLink

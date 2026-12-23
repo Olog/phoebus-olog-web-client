@@ -73,16 +73,21 @@ export const EntryPillList = ({
 
   return (
     <Stack
-      position="relative"
       ref={outerRef}
-      sx={{ mt: 0.5, mb: 0.5, "& > div > div": { cursor: "pointer" }, ...sx }}
+      sx={{
+        position: "relative",
+        mt: 0.5,
+        mb: 0.5,
+        "& > div > div": { cursor: "pointer" },
+        ...sx
+      }}
     >
       <Stack
         ref={measureRef}
-        flexDirection="row"
-        gap={0.5}
-        flexWrap="wrap"
         sx={{
+          flexDirection: "row",
+          gap: 0.5,
+          flexWrap: "wrap",
           position: "absolute",
           visibility: "hidden",
           pointerEvents: "none",
@@ -95,21 +100,25 @@ export const EntryPillList = ({
       </Stack>
 
       <Stack
-        flexDirection="row"
-        gap={0.5}
-        flexWrap="nowrap"
-        overflow="hidden"
-        alignItems="center"
+        sx={{
+          flexDirection: "row",
+          gap: 0.5,
+          flexWrap: "nowrap",
+          overflow: "hidden",
+          alignItems: "center"
+        }}
       >
         {visible}
         {hidden.length > 0 && (
           <Tooltip
             title={
               <Stack
-                flexDirection="row"
-                flexWrap="wrap"
-                gap={0.5}
-                p={0.5}
+                sx={{
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  gap: 0.5,
+                  p: 0.5
+                }}
               >
                 {hidden}
               </Stack>

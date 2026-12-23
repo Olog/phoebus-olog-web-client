@@ -66,14 +66,16 @@ export const Attachment = ({
   return (
     <>
       <Stack
-        height="160px"
-        width="160px"
-        gap={0.5}
-        padding={0.5}
         className={className}
         component={Paper}
         variant="outlined"
-        position="relative"
+        sx={{
+          height: "160px",
+          width: "160px",
+          gap: 0.5,
+          padding: 0.5,
+          position: "relative"
+        }}
       >
         {!disabled ? (
           <IconButton
@@ -100,10 +102,12 @@ export const Attachment = ({
       <Modal
         title={attachmentFileName}
         content={
-          <Stack alignItems="center">
+          <Stack sx={{ alignItems: "center" }}>
             {image}
             {isImage(attachment) ? null : (
-              <Typography fontStyle="italic">(No preview available)</Typography>
+              <Typography sx={{ fontStyle: "italic" }}>
+                (No preview available)
+              </Typography>
             )}
           </Stack>
         }

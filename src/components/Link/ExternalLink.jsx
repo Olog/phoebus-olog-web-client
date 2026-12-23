@@ -11,10 +11,12 @@ export const ExternalLink = ({ href, label, children, ...props }) => (
     {...props}
   >
     <Stack
-      flexDirection="row"
-      alignItems="center"
-      gap={0.5}
       component="span"
+      sx={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 0.5
+      }}
     >
       {children}
       <LaunchIcon fontSize="small" />

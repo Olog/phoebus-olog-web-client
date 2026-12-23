@@ -72,10 +72,12 @@ export const SearchParamsBadges = () => {
 
   return (
     <Stack
-      flexDirection="row"
-      gap={0.5}
-      flexWrap="wrap"
-      padding={0.5}
+      sx={{
+        flexDirection: "row",
+        gap: 0.5,
+        flexWrap: "wrap",
+        padding: 0.5
+      }}
     >
       {textChips.map(([name, value]) =>
         value ? (

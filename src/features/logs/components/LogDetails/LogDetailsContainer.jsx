@@ -18,7 +18,7 @@ export const LogDetailsContainer = ({ id, dateDescending }) => {
   }
 
   return (
-    <Stack p={4}>
+    <Stack sx={{ p: 4 }}>
       <Typography>Select a log to view its details</Typography>
     </Stack>
   );

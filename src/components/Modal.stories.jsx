@@ -13,9 +13,11 @@ const loremString =
 const CustomTitle = ({ title }) => {
   return (
     <Stack
-      flexDirection="row"
-      gap={1}
-      alignItems="center"
+      sx={{
+        flexDirection: "row",
+        gap: 1,
+        alignItems: "center"
+      }}
     >
       <AddBoxIcon fontSize="large" />
       <Typography
@@ -29,7 +31,7 @@ const CustomTitle = ({ title }) => {
 };
 
 const CustomContent = ({ content }) => {
-  return <Typography fontFamily="monospace">{content}</Typography>;
+  return <Typography sx={{ fontFamily: "monospace" }}>{content}</Typography>;
 };
 
 export const Default = ({
