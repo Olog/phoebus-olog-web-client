@@ -86,13 +86,7 @@ const FileLink = ({ attachment }) => (
   </Link>
 );
 
-const shortFilename = (attachment) => {
-  const splitArr = attachment.filename.split(".");
-  const extension = splitArr[splitArr.length - 1];
-  return `${splitArr[0].substring(0, 7)}...${extension}`;
-};
-
-const AttachmentCaption = ({ attachment }) => (
+const AttachmentCaption = ({ attachment, size }) => (
   <ImageListItemBar
     position="below"
     sx={{
@@ -101,12 +95,13 @@ const AttachmentCaption = ({ attachment }) => (
       }
     }}
     title={
-      <Tooltip title={attachment.filename}>
+      <Tooltip title={attachment.displayName}>
         <Typography
           component="span"
-          sx={{ fontSize: ".775rem" }}
+          noWrap
+          sx={{ display: "block", maxWidth: size, fontSize: ".775rem" }}
         >
-          {shortFilename(attachment)}
+          {attachment.displayName}
         </Typography>
       </Tooltip>
     }
@@ -235,7 +230,10 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             attachment={attachment}
             size={size}
           />
-          <AttachmentCaption attachment={attachment} />
+          <AttachmentCaption
+            attachment={attachment}
+            size={size}
+          />
         </Stack>
       ))}
       {fileAttachments.map((attachment) => (
@@ -254,7 +252,10 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             key={attachment.id}
             attachment={attachment}
           />
-          <AttachmentCaption attachment={attachment} />
+          <AttachmentCaption
+            attachment={attachment}
+            size={size}
+          />
         </Stack>
       ))}
       <Modal
@@ -263,7 +264,7 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
           setShow(false);
           setCurrentIndex(0);
         }}
-        title={imageAttachments[currentIndex]?.filename}
+        title={imageAttachments[currentIndex]?.displayName}
         content={
           <GalleryView
             {...{

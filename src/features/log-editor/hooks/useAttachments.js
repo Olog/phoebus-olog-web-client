@@ -66,7 +66,8 @@ export const useAttachments = ({ control }) => {
   const addFile = (file) => {
     const attachment = attachmentFromFile({
       file: withUniqueName(file),
-      id: uuidv4()
+      id: uuidv4(),
+      displayName: file.name
     });
     localUrls.current.push(attachment.url);
     appendAttachment(attachment);

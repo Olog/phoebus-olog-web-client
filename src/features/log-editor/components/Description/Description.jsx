@@ -149,6 +149,8 @@ export const Description = ({ form, attachmentsField }) => {
             <Attachment
               key={attachment.id}
               attachment={attachment}
+              control={control}
+              displayNameField={`attachments.${index}.displayName`}
               onRemove={() => onAttachmentRemoved(attachment, index)}
             />
           ))}

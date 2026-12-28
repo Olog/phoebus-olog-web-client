@@ -1,15 +1,10 @@
 import CancelIcon from "@mui/icons-material/Cancel";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import { useState } from "react";
-import {
-  Box,
-  IconButton,
-  Paper,
-  Stack,
-  Typography,
-  styled
-} from "@mui/material";
+import { useWatch } from "react-hook-form";
+import { IconButton, Paper, Stack, Typography, styled } from "@mui/material";
 import { Modal } from "@/components/Modal";
+import { TextInput } from "@/components/form/TextInput";
 
 const ImageContainer = styled("div")`
   display: flex;
@@ -23,15 +18,6 @@ const ImageContainer = styled("div")`
   &:hover {
     cursor: pointer;
   }
-`;
-
-const Caption = styled("figcaption")`
-  font-style: italic;
-  text-align: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.9rem;
 `;
 
 const AttachmentPreview = ({ attachment }) => (
@@ -62,7 +48,13 @@ const AttachmentPreview = ({ attachment }) => (
   </Stack>
 );
 
-export const Attachment = ({ attachment, onRemove }) => {
+export const Attachment = ({
+  attachment,
+  control,
+  displayNameField,
+  onRemove
+}) => {
+  const displayName = useWatch({ control, name: displayNameField });
   const [showPreview, setShowPreview] = useState(false);
 
   return (
@@ -96,12 +88,22 @@ export const Attachment = ({ attachment, onRemove }) => {
         <ImageContainer onClick={() => setShowPreview(true)}>
           <AttachmentPreview attachment={attachment} />
         </ImageContainer>
-        <Box>
-          <Caption>{attachment.filename}</Caption>
-        </Box>
+        <TextInput
+          name={displayNameField}
+          control={control}
+          defaultValue=""
+          size="small"
+          placeholder={attachment.filename}
+          slotProps={{
+            htmlInput: {
+              "aria-label": `display name for ${attachment.filename}`
+            }
+          }}
+          sx={{ "& .MuiInputBase-input": { padding: "4px 6px" } }}
+        />
       </Stack>
       <Modal
-        title={attachment.filename}
+        title={displayName || attachment.filename}
         content={
           <Stack sx={{ alignItems: "center" }}>
             <AttachmentPreview attachment={attachment} />

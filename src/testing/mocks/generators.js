@@ -64,9 +64,15 @@ export const group = ({
     attributes: [attribute({ name: "id", value: id, state: attributeState })]
   });
 
-export const attachment = ({ id = uuidv4(), filename, isFile }) => ({
+export const attachment = ({
+  id = uuidv4(),
+  filename,
+  displayName = filename,
+  isFile
+}) => ({
   id,
   filename,
+  displayName,
   fileMetadataDescription: isFile ? "file" : "image",
   checksum: null
 });
