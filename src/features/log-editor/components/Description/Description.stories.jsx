@@ -2,6 +2,7 @@ import { Stack } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { MemoryRouter } from "react-router";
 import { Description } from "./Description";
+import { useAttachments } from "@/features/log-editor/hooks/useAttachments";
 
 export default {
   title: "inputs/Description",
@@ -10,12 +11,13 @@ export default {
 
 const Template = ({ description, ...props }) => {
   const form = useForm({ defaultValues: { description } });
+  const attachmentsField = useAttachments({ control: form.control });
 
   return (
     <MemoryRouter>
       <Stack sx={{ padding: 1 }}>
         <Description
-          {...{ form }}
+          {...{ form, attachmentsField }}
           {...props}
         />
       </Stack>

@@ -7,7 +7,6 @@ import { ExternalLink } from "@/components/Link/ExternalLink";
 import { Attachment } from "@/features/log-editor/components/Attachment";
 import { customization } from "@/config/customization";
 import { DroppableFileUploadInput } from "@/components/form/DroppableFileUploadInput";
-import { useAttachments } from "@/features/log-editor/hooks/useAttachments";
 import { useEmbeddedAttachments } from "@/features/log-editor/hooks/useEmbeddedAttachments";
 
 const DescriptionEditor = lazy(() =>
@@ -44,7 +43,7 @@ const RenderedAttachmentsContainer = styled("div")(
   })
 );
 
-export const Description = ({ form, isEditing }) => {
+export const Description = ({ form, attachmentsField, isEditing }) => {
   const { control, formState, getValues } = form;
   const editorRef = useRef();
   // Registered here, not in the lazy editor: a field that mounts after a
@@ -64,7 +63,7 @@ export const Description = ({ form, isEditing }) => {
     isConvertingFile,
     maxFileSizeMb,
     maxRequestSizeMb
-  } = useAttachments({ control });
+  } = attachmentsField;
 
   const [initialImage, setInitialImage] = useState(null);
   const [showEmbedImageDialog, setShowEmbedImageDialog] = useState(false);
