@@ -8,7 +8,6 @@ import {
   styled
 } from "@mui/material";
 import BackupIcon from "@mui/icons-material/Backup";
-import CloudOffIcon from "@mui/icons-material/CloudOff";
 import { InternalLink } from "@/components/Link/InternalLink";
 
 const StyledDroppableFileUploadArea = styled("div")`
@@ -58,13 +57,10 @@ export const DroppableFileUploadInput = ({
   browseLabel,
   maxFileSizeMb,
   maxRequestSizeMb,
-  disabled,
   isConvertingFile
 }) => {
   const fileInputRef = useRef();
   const [error, setError] = useState("");
-
-  const blockOperations = disabled || isConvertingFile;
 
   // Validates the filesize (if applicable)
   // And invokes the filechange callback if valid
@@ -98,9 +94,6 @@ export const DroppableFileUploadInput = ({
 
   const handleDragEnter = (event) => {
     event.preventDefault();
-    if (disabled) {
-      return;
-    }
     dragAreaRef.current.classList.add("dragging-over");
   };
 
@@ -111,9 +104,6 @@ export const DroppableFileUploadInput = ({
 
   const handleDrop = (event) => {
     event.preventDefault();
-    if (disabled) {
-      return;
-    }
     const dataTransfer = event.dataTransfer;
     internalOnFileChanged(dataTransfer.files);
     dragAreaRef.current.classList.remove("dragging-over");
@@ -143,74 +133,69 @@ export const DroppableFileUploadInput = ({
   return (
     <StyledDroppableFileUploadArea
       ref={dragAreaRef}
-      onDrop={blockOperations ? undefined : handleDrop}
-      onDragEnter={blockOperations ? undefined : handleDragEnter}
-      onDragOver={blockOperations ? undefined : handleDragEnter}
-      onDragLeave={blockOperations ? undefined : handleDragLeave}
+      onDrop={isConvertingFile ? undefined : handleDrop}
+      onDragEnter={isConvertingFile ? undefined : handleDragEnter}
+      onDragOver={isConvertingFile ? undefined : handleDragEnter}
+      onDragLeave={isConvertingFile ? undefined : handleDragLeave}
       className={className}
     >
       <StyledClickableArea
-        onClick={blockOperations ? undefined : onClick}
-        disabled={blockOperations}
+        onClick={isConvertingFile ? undefined : onClick}
+        disabled={isConvertingFile}
       >
         <Box sx={{ mb: 0.5 }}>
-          {disabled ? <CloudOffIcon /> : <BackupIcon />}
+          <BackupIcon />
         </Box>
-        {disabled ? (
-          <Typography sx={{ fontSize: ".875rem" }}>
-            File upload disabled
-          </Typography>
+        {isConvertingFile ? (
+          <CircularProgress sx={{ my: 2 }} />
         ) : (
           <>
-            {isConvertingFile ? (
-              <CircularProgress sx={{ my: 2 }} />
-            ) : (
-              <>
-                <Stack
-                  direction="row"
-                  sx={{
-                    alignItems: "center",
-                    gap: 0.8
-                  }}
-                >
-                  <InternalLink
-                    onClick={onClick}
-                    sx={{ fontSize: ".875rem" }}
-                  >
-                    {browseLabel}
-                  </InternalLink>
-                  <Typography sx={{ fontSize: ".875rem" }}>or</Typography>
-                  <Typography
-                    component="span"
-                    sx={{
-                      fontSize: ".875rem",
-                      fontWeight: "bold"
-                    }}
-                  >
-                    {dragLabel}
-                  </Typography>
-                </Stack>
-                <Button
-                  sx={{ width: "fit-content", mt: 1.5, mb: 1 }}
-                  variant="outlined"
-                  disabled={blockOperations}
-                  onClick={handleClipboardAttach}
-                >
-                  Attach image from clipboard
-                </Button>
-              </>
-            )}
-            <Typography
+            <Stack
+              direction="row"
               sx={{
-                mt: 0.5,
-                fontSize: ".78rem"
+                alignItems: "center",
+                gap: 0.8
               }}
             >
-              (max size per file: {maxFileSizeMb}MB, max total form size:{" "}
-              {maxRequestSizeMb}MB)
-            </Typography>
+              <InternalLink
+                onClick={onClick}
+                sx={{ fontSize: ".875rem" }}
+              >
+                {browseLabel}
+              </InternalLink>
+              <Typography sx={{ fontSize: ".875rem" }}>or</Typography>
+              <Typography
+                component="span"
+                sx={{
+                  fontSize: ".875rem",
+                  fontWeight: "bold"
+                }}
+              >
+                {dragLabel}
+              </Typography>
+            </Stack>
+            <Button
+              sx={{ width: "fit-content", mt: 1.5, mb: 1 }}
+              variant="outlined"
+              disabled={isConvertingFile}
+              onClick={handleClipboardAttach}
+            >
+              Attach image from clipboard
+            </Button>
           </>
         )}
+        <Typography
+          sx={{
+            mt: 0.5,
+            fontSize: ".78rem"
+          }}
+        >
+          (max size per file: {maxFileSizeMb}MB
+          {maxRequestSizeMb
+            ? `, max total form size: ${maxRequestSizeMb}MB`
+            : null}
+          )
+        </Typography>
       </StyledClickableArea>
       <input
         id={id}
@@ -220,7 +205,6 @@ export const DroppableFileUploadInput = ({
         multiple={multiple}
         accept={accept}
         hidden
-        disabled={disabled}
       />
       {error ? (
         <Typography

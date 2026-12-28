@@ -9,7 +9,7 @@ export const toLogBody = (formData) => ({
   title: formData.title,
   level: formData.level?.name,
   description: formData.description || "",
-  attachments: formData.attachments || []
+  attachments: formData.attachments ?? []
 });
 
 // Runs a create or edit mutation, opens the saved entry when it succeeds

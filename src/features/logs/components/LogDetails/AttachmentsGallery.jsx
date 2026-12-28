@@ -12,8 +12,8 @@ import {
 import { useState } from "react";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import DownloadIcon from "@mui/icons-material/Download";
+import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
-import { ImageOrFile } from "@/components/ImageOrFile";
 import { Modal } from "@/components/Modal";
 
 const Image = styled(({ attachment, className }) => {
@@ -45,21 +45,48 @@ const FileLink = ({ attachment }) => (
     href={attachment.url}
     download
   >
-    <ImageOrFile
-      attachment={attachment}
-      alt={`file: ${attachment.filename}`}
-      sx={{ fontSize: 85 }}
-    />
+    <Stack
+      sx={{
+        fontSize: 85,
+        color: "gray",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "relative"
+      }}
+    >
+      <Box
+        className="file-overlay"
+        sx={{
+          display: "none",
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          background: "white",
+          opacity: 0.6,
+          zIndex: 1
+        }}
+      />
+      <DownloadIcon
+        className="file-overlay"
+        sx={{
+          color: "gray",
+          width: "22px",
+          height: "22px",
+          position: "absolute",
+          left: "33px",
+          bottom: "25px",
+          zIndex: 2
+        }}
+      />
+      <InsertDriveFileIcon
+        titleAccess={`file: ${attachment.filename}`}
+        fontSize="inherit"
+      />
+    </Stack>
   </Link>
 );
 
-const shortFilename = (attachment) => {
-  const splitArr = attachment.filename.split(".");
-  const extension = splitArr[splitArr.length - 1];
-  return `${splitArr[0].substring(0, 7)}...${extension}`;
-};
-
-const AttachmentCaption = ({ attachment }) => (
+const AttachmentCaption = ({ attachment, size }) => (
   <ImageListItemBar
     position="below"
     sx={{
@@ -68,12 +95,13 @@ const AttachmentCaption = ({ attachment }) => (
       }
     }}
     title={
-      <Tooltip title={attachment.filename}>
+      <Tooltip title={attachment.displayName}>
         <Typography
           component="span"
-          sx={{ fontSize: ".775rem" }}
+          noWrap
+          sx={{ display: "block", maxWidth: size, fontSize: ".775rem" }}
         >
-          {shortFilename(attachment)}
+          {attachment.displayName}
         </Typography>
       </Tooltip>
     }
@@ -202,7 +230,10 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             attachment={attachment}
             size={size}
           />
-          <AttachmentCaption attachment={attachment} />
+          <AttachmentCaption
+            attachment={attachment}
+            size={size}
+          />
         </Stack>
       ))}
       {fileAttachments.map((attachment) => (
@@ -221,7 +252,10 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
             key={attachment.id}
             attachment={attachment}
           />
-          <AttachmentCaption attachment={attachment} />
+          <AttachmentCaption
+            attachment={attachment}
+            size={size}
+          />
         </Stack>
       ))}
       <Modal
@@ -230,7 +264,7 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
           setShow(false);
           setCurrentIndex(0);
         }}
-        title={attachments[currentIndex].filename}
+        title={imageAttachments[currentIndex]?.displayName}
         content={
           <GalleryView
             {...{

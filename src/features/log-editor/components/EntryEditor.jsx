@@ -8,6 +8,7 @@ import { LogbooksMultiSelect } from "@/components/form/LogbooksMultiSelect";
 import { TagsMultiSelect } from "@/components/form/TagsMultiSelect";
 import { EntryTypeSelect } from "@/components/form/EntryTypeSelect";
 import { PropertyCollectionInput } from "@/features/log-editor/components/PropertyCollectionInput/PropertyCollectionInput";
+import { useAttachments } from "@/features/log-editor/hooks/useAttachments";
 import { ologApi } from "@/lib/ologApi";
 import { useIsAuthenticated } from "@/hooks/useIsAuthenticated";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
@@ -28,6 +29,9 @@ export const EntryEditor = ({
   const topElem = useRef();
   const navigate = useNavigate();
   const { control, handleSubmit, formState } = form;
+
+  // Held here, since a file that is still converting blocks submitting
+  const attachmentsField = useAttachments({ control });
 
   const { isAuthenticated } = useIsAuthenticated();
   const { enqueueSnackbar } = useCustomSnackbar();
@@ -193,7 +197,7 @@ export const EntryEditor = ({
         </Stack>
         <Description
           form={form}
-          isEditing={isEditing}
+          attachmentsField={attachmentsField}
         />
         <PropertyCollectionInput control={control} />
         <Stack
@@ -213,7 +217,7 @@ export const EntryEditor = ({
           <Button
             type="submit"
             variant="contained"
-            disabled={submitDisabled}
+            disabled={submitDisabled || attachmentsField.isConvertingFile}
           >
             Submit
           </Button>

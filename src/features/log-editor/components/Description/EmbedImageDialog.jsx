@@ -10,7 +10,7 @@ import {
 import { Modal } from "@/components/Modal";
 import { TextInput } from "@/components/form/TextInput";
 import { DroppableFileUploadInput } from "@/components/form/DroppableFileUploadInput";
-import { useFileUtils } from "@/features/log-editor/hooks/useFileUtils";
+import { useHeicConversion } from "@/features/log-editor/hooks/useHeicConversion";
 
 export const EmbedImageDialog = ({
   addEmbeddedImage,
@@ -31,11 +31,12 @@ export const EmbedImageDialog = ({
     defaultValues: { imageWidth: 0, imageHeight: 0, scalingFactor: 1.0 }
   });
   const [imageAttachment, setImageAttachment] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [originalImageWidth, setOriginalImageWidth] = useState(0);
   const [originalImageHeight, setOriginalImageHeight] = useState(0);
   const scalingFactor = watch("scalingFactor");
 
-  const { convertHeicToJpeg, isConvertingFile } = useFileUtils();
+  const { convertHeicToJpeg, isConvertingFile } = useHeicConversion();
 
   // If provided with an initial image, then use it
   useEffect(() => {
@@ -51,7 +52,6 @@ export const EmbedImageDialog = ({
     if (files) {
       const convertedFile = await convertHeicToJpeg(files[0]);
       setImageAttachment(convertedFile);
-      checkImageSize(convertedFile, setSize);
     }
   };
 
@@ -63,34 +63,13 @@ export const EmbedImageDialog = ({
     setValue("imageHeight", h);
   };
 
-  const checkImageSize = (file, setSize) => {
-    //check whether browser fully supports all File API
-    if (
-      file &&
-      window.File &&
-      window.FileReader &&
-      window.FileList &&
-      window.Blob
-    ) {
-      const fileReader = new FileReader();
-      fileReader.onloadend = function () {
-        // file is loaded
-        const img = new Image();
-        img.onload = function () {
-          // image is loaded; sizes are available
-          setSize(img.width || 0, img.height || 0);
-        };
-        img.src = fileReader.result; // is the data URL because called with readAsDataURL
-      };
-      fileReader.readAsDataURL(file);
-    }
-  };
-
   useEffect(() => {
-    if (imageAttachment) {
-      checkImageSize(imageAttachment, setSize);
+    if (!imageAttachment) {
+      return undefined;
     }
-    // eslint-disable-next-line
+    const url = URL.createObjectURL(imageAttachment);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
   }, [imageAttachment]);
 
   const scalingFactorIsValid = (value) => {
@@ -112,6 +91,7 @@ export const EmbedImageDialog = ({
   const handleClose = () => {
     setShowEmbedImageDialog(false);
     setImageAttachment(null);
+    setPreviewUrl(null);
     setInitialImage(null);
     setOriginalImageHeight(0);
     setOriginalImageWidth(0);
@@ -142,7 +122,10 @@ export const EmbedImageDialog = ({
             <ImageList cols={1}>
               <ImageListItem key={imageAttachment.name}>
                 <img
-                  src={URL.createObjectURL(imageAttachment)}
+                  src={previewUrl}
+                  onLoad={({ target }) =>
+                    setSize(target.naturalWidth, target.naturalHeight)
+                  }
                   alt={`preview of ${imageAttachment.name}`}
                 />
               </ImageListItem>

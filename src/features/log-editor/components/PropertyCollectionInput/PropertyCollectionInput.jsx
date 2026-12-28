@@ -19,7 +19,7 @@ export const PropertyCollectionInput = ({ control, className }) => {
   } = useFieldArray({
     control,
     name: "properties",
-    keyName: "reactHookFormId" // default is 'id', which would override OlogAttachment#id
+    keyName: "reactHookFormId" // default is 'id', which would override the item's id
   });
 
   const allPropertiesSelected = useMemo(() => {

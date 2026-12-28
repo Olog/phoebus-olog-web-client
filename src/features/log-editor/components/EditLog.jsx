@@ -9,6 +9,7 @@ import {
 import { ologApi } from "@/lib/ologApi";
 import { useWebSockets } from "@/lib/WebSocketProvider";
 import { useCustomSnackbar } from "@/hooks/useCustomSnackbar";
+import { attachmentFromServer } from "@/utils/attachments";
 
 export const EditLog = ({ log }) => {
   const { updatedLogEntryId, setUpdatedLogEntryId } = useWebSockets();
@@ -52,6 +53,7 @@ export const EditLog = ({ log }) => {
     values: {
       ...log,
       description: log.source || log.description,
+      attachments: log.attachments?.map(attachmentFromServer) ?? [],
       level: { name: log.level, defaultLevel: false }
     }
   });
