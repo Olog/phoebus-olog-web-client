@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { ErrorBoundary, useErrorBoundary } from "react-error-boundary";
 import { ErrorPage } from "./ErrorPage";
 
@@ -33,21 +33,18 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
 const WindowErrorRedirect = ({ children }) => {
   const { showBoundary } = useErrorBoundary();
 
-  const onError = useCallback(
-    (event) => {
-      showBoundary(event.error ?? event.reason);
-    },
-    [showBoundary]
-  );
-
   useEffect(() => {
+    const onError = (event) => {
+      showBoundary(event.error ?? event.reason);
+    };
+
     window.addEventListener("error", onError);
     window.addEventListener("unhandledrejection", onError);
     return () => {
       window.removeEventListener("error", onError);
       window.removeEventListener("unhandledrejection", onError);
     };
-  }, [onError]);
+  }, [showBoundary]);
 
   return children;
 };

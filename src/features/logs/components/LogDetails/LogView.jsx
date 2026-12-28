@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import {
   Accordion,
@@ -206,16 +206,12 @@ export const LogView = ({ log, dateDescending }) => {
 
   const [expandedLogs, setExpandedLogs] = useState([]);
 
-  const sortedGroupEntries = useMemo(() => {
-    return [log, ...groupEntries.filter((it) => it.id !== log.id)].toSorted(
-      sortByCreatedDate(dateDescending)
-    );
-  }, [dateDescending, log, groupEntries]);
+  const sortedGroupEntries = [
+    log,
+    ...groupEntries.filter((it) => it.id !== log.id)
+  ].toSorted(sortByCreatedDate(dateDescending));
 
-  const isExpandedAll = useMemo(
-    () => expandedLogs.length === sortedGroupEntries.length,
-    [expandedLogs, sortedGroupEntries]
-  );
+  const isExpandedAll = expandedLogs.length === sortedGroupEntries.length;
 
   useEffect(() => {
     if (parentRef && logRef) {

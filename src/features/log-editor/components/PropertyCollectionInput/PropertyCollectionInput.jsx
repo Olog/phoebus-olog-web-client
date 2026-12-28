@@ -1,5 +1,5 @@
 import { Button, FormControl, Box, Paper, Stack } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import AddIcon from "@mui/icons-material/Add";
 import { PropertyInput } from "./PropertyInput";
@@ -22,13 +22,10 @@ export const PropertyCollectionInput = ({ control, className }) => {
     keyName: "reactHookFormId" // default is 'id', which would override OlogAttachment#id
   });
 
-  const allPropertiesSelected = useMemo(() => {
-    return (
-      availableProperties?.filter((it) => it.name !== "Log Entry Group")
-        ?.length ===
-      properties?.filter((it) => it.name !== "Log Entry Group")?.length
-    );
-  }, [availableProperties, properties]);
+  const allPropertiesSelected =
+    availableProperties?.filter((it) => it.name !== "Log Entry Group")
+      ?.length ===
+    properties?.filter((it) => it.name !== "Log Entry Group")?.length;
 
   // Close the Properties dialog if there are none left to select
   useEffect(() => {

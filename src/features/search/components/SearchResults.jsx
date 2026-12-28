@@ -6,7 +6,7 @@ import {
   Stack,
   Typography
 } from "@mui/material";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { SearchParamsBadges } from "./SearchParamsBadges";
 import { SearchResultList } from "@/features/search/components/SearchResultList/SearchResultList";
@@ -26,16 +26,11 @@ export const SearchResults = () => {
   );
   const searchPageParams = useSearchPageParams();
 
-  const searchLogsQuery = useMemo(() => {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    let params = {
-      ...searchPageParams,
-      ...searchParams,
-      tz
-    };
-
-    return params;
-  }, [searchPageParams, searchParams]);
+  const searchLogsQuery = {
+    ...searchPageParams,
+    ...searchParams,
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone
+  };
 
   const {
     data: searchResults = {
