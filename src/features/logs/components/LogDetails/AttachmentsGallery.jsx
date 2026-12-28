@@ -12,8 +12,8 @@ import {
 import { useState } from "react";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import DownloadIcon from "@mui/icons-material/Download";
+import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
-import { ImageOrFile } from "@/components/ImageOrFile";
 import { Modal } from "@/components/Modal";
 
 const Image = styled(({ attachment, className }) => {
@@ -45,11 +45,44 @@ const FileLink = ({ attachment }) => (
     href={attachment.url}
     download
   >
-    <ImageOrFile
-      attachment={attachment}
-      alt={`file: ${attachment.filename}`}
-      sx={{ fontSize: 85 }}
-    />
+    <Stack
+      sx={{
+        fontSize: 85,
+        color: "gray",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "relative"
+      }}
+    >
+      <Box
+        className="file-overlay"
+        sx={{
+          display: "none",
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          background: "white",
+          opacity: 0.6,
+          zIndex: 1
+        }}
+      />
+      <DownloadIcon
+        className="file-overlay"
+        sx={{
+          color: "gray",
+          width: "22px",
+          height: "22px",
+          position: "absolute",
+          left: "33px",
+          bottom: "25px",
+          zIndex: 2
+        }}
+      />
+      <InsertDriveFileIcon
+        titleAccess={`file: ${attachment.filename}`}
+        fontSize="inherit"
+      />
+    </Stack>
   </Link>
 );
 

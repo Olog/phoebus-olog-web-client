@@ -1,4 +1,5 @@
 import CancelIcon from "@mui/icons-material/Cancel";
+import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import { useState } from "react";
 import {
   Box,
@@ -8,7 +9,6 @@ import {
   Typography,
   styled
 } from "@mui/material";
-import { ImageOrFile, isImage } from "@/components/ImageOrFile";
 import { Modal } from "@/components/Modal";
 
 const ImageContainer = styled("div")`
@@ -34,39 +34,40 @@ const Caption = styled("figcaption")`
   font-size: 0.9rem;
 `;
 
-const StyledAttachmentImage = styled(ImageOrFile)`
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  overflow: hidden;
-  flex-grow: 1;
-`;
+const AttachmentPreview = ({ attachment }) => (
+  <Stack
+    sx={{
+      flexGrow: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      maxWidth: "100%",
+      maxHeight: "100%",
+      overflow: "hidden",
+      fontSize: "5rem",
+      color: "gray"
+    }}
+  >
+    {attachment.isImage ? (
+      <img
+        src={attachment.url}
+        alt={attachment.filename}
+        style={{ width: "100%", objectFit: "contain", overflow: "hidden" }}
+      />
+    ) : (
+      <InsertDriveFileIcon
+        titleAccess={`file: ${attachment.filename}`}
+        fontSize="inherit"
+      />
+    )}
+  </Stack>
+);
 
-export const Attachment = ({
-  attachment,
-  removeAttachment,
-  disabled,
-  className
-}) => {
+export const Attachment = ({ attachment, onRemove, disabled }) => {
   const [showPreview, setShowPreview] = useState(false);
-
-  const previewImage = () => {
-    setShowPreview(true);
-  };
-
-  const attachmentFileName = attachment?.file?.name ?? attachment?.filename;
-
-  const image = (
-    <StyledAttachmentImage
-      attachment={attachment}
-      disabled={disabled}
-    />
-  );
 
   return (
     <>
       <Stack
-        className={className}
         component={Paper}
         variant="outlined"
         sx={{
@@ -79,8 +80,8 @@ export const Attachment = ({
       >
         {!disabled ? (
           <IconButton
-            onClick={() => removeAttachment(attachment.file)}
-            aria-label={`remove ${attachmentFileName}`}
+            onClick={onRemove}
+            aria-label={`remove ${attachment.filename}`}
             size="small"
             sx={{
               position: "absolute",
@@ -94,17 +95,19 @@ export const Attachment = ({
           </IconButton>
         ) : null}
 
-        <ImageContainer onClick={previewImage}>{image}</ImageContainer>
+        <ImageContainer onClick={() => setShowPreview(true)}>
+          <AttachmentPreview attachment={attachment} />
+        </ImageContainer>
         <Box>
-          <Caption>{attachmentFileName}</Caption>
+          <Caption>{attachment.filename}</Caption>
         </Box>
       </Stack>
       <Modal
-        title={attachmentFileName}
+        title={attachment.filename}
         content={
           <Stack sx={{ alignItems: "center" }}>
-            {image}
-            {isImage(attachment) ? null : (
+            <AttachmentPreview attachment={attachment} />
+            {attachment.isImage ? null : (
               <Typography sx={{ fontStyle: "italic" }}>
                 (No preview available)
               </Typography>

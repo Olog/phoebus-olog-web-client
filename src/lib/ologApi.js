@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { customization } from "@/config/customization";
+import { attachmentToServer } from "@/utils/attachments";
 
 export const TagTypes = {
   GetLogs: "GetLogs"
@@ -22,6 +23,11 @@ const SEARCH_PARAMS = [
   "sort",
   "tz"
 ];
+
+const toLogDto = (log) => ({
+  ...log,
+  attachments: log.attachments.map(attachmentToServer)
+});
 
 export const ologApi = createApi({
   reducerPath: "ologApi",
@@ -83,19 +89,15 @@ export const ologApi = createApi({
         const bodyFormData = new FormData();
 
         // Append all files. Each is added with name "files", and that is actually OK
-        if (log.attachments && log.attachments.length > 0) {
-          for (let i = 0; i < log.attachments.length; i++) {
-            bodyFormData.append(
-              "files",
-              log.attachments[i].file,
-              log.attachments[i].file.name
-            );
-          }
-        }
+        log.attachments.forEach(({ file }) =>
+          bodyFormData.append("files", file, file.name)
+        );
         // Log entry must be added as JSON blob, otherwise the content type cannot be set.
         bodyFormData.append(
           "logEntry",
-          new Blob([JSON.stringify(log)], { type: "application/json" })
+          new Blob([JSON.stringify(toLogDto(log))], {
+            type: "application/json"
+          })
         );
 
         return {
@@ -110,7 +112,7 @@ export const ologApi = createApi({
       query: ({ log }) => ({
         url: `/logs/${log.id}?markup=commonmark`,
         method: "POST",
-        body: log
+        body: toLogDto(log)
       })
     }),
     getUser: builder.query({

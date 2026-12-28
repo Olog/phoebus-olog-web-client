@@ -1,20 +1,16 @@
 import { Stack } from "@mui/material";
 import { AttachmentsGallery } from "./AttachmentsGallery";
-import { OlogAttachment } from "@/utils/OlogAttachment";
+import { attachmentFromServer } from "@/utils/attachments";
 
 export const LogAttachmentsHeader = ({ log }) => {
-  if (!log?.attachments?.length > 0) {
+  if (!log?.attachments?.length) {
     return null;
   }
 
   return (
     <Stack sx={{ mb: 1 }}>
       <AttachmentsGallery
-        attachments={
-          log?.attachments?.map(
-            (it) => new OlogAttachment({ attachment: it })
-          ) ?? []
-        }
+        attachments={log.attachments.map(attachmentFromServer)}
       />
     </Stack>
   );
