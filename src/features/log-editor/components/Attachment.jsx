@@ -62,7 +62,7 @@ const AttachmentPreview = ({ attachment }) => (
   </Stack>
 );
 
-export const Attachment = ({ attachment, onRemove, disabled }) => {
+export const Attachment = ({ attachment, onRemove }) => {
   const [showPreview, setShowPreview] = useState(false);
 
   return (
@@ -78,22 +78,20 @@ export const Attachment = ({ attachment, onRemove, disabled }) => {
           position: "relative"
         }}
       >
-        {!disabled ? (
-          <IconButton
-            onClick={onRemove}
-            aria-label={`remove ${attachment.filename}`}
-            size="small"
-            sx={{
-              position: "absolute",
-              zIndex: 99,
-              top: -15,
-              right: -15,
-              color: (theme) => theme.palette.secondary.main
-            }}
-          >
-            <CancelIcon />
-          </IconButton>
-        ) : null}
+        <IconButton
+          onClick={onRemove}
+          aria-label={`remove ${attachment.filename}`}
+          size="small"
+          sx={{
+            position: "absolute",
+            zIndex: 99,
+            top: -15,
+            right: -15,
+            color: (theme) => theme.palette.secondary.main
+          }}
+        >
+          <CancelIcon />
+        </IconButton>
 
         <ImageContainer onClick={() => setShowPreview(true)}>
           <AttachmentPreview attachment={attachment} />

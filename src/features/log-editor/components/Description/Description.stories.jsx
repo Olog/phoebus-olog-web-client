@@ -26,14 +26,10 @@ const Template = ({ description, ...props }) => {
 };
 
 export const Default = (args) => <Template {...args} />;
-Default.args = {
-  isEditing: false
-};
 
 // The strikethrough can't be kept, so the editor notes that formatting may change
 export const PrefilledMarkdown = (args) => <Template {...args} />;
 PrefilledMarkdown.args = {
-  isEditing: false,
   description: `## Beam on target
 
 ![Logo](logo192.png){width=96 height=96}

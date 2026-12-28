@@ -29,6 +29,20 @@ const toLogDto = (log) => ({
   attachments: log.attachments.map(attachmentToServer)
 });
 
+// The entry, with a part named "files" for each attachment to upload
+const toMultipart = (log) => {
+  const formData = new FormData();
+  log.attachments
+    .filter(({ file }) => file)
+    .forEach(({ file }) => formData.append("files", file, file.name));
+  // A blob, otherwise the content type cannot be set
+  formData.append(
+    "logEntry",
+    new Blob([JSON.stringify(toLogDto(log))], { type: "application/json" })
+  );
+  return formData;
+};
+
 export const ologApi = createApi({
   reducerPath: "ologApi",
   baseQuery: fetchBaseQuery({
@@ -85,35 +99,29 @@ export const ologApi = createApi({
       providesTags: [TagTypes.GetLogs]
     }),
     createLog: builder.mutation({
-      query: ({ log, replyTo }) => {
-        const bodyFormData = new FormData();
-
-        // Append all files. Each is added with name "files", and that is actually OK
-        log.attachments.forEach(({ file }) =>
-          bodyFormData.append("files", file, file.name)
-        );
-        // Log entry must be added as JSON blob, otherwise the content type cannot be set.
-        bodyFormData.append(
-          "logEntry",
-          new Blob([JSON.stringify(toLogDto(log))], {
-            type: "application/json"
-          })
-        );
-
-        return {
-          url: `/logs/multipart?markup=commonmark${replyTo ? `&inReplyTo=${replyTo}` : ""}`,
-          method: "PUT",
-          body: bodyFormData,
-          formData: true
-        };
-      }
+      query: ({ log, replyTo }) => ({
+        url: `/logs/multipart?markup=commonmark${replyTo ? `&inReplyTo=${replyTo}` : ""}`,
+        method: "PUT",
+        body: toMultipart(log),
+        formData: true
+      })
     }),
     editLog: builder.mutation({
-      query: ({ log }) => ({
-        url: `/logs/${log.id}?markup=commonmark`,
-        method: "POST",
-        body: toLogDto(log)
-      })
+      // Only an edit that adds files needs the multipart endpoint, which older
+      // services lack
+      query: ({ log }) =>
+        log.attachments.some(({ file }) => file)
+          ? {
+              url: "/logs/multipart?markup=commonmark",
+              method: "POST",
+              body: toMultipart(log),
+              formData: true
+            }
+          : {
+              url: `/logs/${log.id}?markup=commonmark`,
+              method: "POST",
+              body: toLogDto(log)
+            }
     }),
     getUser: builder.query({
       query: () => ({

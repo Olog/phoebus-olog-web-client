@@ -94,13 +94,8 @@ export const Toolbar = ({ onEmbedImage }) => (
     <MenuButtonHorizontalRule />
     <MenuDivider />
     <MenuButtonAddImage
-      tooltipLabel={
-        onEmbedImage
-          ? "Embed image"
-          : "Embedding images is disabled when editing an entry"
-      }
+      tooltipLabel="Embed image"
       onClick={onEmbedImage}
-      {...(!onEmbedImage && { disabled: true })}
     />
     <MenuButtonAddTable />
     <TableControls />

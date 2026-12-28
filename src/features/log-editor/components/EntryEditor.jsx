@@ -198,7 +198,6 @@ export const EntryEditor = ({
         <Description
           form={form}
           attachmentsField={attachmentsField}
-          isEditing={isEditing}
         />
         <PropertyCollectionInput control={control} />
         <Stack

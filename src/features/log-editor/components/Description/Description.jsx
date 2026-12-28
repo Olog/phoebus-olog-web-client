@@ -43,7 +43,7 @@ const RenderedAttachmentsContainer = styled("div")(
   })
 );
 
-export const Description = ({ form, attachmentsField, isEditing }) => {
+export const Description = ({ form, attachmentsField }) => {
   const { control, formState, getValues } = form;
   const editorRef = useRef();
   // Registered here, not in the lazy editor: a field that mounts after a
@@ -74,13 +74,12 @@ export const Description = ({ form, attachmentsField, isEditing }) => {
       getValues,
       onChange: description.onChange,
       appendAttachment,
-      removeAttachment,
-      isEditing
+      removeAttachment
     });
 
   // Opens the embed dialog for images pasted or dropped into the editor
   const onImageFiles = (files) => {
-    if (!isEditing && files.length > 0) {
+    if (files.length > 0) {
       setInitialImage(files[0]);
       setShowEmbedImageDialog(true);
     }
@@ -108,9 +107,7 @@ export const Description = ({ form, attachmentsField, isEditing }) => {
             editorRef={editorRef}
             resolveSrc={resolveSrc}
             onImageFiles={onImageFiles}
-            onEmbedImage={
-              isEditing ? undefined : () => setShowEmbedImageDialog(true)
-            }
+            onEmbedImage={() => setShowEmbedImageDialog(true)}
             fallback={editorSkeleton}
           />
         </Suspense>
@@ -146,7 +143,6 @@ export const Description = ({ form, attachmentsField, isEditing }) => {
             onFileChanged={addFiles}
             maxFileSizeMb={maxFileSizeMb}
             maxRequestSizeMb={maxRequestSizeMb}
-            disabled={isEditing}
             isConvertingFile={isConvertingFile}
           />
           {attachments.map((attachment, index) => (
@@ -154,7 +150,6 @@ export const Description = ({ form, attachmentsField, isEditing }) => {
               key={attachment.id}
               attachment={attachment}
               onRemove={() => onAttachmentRemoved(attachment, index)}
-              disabled={isEditing}
             />
           ))}
         </RenderedAttachmentsContainer>

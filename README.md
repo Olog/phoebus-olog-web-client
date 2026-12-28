@@ -43,7 +43,7 @@ Available:
 - List view for search results.
 - Properties editor.
 - HTML preview of log entry, including embedded images.
-- Editing log entries
+- Editing log entries, including adding and removing attachments. Requires Olog service 6.0.3 or later for attachments.
 
 Backlog:
 

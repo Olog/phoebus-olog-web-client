@@ -13,8 +13,7 @@ export const useEmbeddedAttachments = ({
   getValues,
   onChange,
   appendAttachment,
-  removeAttachment,
-  isEditing
+  removeAttachment
 }) => {
   // Attachments whose image was deleted
   const removed = useRef(new Map());
@@ -23,9 +22,6 @@ export const useEmbeddedAttachments = ({
     const before = embeddedIds(getValues("description") ?? "");
     const after = embeddedIds(markdown);
     onChange(markdown);
-    if (isEditing) {
-      return;
-    }
     const current = getValues("attachments") ?? [];
     const deleted = current.filter(
       (it) => before.has(it.id) && !after.has(it.id)
