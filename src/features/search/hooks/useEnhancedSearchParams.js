@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 import queryStringParser from "query-string";
 
@@ -78,16 +78,11 @@ export const useEnhancedSearchParams = () => {
 
   const searchParams = useMemo(() => fromUrlSearchParams(params), [params]);
 
-  const setSearchParams = useCallback(
-    (newParams, navigateOptions) => {
-      setParams(toUrlSearchParams(newParams), navigateOptions);
-    },
-    [setParams]
-  );
+  const setSearchParams = (newParams, navigateOptions) => {
+    setParams(toUrlSearchParams(newParams), navigateOptions);
+  };
 
-  const isSearchActive = useMemo(() => {
-    return !isEmptyObject(searchParams);
-  }, [searchParams]);
+  const isSearchActive = !isEmptyObject(searchParams);
 
   const hasQuery = !!searchParams.query?.trim();
 

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router";
 import { useDispatch } from "react-redux";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
@@ -68,23 +68,15 @@ export const SearchResultList = ({
 
   const [idToToggleExpand, setIdToToggleExpand] = useState(null);
 
-  const logsWithGroupIds = useMemo(
-    () =>
-      logs.map((log) => ({
-        ...log,
-        groupId: getLogEntryGroupId(log.properties)
-      })),
-    [logs]
-  );
+  const logsWithGroupIds = logs.map((log) => ({
+    ...log,
+    groupId: getLogEntryGroupId(log.properties)
+  }));
 
-  const logsWithTrimmedGroupIds = useMemo(
-    () =>
-      withoutRepeatedGroups(
-        hasQuery
-          ? logsWithGroupIds
-          : logsWithGroupIds.toSorted(sortByCreatedDate(dateDescending))
-      ),
-    [logsWithGroupIds, dateDescending, hasQuery]
+  const logsWithTrimmedGroupIds = withoutRepeatedGroups(
+    hasQuery
+      ? logsWithGroupIds
+      : logsWithGroupIds.toSorted(sortByCreatedDate(dateDescending))
   );
 
   const visibleLogs = groupedEntries

@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createSlice } from "@reduxjs/toolkit";
 import { ologApi } from "./ologApi";
@@ -58,12 +57,9 @@ export const useUser = () => useSelector((state) => state.auth.user);
 export const useShowLogin = () => {
   const dispatch = useDispatch();
   const showLogin = useSelector((state) => state.auth.showLogin);
-  const setShowLogin = useCallback(
-    (val) => {
-      dispatch(authSlice.actions.setShowLogin(val));
-    },
-    [dispatch]
-  );
+  const setShowLogin = (val) => {
+    dispatch(authSlice.actions.setShowLogin(val));
+  };
 
   return {
     showLogin,
@@ -74,12 +70,9 @@ export const useShowLogin = () => {
 export const useShowLogout = () => {
   const dispatch = useDispatch();
   const showLogout = useSelector((state) => state.auth.showLogout);
-  const setShowLogout = useCallback(
-    (val) => {
-      dispatch(authSlice.actions.setShowLogout(val));
-    },
-    [dispatch]
-  );
+  const setShowLogout = (val) => {
+    dispatch(authSlice.actions.setShowLogout(val));
+  };
 
   return {
     showLogout,

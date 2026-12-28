@@ -1,5 +1,5 @@
 import { Alert, Box, Button, Stack, Typography, styled } from "@mui/material";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFieldArray } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import { FaMarkdown } from "react-icons/fa";
@@ -88,11 +88,8 @@ export const Description = ({ form, isEditing }) => {
     }
   });
 
-  const parsedAttachments = useMemo(
-    () =>
-      attachments?.map((it) => new OlogAttachment({ attachment: it })) ?? [],
-    [attachments]
-  );
+  const parsedAttachments =
+    attachments?.map((it) => new OlogAttachment({ attachment: it })) ?? [];
 
   const { data: serverInfo } = ologApi.endpoints.getServerInfo.useQuery();
 
