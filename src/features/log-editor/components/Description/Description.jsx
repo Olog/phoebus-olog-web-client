@@ -11,7 +11,8 @@ import { Attachment } from "@/features/log-editor/components/Attachment";
 import { customization } from "@/config/customization";
 import { DroppableFileUploadInput } from "@/components/form/DroppableFileUploadInput";
 import { useEmbeddedAttachments } from "@/features/log-editor/hooks/useEmbeddedAttachments";
-import { useFileUtils } from "@/features/log-editor/hooks/useFileUtils";
+import { useHeicConversion } from "@/features/log-editor/hooks/useHeicConversion";
+import { withUniqueName } from "@/features/log-editor/utils/fileNames";
 
 const DescriptionEditor = lazy(() =>
   import("./DescriptionEditor/DescriptionEditor").then((module) => ({
@@ -58,7 +59,7 @@ export const Description = ({ form, isEditing }) => {
     defaultValue: ""
   });
 
-  const { convertHeicToJpeg, splitFileName, isConvertingFile } = useFileUtils();
+  const { convertHeicToJpeg, isConvertingFile } = useHeicConversion();
 
   const [maxRequestSizeMb, setMaxRequestSizeMb] = useState(
     customization.defaultMaxRequestSizeMb
@@ -113,14 +114,6 @@ export const Description = ({ form, isEditing }) => {
 
   const { data: serverInfo } = ologApi.endpoints.getServerInfo.useQuery();
 
-  const generateUniqueFileName = (file) => {
-    const { name, extension } = splitFileName(file.name);
-    return new File([file], `${name}-${new Date().getTime()}.${extension}`, {
-      type: file.type,
-      lastModified: file.lastModified
-    });
-  };
-
   /**
    * Appends an attachment object to the attachments form field
    * @param {*} event
@@ -132,7 +125,7 @@ export const Description = ({ form, isEditing }) => {
         const convertedFile = await convertHeicToJpeg(file);
         appendAttachment(
           new OlogAttachment({
-            file: generateUniqueFileName(convertedFile),
+            file: withUniqueName(convertedFile),
             id: uuidv4()
           })
         );
@@ -166,9 +159,7 @@ export const Description = ({ form, isEditing }) => {
    */
   const addEmbeddedImage = (file, width, height) => {
     const id = uuidv4();
-    appendAttachment(
-      new OlogAttachment({ file: generateUniqueFileName(file), id })
-    );
+    appendAttachment(new OlogAttachment({ file: withUniqueName(file), id }));
     editorRef.current.insertImage({ id, width, height });
   };
 

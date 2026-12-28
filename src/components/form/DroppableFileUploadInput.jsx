@@ -206,8 +206,11 @@ export const DroppableFileUploadInput = ({
                 fontSize: ".78rem"
               }}
             >
-              (max size per file: {maxFileSizeMb}MB, max total form size:{" "}
-              {maxRequestSizeMb}MB)
+              (max size per file: {maxFileSizeMb}MB
+              {maxRequestSizeMb
+                ? `, max total form size: ${maxRequestSizeMb}MB`
+                : null}
+              )
             </Typography>
           </>
         )}

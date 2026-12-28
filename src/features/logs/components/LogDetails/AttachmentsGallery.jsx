@@ -230,7 +230,7 @@ export const AttachmentsGallery = ({ attachments, size = 85 }) => {
           setShow(false);
           setCurrentIndex(0);
         }}
-        title={attachments[currentIndex].filename}
+        title={imageAttachments[currentIndex]?.filename}
         content={
           <GalleryView
             {...{
