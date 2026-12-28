@@ -19,8 +19,14 @@ Commonmark cheatsheet: https://commonmark.org/help/
 
 The following extensions are supported:
 
-- Image size, e.g. `![alt-text](http://foo.bar.com/image.jpg){width=640 height=480}`.
+- Image size, e.g. `![alt-text](http://foo.bar.com/image.jpg){width=640 height=480}`. The braces must directly follow the image's closing `)` and hold only `width` and/or `height`, separated by spaces, with no spaces just inside the braces. This is the syntax the Phoebus desktop client accepts; any other text in braces is shown as written.
 - Tables, see https://docs.github.com/en/free-pro-team@latest/github/writing-on-github/organizing-information-with-tables.
+
+### Editing descriptions
+
+Descriptions are edited as rich text that looks like the saved entry. They are stored as Markdown, so the desktop client can still read and edit them. Markdown typed or pasted into the editor is converted, e.g. `# Title` becomes a heading and `[text](url)` a link; paste without formatting to keep it as written.
+
+An entry is only rewritten when its description is edited. The first edit also reformats the rest of its Markdown, e.g. `* * *` becomes `---` and spaced lists become compact. A few descriptions use Markdown the editor can't keep, e.g. strikethrough, task lists or a heading inside a list item; the editor then notes that some formatting may change when the entry is saved.
 
 ## Current state of affairs:
 

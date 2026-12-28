@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { Typography } from "@mui/material";
-import markdownit from "markdown-it";
-import markdownItAttrs from "markdown-it-attrs";
-import DOMPurify from "dompurify";
 import { HtmlContent } from "./HtmlContent";
-import { parseEmbeddedImages } from "@/utils/parseEmbeddedImages";
-
-const md = markdownit().use(markdownItAttrs);
+import { renderMarkdown } from "./markdownDialect";
 
 const htmlToPlainText = (html) => {
   const parser = new DOMParser();
@@ -14,23 +9,11 @@ const htmlToPlainText = (html) => {
   return doc.body.textContent || "";
 };
 
-export const CommonMark = ({
-  commonmarkSrc,
-  isSummary,
-  isPreview,
-  sx,
-  ...props
-}) => {
+export const CommonMark = ({ commonmarkSrc, isSummary, sx, ...props }) => {
   const [html, setHtml] = useState("");
   useEffect(() => {
-    const parsedEmbeddedImages = parseEmbeddedImages(commonmarkSrc);
-    const renderedHtml = md.render(parsedEmbeddedImages ?? commonmarkSrc);
-    if (isPreview) {
-      setHtml(renderedHtml);
-    } else {
-      setHtml(DOMPurify.sanitize(renderedHtml));
-    }
-  }, [commonmarkSrc, isPreview]);
+    setHtml(renderMarkdown(commonmarkSrc));
+  }, [commonmarkSrc]);
 
   const plainText = htmlToPlainText(html);
 

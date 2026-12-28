@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import useFormPersist from "react-hook-form-persist";
 import { EntryEditor } from "./EntryEditor";
@@ -16,12 +17,9 @@ export const CreateLog = () => {
   const form = useForm({
     defaultValues: {
       attachments: []
-    },
-    values: {
-      level: defaultLevel
     }
   });
-  const { watch, setValue } = form;
+  const { watch, setValue, getValues } = form;
 
   // Save/restore form data
   const { clear: clearFormData } = useFormPersist("entryEditorFormData", {
@@ -30,6 +28,14 @@ export const CreateLog = () => {
     storage: window.localStorage,
     exclude: "attachments" // serializing files is unsupported due to security risks
   });
+
+  // Not through useForm's values, which resets the form when the levels load
+  // and would wipe the restored draft
+  useEffect(() => {
+    if (defaultLevel && !getValues("level")) {
+      setValue("level", defaultLevel);
+    }
+  }, [defaultLevel, getValues, setValue]);
 
   const { submit, inProgress } = useSubmitLog({
     mutation: createLog,
