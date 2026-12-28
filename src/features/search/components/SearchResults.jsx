@@ -11,11 +11,9 @@ import { useDispatch } from "react-redux";
 import { SearchParamsBadges } from "./SearchParamsBadges";
 import { SearchResultList } from "@/features/search/components/SearchResultList/SearchResultList";
 import { ologApi } from "@/lib/ologApi";
-import {
-  resetPageSize,
-  useSearchPageParams
-} from "@/features/search/stores/searchPageParamsSlice";
+import { resetPageSize } from "@/features/search/stores/searchPageParamsSlice";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
+import { useSearchLogsParams } from "@/features/search/hooks/useSearchLogsParams";
 
 export const SearchResults = () => {
   const dispatch = useDispatch();
@@ -24,13 +22,7 @@ export const SearchResults = () => {
   const hasBadgeParams = Object.keys(searchParams).some(
     (key) => key !== "query"
   );
-  const searchPageParams = useSearchPageParams();
-
-  const searchLogsQuery = {
-    ...searchPageParams,
-    ...searchParams,
-    tz: Intl.DateTimeFormat().resolvedOptions().timeZone
-  };
+  const searchLogsQuery = useSearchLogsParams();
 
   const {
     data: searchResults = {

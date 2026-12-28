@@ -37,7 +37,8 @@ export const AppLayout = () => {
           height: "100vh",
           overflow: "auto",
           [theme.breakpoints.down("md")]: {
-            gridTemplateColumns: "auto"
+            gridTemplateColumns: "auto",
+            height: "100dvh"
           }
         })}
       >
@@ -55,7 +56,7 @@ export const AppLayout = () => {
             },
             [theme.breakpoints.down("md")]: {
               width: "auto",
-              height: "auto"
+              height: onHomePage ? "100dvh" : "auto"
             }
           })}
         >
