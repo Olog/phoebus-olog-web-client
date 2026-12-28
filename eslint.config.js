@@ -56,8 +56,8 @@ export default defineConfig([
       ]
     },
     rules: {
-      "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn",
+      ...reactHooks.configs.flat["recommended-latest"].rules,
+      "react-hooks/set-state-in-effect": "off",
       "@eslint-react/dom-no-dangerously-set-innerhtml-with-children": "error",
       "@eslint-react/dom-no-find-dom-node": "error",
       "@eslint-react/dom-no-hydrate": "error",
