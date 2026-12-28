@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
 import {
   Accordion,
   AccordionDetails,
@@ -28,9 +27,7 @@ import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
 import { useUser } from "@/lib/auth";
 
 const LogDetailsAccordion = styled(
-  ({ log, className, refProp, handleExpand, expandedLogs }) => {
-    const { id: paramLogId } = useParams();
-    const isSelected = log.id === Number(paramLogId);
+  ({ log, className, refProp, handleExpand, expandedLogs, isSelected }) => {
     const isSelectedColor = isSelected ? "neutral.selected" : "neutral.surface";
 
     const isExpanded = expandedLogs.includes(log.id);
@@ -140,7 +137,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
         alignItems: "center",
         gap: 0.75,
         height: 44,
-        pl: 2.25,
+        pl: { xs: 0.75, sm: 2.25 },
         pr: 0.75,
         borderRadius: "22px",
         border: 1,
@@ -148,10 +145,17 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
         whiteSpace: "nowrap"
       }}
     >
-      <LayersOutlinedIcon sx={{ fontSize: 16, color: "text.secondary" }} />
+      <LayersOutlinedIcon
+        sx={{
+          display: { xs: "none", sm: "block" },
+          fontSize: 16,
+          color: "text.secondary"
+        }}
+      />
       <Typography
         variant="body2"
         sx={{
+          display: { xs: "none", sm: "block" },
           color: "text.secondary",
           fontSize: "0.8rem",
           fontWeight: 500
@@ -159,7 +163,7 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
       >
         {entryCount} entries
       </Typography>
-      <DockDivider sx={{ ml: 0.75 }} />
+      <DockDivider sx={{ display: { xs: "none", sm: "block" }, ml: 0.75 }} />
       <Button
         startIcon={
           isExpandedAll ? (
@@ -195,7 +199,6 @@ const GroupDock = ({ log, entryCount, isExpandedAll, onExpandAll }) => {
 export const LogView = ({ log, dateDescending }) => {
   const [parentRef, setParentRef] = useState(null);
   const [logRef, setLogRef] = useState(null);
-  const { id: paramLogId } = useParams();
   // fetch any groups/conversations
   const groupId = getLogEntryGroupId(log.properties);
   const {
@@ -231,13 +234,10 @@ export const LogView = ({ log, dateDescending }) => {
 
   useEffect(() => {
     setExpandedLogs((prev) => {
-      const numericParamLogId = Number(paramLogId);
       const currentIsExpandedAll = prev.length === sortedGroupEntries.length;
-      return currentIsExpandedAll
-        ? [...prev, numericParamLogId]
-        : [numericParamLogId];
+      return currentIsExpandedAll ? [...prev, log.id] : [log.id];
     });
-  }, [paramLogId, sortedGroupEntries.length]);
+  }, [log.id, sortedGroupEntries.length]);
 
   const handleExpandAll = () => {
     setExpandedLogs(() =>
@@ -260,7 +260,7 @@ export const LogView = ({ log, dateDescending }) => {
   };
 
   const handleLogRef = (node, sortedLogId) => {
-    if (node && sortedLogId === Number(paramLogId)) {
+    if (node && sortedLogId === log.id) {
       setLogRef(node);
     }
   };
@@ -286,6 +286,7 @@ export const LogView = ({ log, dateDescending }) => {
   if (groupEntries?.length > 0) {
     return (
       <Stack
+        key={groupId}
         ref={handleParentRef}
         sx={{
           overflow: "auto",
@@ -300,6 +301,7 @@ export const LogView = ({ log, dateDescending }) => {
             key={`current-${log.id}-accordion-${sortedLog.id}`}
             expandedLogs={expandedLogs}
             handleExpand={handleExpand}
+            isSelected={sortedLog.id === log.id}
           />
         ))}
         <GroupDock
@@ -315,6 +317,7 @@ export const LogView = ({ log, dateDescending }) => {
   // single entry view
   return (
     <Stack
+      key={log.id}
       sx={{
         height: "100%",
         overflow: "auto",

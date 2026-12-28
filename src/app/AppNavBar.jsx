@@ -25,6 +25,7 @@ import { LogoutDialog } from "@/features/auth/components/LogoutDialog";
 import { SimpleSearch } from "@/features/search/components/SimpleSearch";
 import { SortToggleButton } from "@/features/search/components/SortToggleButton";
 import { toggleSortOrder } from "@/features/search/stores/searchPageParamsSlice";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { useOnPage } from "@/hooks/useOnPage";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
 import { customization } from "@/config/customization";
@@ -52,6 +53,7 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
   const { searchParams, hasQuery } = useEnhancedSearchParams();
   const { setShowLogout } = useShowLogout();
   const { onHomePage, onCreatePage } = useOnPage();
+  const hasFloatingNewEntry = useIsMobile() && onHomePage;
 
   const toggleSort = () => {
     dispatch(toggleSortOrder());
@@ -82,13 +84,14 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
             display: "flex",
             flexDirection: "column-reverse",
             alignItems: "flex-start",
-            gap: "20px",
+            gap: "10px",
             padding: "10px 0",
             "& > nav": {
               width: "100%"
             },
             "& > div": {
-              flexFlow: "column"
+              flexFlow: "row wrap",
+              px: 2
             },
             "& > .MuiDivider-root": {
               display: "none"
@@ -226,7 +229,7 @@ export const AppNavBar = ({ advancedSearchOpen, setAdvancedSearchOpen }) => {
                   </Tooltip>
                 </ListItem>
               </List>
-              {user && !onCreatePage ? (
+              {user && !onCreatePage && !hasFloatingNewEntry ? (
                 <ListItem sx={{ padding: 0 }}>
                   <InternalButtonLink
                     to="/logs/create"

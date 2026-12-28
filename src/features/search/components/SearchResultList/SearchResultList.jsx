@@ -4,8 +4,6 @@ import { useDispatch } from "react-redux";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { SearchResultSingleItem } from "./SearchResultSingleItem";
 import { SearchResultGroupItem } from "@/features/search/components/SearchResultList/SearchResultGroupItem/SearchResultGroupItem";
-import { getLogEntryGroupId } from "@/utils/logGroups";
-import { sortByCreatedDate } from "@/utils/sortByCreatedDate";
 import { getDateBucket } from "@/utils/humanDate";
 import { useAdvancedSearch } from "@/features/search/stores/advancedSearchSlice";
 import {
@@ -13,18 +11,7 @@ import {
   useSearchPageParams
 } from "@/features/search/stores/searchPageParamsSlice";
 import { useEnhancedSearchParams } from "@/features/search/hooks/useEnhancedSearchParams";
-
-// Keeps only the first entry of each group
-const withoutRepeatedGroups = (logs) => {
-  const visitedGroups = new Set();
-  return logs.filter(({ groupId }) => {
-    if (groupId && visitedGroups.has(groupId)) {
-      return false;
-    }
-    visitedGroups.add(groupId);
-    return true;
-  });
-};
+import { useVisibleLogs } from "@/features/search/hooks/useVisibleLogs";
 
 const DateDivider = ({ label }) => (
   <Typography
@@ -68,25 +55,14 @@ export const SearchResultList = ({
 
   const [idToToggleExpand, setIdToToggleExpand] = useState(null);
 
-  const logsWithGroupIds = logs.map((log) => ({
-    ...log,
-    groupId: getLogEntryGroupId(log.properties)
-  }));
-
-  const logsWithTrimmedGroupIds = withoutRepeatedGroups(
-    hasQuery
-      ? logsWithGroupIds
-      : logsWithGroupIds.toSorted(sortByCreatedDate(dateDescending))
-  );
-
-  const visibleLogs = groupedEntries
-    ? logsWithTrimmedGroupIds
-    : logsWithGroupIds;
+  const visibleLogs = useVisibleLogs(logs);
 
   const showDateDividers = !hasQuery;
 
   const navigateToEntry = (logId) => {
-    navigate(`/logs/${logId}${location.search}`);
+    navigate(`/logs/${logId}${location.search}`, {
+      state: { fromList: !paramLogId }
+    });
   };
 
   const selectSibling = (start, direction) => {

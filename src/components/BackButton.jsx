@@ -2,7 +2,7 @@ import { useNavigate } from "react-router";
 import { Button, Tooltip } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
-export const BackButton = () => {
+export const BackButton = ({ onClick }) => {
   const navigate = useNavigate();
 
   return (
@@ -13,7 +13,7 @@ export const BackButton = () => {
           minWidth: "fit-content",
           color: (theme) => theme.palette.text.primary
         }}
-        onClick={() => navigate(-1)}
+        onClick={onClick ?? (() => navigate(-1))}
       >
         <ArrowBackIcon />
       </Button>
